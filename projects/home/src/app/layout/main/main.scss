@@ -59,4 +59,9 @@
     flex: 1 1 auto; // Stretch components (like Leaflet map) to fill the height
     min-height: 0;
   }
+
+  // Banners take only the room they need; growing here pushed the page down.
+  > app-banner-host {
+    flex: 0 0 auto;
+  }
 }
