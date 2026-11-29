@@ -21,4 +21,4 @@
 ## 4. Verify and close
 
 - [x] 4.1 `npm run lint` and `npm run build`
-- [ ] 4.2 On archive: update the `design-system` main spec and tick the roadmap
+- [x] 4.2 On archive: update the `design-system` main spec and tick the roadmap
