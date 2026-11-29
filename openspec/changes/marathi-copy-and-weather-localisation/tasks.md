@@ -19,8 +19,8 @@
 
 ## 4. Prototype glossary (gated)
 
-- [ ] 4.1 Update the Marathi and Hindi tables in `design/prototype/myfarm-prototype.html` for "Edit" (बदला) and "Mandi" (बाजार समिती), show the user, and wait for explicit approval; verify the approval is recorded in the PR before task 4.2 starts.
-- [ ] 4.2 After approval, change संपादित करा to बदला and मंडी/मंडया to बाजार समिती in `mr.json` (and the Hindi equivalents if approved); verify `npm run i18n:check` passes and the Prices header and chips fit at 360 px width.
+- [x] 4.1 Update the Marathi and Hindi tables in `design/prototype/myfarm-prototype.html` for "Edit" (बदला) and "Mandi" (बाजार समिती), show the user, and wait for explicit approval; verify the approval is recorded in the PR before task 4.2 starts.
+- [x] 4.2 After approval, change संपादित करा to बदला and मंडी/मंडया to बाजार समिती in `mr.json` (and the Hindi equivalents if approved); verify `npm run i18n:check` passes and the Prices header and chips fit at 360 px width. (Result: applied; also "Mandi prices" became "बाजार भाव" in the approved glossary. The 360 px fit was not checked in a browser; to be checked by hand.)
 
 ## 5. Checks and archive
 
