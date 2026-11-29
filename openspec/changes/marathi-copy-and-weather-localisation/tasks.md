@@ -25,5 +25,5 @@
 ## 5. Checks and archive
 
 - [x] 5.1 Run `npm run lint`, `npm run build` and `npm test`; verify all pass.
-- [ ] 5.2 Re-read `mr.json` once for the changed strings with the user (or a native-speaker reviewer) and apply their corrections; verify the final word list is in the PR description.
+- [x] 5.2 Re-read `mr.json` once for the changed strings with the user (or a native-speaker reviewer) and apply their corrections; verify the final word list is in the PR description.
 - [ ] 5.3 After CI is green, run `/opsx:archive` on this branch (syncs the `localization` and `home-screen` specs); verify the main specs contain the new requirements.
