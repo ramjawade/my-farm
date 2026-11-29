@@ -175,9 +175,9 @@
       "mappingTitle": "Field Mapping",
       "mappingText": "Outline boundaries on interactive maps. We automatically compute accurate field acreage and center coordinates.",
       "weatherTitle": "Weather Monitoring",
-      "weatherText": "Localized weather alerts, hourly wind speeds, soil moisture levels, and solar coordinates tracking for your exact village.",
+      "weatherText": "Localized weather and alerts for your exact village.",
       "timelineTitle": "Crop Timelines",
-      "timelineText": "Step-by-step guidance through sowing, vegetative growth, flowering, and maturity. Log observations and upload field photos.",
+      "timelineText": "Step-by-step guidance through sowing, vegetative growth, flowering, and maturity. Log your observations.",
       "expenseTitle": "Expense Logger",
       "expenseText": "Record machine rents, fertilizer purchases, seed costs, and labor hire. Stay on top of crop production budgets.",
       "ctaTitle": "Ready to digitize your farming operations?",
@@ -450,8 +450,7 @@
     "noDate": "No date",
     "noRecentActivities": "No recent activities recorded.",
     "chartTitle": "Crop Activity vs. Cumulative Expenses",
-    "chartComingSoon": "Chart coming soon",
-    "chartTracked": "Wiring this to real data is tracked separately (issue #170)."
+    "chartComingSoon": "Chart coming soon"
   },
   "createActivity": {
     "editTitle": "Edit Farm Activity",
@@ -968,6 +967,17 @@
     "advGrape": "High UV index — provide shade for grape vines if possible",
     "advFavorable": "Current weather conditions are favorable for farming operations",
     "partlyCloudy": "Partly Cloudy",
+    "condition": {
+      "clear": "Clear",
+      "clouds": "Cloudy",
+      "partlyCloudy": "Partly Cloudy",
+      "rain": "Rain",
+      "drizzle": "Drizzle",
+      "thunderstorm": "Thunderstorm",
+      "snow": "Snow",
+      "mist": "Mist",
+      "other": "Weather"
+    },
     "weekN": "Week {{n}}"
   },
   "footer": {

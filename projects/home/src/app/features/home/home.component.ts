@@ -14,6 +14,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { WorkflowStateService } from '../../core/workflow/workflow-state.service';
 import { IWeatherService } from '../../core/weather/weather.interface';
 import { WeatherLocation } from '../../core/weather/weather.models';
+import { weatherConditionKey } from '../../core/weather/weather-condition';
 import { centroidOf } from '../../core/weather/weather-location.util';
 import { CropTimelineService } from '../crop-timeline/crop-timeline.service';
 import { ActivityService } from '../activity/activity.service';
@@ -266,7 +267,13 @@ export class HomeComponent implements OnInit {
   readonly subtitle = computed(() => {
     const date = this.locale.date(this.now(), 'EEEE d MMM');
     const weather = this.currentWeather();
-    return weather ? date + ' · ' + Math.round(weather.temp) + '°C, ' + weather.condition : date;
+    return weather
+      ? date +
+          ' · ' +
+          Math.round(weather.temp) +
+          '°C, ' +
+          this.i18n.t(weatherConditionKey(weather.condition, weather.conditionCode))
+      : date;
   });
 
   readonly initial = computed(() =>

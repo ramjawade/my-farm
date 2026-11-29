@@ -1,14 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LocalNumberPipe } from '../../../core/i18n/localized.pipes';
+import { LocalDatePipe, LocalNumberPipe } from '../../../core/i18n/localized.pipes';
+import { weatherConditionKey } from '../../../core/weather/weather-condition';
 import { weatherIconClass } from '../../../core/weather/weather-icon';
 import { CurrentWeather, ForecastDay } from '../../../core/weather/weather.models';
 
 /** Today's weather: current conditions and, when available, the next three days. */
 @Component({
   selector: 'app-home-weather-card',
-  imports: [RouterLink, TranslatePipe, LocalNumberPipe],
+  imports: [RouterLink, TranslatePipe, LocalNumberPipe, LocalDatePipe],
   template: `
     <section class="card">
       <h2 class="fs-6 fw-bold d-flex justify-content-between align-items-center mb-2">
@@ -37,7 +38,7 @@ import { CurrentWeather, ForecastDay } from '../../../core/weather/weather.model
             >{{ w.temp | localNumber: '1.0-0' }}°</strong
           >
           <div>
-            <strong class="d-block">{{ w.condition }}</strong>
+            <strong class="d-block">{{ conditionKey() | translate }}</strong>
             <small class="text-body-secondary">
               {{
                 ('homeScreen.weather.humidity' | translate) +
@@ -56,7 +57,7 @@ import { CurrentWeather, ForecastDay } from '../../../core/weather/weather.model
           >
             @for (day of nextDays(); track day.date) {
               <div>
-                <small class="text-body-secondary d-block">{{ day.dayName }}</small>
+                <small class="text-body-secondary d-block">{{ day.date | localDate: 'EEE' }}</small>
                 <i class="bi {{ dayIcon(day) }} fs-5" aria-hidden="true"></i>
                 <strong class="d-block">{{ day.tempMax | localNumber: '1.0-0' }}°</strong>
               </div>
@@ -80,6 +81,10 @@ export class HomeWeatherCardComponent {
   readonly weather = input<CurrentWeather | null>(null);
   readonly forecast = input<ForecastDay[]>([]);
   readonly isSample = input(false);
+
+  readonly conditionKey = computed(() =>
+    weatherConditionKey(this.weather()?.condition, this.weather()?.conditionCode),
+  );
 
   readonly iconClass = computed(() => weatherIconClass(this.weather()?.conditionCode ?? ''));
 

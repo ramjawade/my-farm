@@ -80,7 +80,7 @@ describe('HomeWeatherCardComponent', () => {
     windSpeed: 11,
   } as CurrentWeather;
   const day = (n: number): ForecastDay =>
-    ({ date: n, dayName: 'Day' + n, tempMax: 30 + n, conditionCode: '01d' }) as ForecastDay;
+    ({ date: n * 86400000, tempMax: 30 + n, conditionCode: '01d' }) as ForecastDay;
 
   it('shows conditions, humidity and wind, and the next three days', () => {
     const { el } = setup(HomeWeatherCardComponent, {
@@ -90,13 +90,15 @@ describe('HomeWeatherCardComponent', () => {
     });
     const text = el.textContent ?? '';
     expect(text).toContain('29°');
-    expect(text).toContain('Clear');
+    expect(text).toContain('weather.condition.clear');
+    expect(text).not.toContain('Clear');
     expect(text).toContain('58%');
     expect(text).toContain('11 km/h');
-    expect(text).toContain('Day1');
-    expect(text).toContain('Day3');
-    expect(text).not.toContain('Day0');
-    expect(text).not.toContain('Day4');
+    expect(el.querySelectorAll('.d-grid > div').length).toBe(3);
+    expect(text).toContain('31°');
+    expect(text).toContain('33°');
+    expect(text).not.toContain('30°');
+    expect(text).not.toContain('34°');
     expect(el.querySelector('a[href="/weather"]')).not.toBeNull();
   });
 

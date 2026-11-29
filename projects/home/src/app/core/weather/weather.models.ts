@@ -17,8 +17,6 @@ export interface CurrentWeather {
 
 export interface ForecastDay {
   date: number;
-  dayName: string;
-  dateLabel: string;
   tempMax: number;
   tempMin: number;
   condition: string;
