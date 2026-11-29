@@ -30,6 +30,14 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/login.component').then((m) => m.LoginComponent),
   },
   {
+    // Public: reachable from the sign-in screen, so no auth guard.
+    path: 'privacy',
+    title: 'shell.title.privacy',
+    data: { section: 'profile', parent: '/profile' },
+    loadComponent: () =>
+      import('./features/privacy/privacy.component').then((m) => m.PrivacyComponent),
+  },
+  {
     path: 'map',
     title: 'shell.title.lands',
     data: { section: 'lands' },
