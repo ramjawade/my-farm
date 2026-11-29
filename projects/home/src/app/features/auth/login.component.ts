@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/auth/auth.service';
 import { SessionAuthService, SessionResult } from '../../core/auth/session-auth.service';
@@ -47,6 +47,7 @@ type ShakeTarget = 'number' | 'pin' | 'name';
   selector: 'app-login',
   imports: [
     TranslatePipe,
+    RouterLink,
     FormsModule,
     BrandLogoComponent,
     LanguageSwitchComponent,

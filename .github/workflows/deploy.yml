@@ -67,11 +67,21 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Stamp build metadata into the production environment
+        env:
+          SUPPORT_PHONE: ${{ vars.SUPPORT_PHONE }}
         run: |
           STAMP="$(date -u +%Y%m%d).${GITHUB_SHA::7}"
           API_BASE_URL="${{ vars.API_BASE_URL || 'https://myfarm-api.onrender.com/api/v1' }}"
           sed -i "s|__BUILD_STAMP__|${STAMP}|" projects/home/src/environments/environment.prod.ts
           sed -i "s|__API_BASE_URL__|${API_BASE_URL}|" projects/home/src/environments/environment.prod.ts
+          # The Privacy and terms page shows this help-line number. Never ship it empty or as a placeholder.
+          DIGITS="$(printf '%s' "$SUPPORT_PHONE" | tr -dc '0-9')"
+          NATIONAL="${DIGITS#91}"
+          if ! printf '%s' "$SUPPORT_PHONE" | grep -Eq '^[+]?[0-9 -]{7,}$' || ! printf '%s' "$NATIONAL" | grep -q '[1-9]'; then
+            echo "::error::Set the SUPPORT_PHONE repository variable to the real help-line number (digits, spaces, dashes, optional leading +) before deploying."
+            exit 1
+          fi
+          sed -i "s|__SUPPORT_PHONE__|${SUPPORT_PHONE}|" projects/home/src/environments/environment.prod.ts
 
       - name: Build production
         run: npm run build:prod

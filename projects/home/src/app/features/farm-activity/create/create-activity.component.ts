@@ -194,8 +194,6 @@ export class CreateActivityComponent implements OnInit {
 
   readonly today = new Date().toISOString().substring(0, 10);
 
-  readonly uploadedImages = signal<string[]>([]);
-
   readonly availableParentActivities = computed(() => {
     const cropId = this.selectedCropId();
     if (!cropId) return [];
@@ -279,7 +277,6 @@ export class CreateActivityComponent implements OnInit {
         if (act.cropId) {
           this.selectedCropId.set(act.cropId);
         }
-        this.uploadedImages.set(act.attachments || []);
         // Mark done on a sale without figures lands here with Completed already chosen.
         const status = this.requestedStatus;
         if (status && this.statusOptions.some((s) => s.value === status)) {
@@ -352,25 +349,6 @@ export class CreateActivityComponent implements OnInit {
     return created.name;
   }
 
-  onImageSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
-      const file = input.files[0];
-      const reader = new FileReader();
-
-      reader.onload = () => {
-        const base64String = reader.result as string;
-        this.uploadedImages.update((current) => [...current, base64String]);
-      };
-
-      reader.readAsDataURL(file);
-    }
-  }
-
-  removeImage(index: number): void {
-    this.uploadedImages.update((current) => current.filter((_, i) => i !== index));
-  }
-
   async onSubmit(): Promise<void> {
     const customMissing = this.isCustomType() && !this.form.get('customName')?.value?.trim();
     if (this.form.invalid || customMissing) {
@@ -396,7 +374,6 @@ export class CreateActivityComponent implements OnInit {
         status: val.status,
         notes: val.notes?.trim() || undefined,
         parentActivityId: val.parentActivityId || undefined,
-        attachments: this.uploadedImages(),
         sale,
       };
       if (val.date) {
@@ -436,7 +413,6 @@ export class CreateActivityComponent implements OnInit {
           status: val.status,
           notes: val.notes?.trim() || undefined,
           parentActivityId: val.parentActivityId || undefined,
-          attachments: this.uploadedImages(),
           sale,
         });
       } catch {

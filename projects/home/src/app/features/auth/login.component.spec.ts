@@ -141,6 +141,13 @@ describe('LoginComponent', () => {
     expect(host.querySelectorAll('.login-pin .on').length).toBe(0);
   });
 
+  it('links the safe line to Privacy and terms', () => {
+    const link = host.querySelector<HTMLAnchorElement>('.login-safe a')!;
+
+    expect(link.getAttribute('href')).toBe('/privacy');
+    expect(link.textContent).toContain('login.safe');
+  });
+
   describe('new farmer', () => {
     async function toNameStep() {
       createSession.and.resolveTo({ status: 'no-account' });
