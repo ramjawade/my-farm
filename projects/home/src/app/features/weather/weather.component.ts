@@ -1,3 +1,4 @@
+import { weatherConditionKey } from '../../core/weather/weather-condition';
 import { weatherIconClass } from '../../core/weather/weather-icon';
 import { I18n } from '../../core/i18n/i18n.service';
 import { LocaleService } from '../../core/i18n/locale.service';
@@ -191,9 +192,14 @@ export class WeatherComponent implements OnInit {
 
   // Today's weather computed signals
   readonly currentTemp = computed(() => this.weatherData()?.current.temp ?? 28);
-  readonly currentCondition = computed(
-    () => this.weatherData()?.current.condition ?? this.i18n.t('weather.partlyCloudy'),
-  );
+  readonly currentCondition = computed(() => {
+    const current = this.weatherData()?.current;
+    return this.i18n.t(
+      current
+        ? weatherConditionKey(current.condition, current.conditionCode)
+        : 'weather.condition.partlyCloudy',
+    );
+  });
   readonly feelsLike = computed(() => this.weatherData()?.current.feelsLike ?? 31);
 
   readonly sunriseTime = computed(() => {
@@ -251,7 +257,7 @@ export class WeatherComponent implements OnInit {
       dayName: this.locale.date(day.date, 'EEE'),
       dateLabel: this.locale.date(day.date, 'd MMM'),
       temp: day.tempMax,
-      condition: day.condition,
+      condition: this.i18n.t(weatherConditionKey(day.condition, day.conditionCode)),
       iconClass: this.getIconClass(day.conditionCode),
       iconColorClass: this.getIconColorClass(day.condition),
     }));

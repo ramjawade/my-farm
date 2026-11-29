@@ -191,11 +191,6 @@ export class WeatherService extends IWeatherService {
       days: [
         {
           date: Date.now(),
-          dayName: new Date(Date.now()).toLocaleDateString('en-US', { weekday: 'short' }),
-          dateLabel: new Date(Date.now()).toLocaleDateString('en-US', {
-            month: 'short',
-            day: 'numeric',
-          }),
           tempMax: current.temp,
           tempMin: current.temp - 3,
           condition: current.condition,
@@ -233,8 +228,6 @@ export class WeatherService extends IWeatherService {
         days: [
           {
             date: Date.now(),
-            dayName: 'Mon',
-            dateLabel: 'May 2',
             tempMax: 29,
             tempMin: 22,
             condition: 'Cloudy',
@@ -243,8 +236,6 @@ export class WeatherService extends IWeatherService {
           },
           {
             date: Date.now() + 86400000,
-            dayName: 'Tue',
-            dateLabel: 'May 3',
             tempMax: 26,
             tempMin: 20,
             condition: 'Rainy',
@@ -253,8 +244,6 @@ export class WeatherService extends IWeatherService {
           },
           {
             date: Date.now() + 172800000,
-            dayName: 'Wed',
-            dateLabel: 'May 4',
             tempMax: 31,
             tempMin: 23,
             condition: 'Sunny',
@@ -263,8 +252,6 @@ export class WeatherService extends IWeatherService {
           },
           {
             date: Date.now() + 259200000,
-            dayName: 'Thu',
-            dateLabel: 'May 5',
             tempMax: 27,
             tempMin: 21,
             condition: 'Drizzle',
@@ -273,8 +260,6 @@ export class WeatherService extends IWeatherService {
           },
           {
             date: Date.now() + 345600000,
-            dayName: 'Fri',
-            dateLabel: 'May 6',
             tempMax: 25,
             tempMin: 19,
             condition: 'Stormy',
