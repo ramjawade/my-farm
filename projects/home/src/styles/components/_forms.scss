@@ -154,8 +154,10 @@ textarea.form-control {
       background-color var(--mf-dur-fast) var(--mf-ease),
       border-color var(--mf-dur-fast) var(--mf-ease);
 
-    &:hover {
-      background-color: var(--mf-surface2);
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--mf-surface2);
+      }
     }
 
     .status-indicator {

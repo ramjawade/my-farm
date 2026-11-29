@@ -18,7 +18,8 @@
   transition:
     background-color var(--mf-dur-fast) var(--mf-ease),
     border-color var(--mf-dur-fast) var(--mf-ease),
-    color var(--mf-dur-fast) var(--mf-ease);
+    color var(--mf-dur-fast) var(--mf-ease),
+    transform var(--mf-dur-fast) var(--mf-ease-out);
 
   &:focus-visible {
     outline: 2px solid var(--mf-leaf);
@@ -172,9 +173,11 @@
   text-decoration: none;
   padding: 0 !important;
 
-  &:hover {
-    background: var(--mf-leaf-ink) !important;
-    color: var(--mf-on-leaf) !important;
+  @media (hover: hover) {
+    &:hover {
+      background: var(--mf-leaf-ink) !important;
+      color: var(--mf-on-leaf) !important;
+    }
   }
 }
 
@@ -185,9 +188,11 @@
   color: var(--mf-leaf-ink) !important;
   border: 1px solid var(--mf-line) !important;
 
-  &:hover {
-    background: var(--mf-surface2) !important;
-    color: var(--mf-leaf-ink) !important;
+  @media (hover: hover) {
+    &:hover {
+      background: var(--mf-surface2) !important;
+      color: var(--mf-leaf-ink) !important;
+    }
   }
 }
 
@@ -369,10 +374,12 @@
     background-color var(--mf-dur-fast) var(--mf-ease),
     border-color var(--mf-dur-fast) var(--mf-ease);
 
-  &:hover {
-    background-color: var(--mf-leaf-soft);
-    color: var(--mf-leaf-ink);
-    border-color: var(--mf-leaf);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--mf-leaf-soft);
+      color: var(--mf-leaf-ink);
+      border-color: var(--mf-leaf);
+    }
   }
 }
 

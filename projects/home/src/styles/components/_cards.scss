@@ -28,10 +28,14 @@
 .card-interactive,
 .activity-card {
   cursor: pointer;
-  transition: border-color var(--mf-dur-fast) var(--mf-ease);
+  transition:
+    border-color var(--mf-dur-fast) var(--mf-ease),
+    transform var(--mf-dur-fast) var(--mf-ease-out);
 
-  &:hover {
-    border-color: var(--mf-leaf);
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--mf-leaf);
+    }
   }
 
   &:focus-visible {
