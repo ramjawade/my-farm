@@ -13,7 +13,7 @@
 @keyframes modalPop {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(10px);
+    transform: scale(0.96) translateY(8px);
   }
   to {
     opacity: 1;
@@ -36,11 +36,41 @@
 .animate-fade-in {
   opacity: 1;
   transform: none;
-  animation: fadeIn 0.4s ease-out;
+  animation: fadeIn var(--mf-dur-base) var(--mf-ease-out);
 }
 
 .animate-modal-pop {
   opacity: 1;
   transform: none;
-  animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: modalPop var(--mf-dur-base) var(--mf-ease-out);
+}
+
+// 3. Press feedback: shrink slightly while held (transform is also listed in
+// each element's own transition so the release eases back).
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active,
+  .chip:active,
+  .card-interactive:active,
+  .activity-card:active {
+    transform: scale(var(--mf-press));
+  }
+}
+
+// 4. Reduced motion, one rule for the whole app. Spinners keep turning so a
+// loading state still reads.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .spinner-border,
+  .spinner-grow {
+    animation-duration: 1.5s !important;
+    animation-iteration-count: infinite !important;
+  }
 }

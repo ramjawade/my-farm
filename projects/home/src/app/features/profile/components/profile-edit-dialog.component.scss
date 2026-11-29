@@ -5,7 +5,7 @@
   background-color: rgba(var(--mf-shadow-rgb), 0.45) !important;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  transition: all 0.3s ease;
+  transition: opacity var(--mf-dur-base) var(--mf-ease);
 }
 
 /* Modal Card with pop-in entry */
@@ -94,7 +94,13 @@
   font-size: 0.9rem;
   color: var(--mf-fg);
   background-color: var(--mf-surface);
-  transition: all 0.2s ease;
+  transition:
+    background-color var(--mf-dur-base) var(--mf-ease),
+    border-color var(--mf-dur-base) var(--mf-ease),
+    box-shadow var(--mf-dur-base) var(--mf-ease),
+    color var(--mf-dur-base) var(--mf-ease),
+    transform var(--mf-dur-base) var(--mf-ease),
+    opacity var(--mf-dur-base) var(--mf-ease);
 
   &:focus {
     border-color: var(--mf-leaf);
@@ -108,7 +114,13 @@
   background-color: var(--mf-surface);
   border: 1.5px solid rgba(var(--mf-leaf-rgb), 0.15);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color var(--mf-dur-base) var(--mf-ease),
+    border-color var(--mf-dur-base) var(--mf-ease),
+    box-shadow var(--mf-dur-base) var(--mf-ease),
+    color var(--mf-dur-base) var(--mf-ease),
+    transform var(--mf-dur-base) var(--mf-ease),
+    opacity var(--mf-dur-base) var(--mf-ease);
 }
 
 /* Custom card Buttons for Role Selection */
@@ -124,18 +136,32 @@
   i.bi {
     font-size: 1.35rem !important;
     margin-right: 8px;
-    transition: all 0.2s ease;
+    transition:
+      background-color var(--mf-dur-base) var(--mf-ease),
+      border-color var(--mf-dur-base) var(--mf-ease),
+      box-shadow var(--mf-dur-base) var(--mf-ease),
+      color var(--mf-dur-base) var(--mf-ease),
+      transform var(--mf-dur-base) var(--mf-ease),
+      opacity var(--mf-dur-base) var(--mf-ease);
   }
 
   .role-label-text {
     font-size: 0.88rem;
     color: var(--mf-fg);
-    transition: all 0.2s ease;
+    transition:
+      background-color var(--mf-dur-base) var(--mf-ease),
+      border-color var(--mf-dur-base) var(--mf-ease),
+      box-shadow var(--mf-dur-base) var(--mf-ease),
+      color var(--mf-dur-base) var(--mf-ease),
+      transform var(--mf-dur-base) var(--mf-ease),
+      opacity var(--mf-dur-base) var(--mf-ease);
   }
 
-  &:hover {
-    background-color: var(--mf-leaf-soft);
-    border-color: rgba(var(--mf-leaf-rgb), 0.35);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--mf-leaf-soft);
+      border-color: rgba(var(--mf-leaf-rgb), 0.35);
+    }
   }
 
   &.active {
@@ -162,20 +188,34 @@
   i.bi {
     font-size: 1.5rem !important;
     color: var(--mf-leaf);
-    transition: all 0.2s ease;
+    transition:
+      background-color var(--mf-dur-base) var(--mf-ease),
+      border-color var(--mf-dur-base) var(--mf-ease),
+      box-shadow var(--mf-dur-base) var(--mf-ease),
+      color var(--mf-dur-base) var(--mf-ease),
+      transform var(--mf-dur-base) var(--mf-ease),
+      opacity var(--mf-dur-base) var(--mf-ease);
   }
 
   .location-label-text {
     font-size: 0.9rem;
     color: var(--mf-fg);
-    transition: all 0.2s ease;
+    transition:
+      background-color var(--mf-dur-base) var(--mf-ease),
+      border-color var(--mf-dur-base) var(--mf-ease),
+      box-shadow var(--mf-dur-base) var(--mf-ease),
+      color var(--mf-dur-base) var(--mf-ease),
+      transform var(--mf-dur-base) var(--mf-ease),
+      opacity var(--mf-dur-base) var(--mf-ease);
   }
 
-  &:hover {
-    background-color: var(--mf-leaf-soft);
-    border-color: var(--mf-leaf);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(var(--mf-leaf-rgb), 0.06);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--mf-leaf-soft);
+      border-color: var(--mf-leaf);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(var(--mf-leaf-rgb), 0.06);
+    }
   }
 
   &.active {

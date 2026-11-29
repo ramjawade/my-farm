@@ -82,11 +82,13 @@
     height: 3.5px;
     background: var(--mf-leaf);
     border-radius: 4px;
-    transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: width var(--mf-dur-base) var(--mf-ease-out);
   }
 
-  &:hover::after {
-    width: 54px;
+  @media (hover: hover) {
+    &:hover::after {
+      width: 54px;
+    }
   }
 
   &.text-light-override {

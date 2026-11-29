@@ -18,8 +18,10 @@
   color: var(--mf-muted);
   text-decoration: none;
 
-  &:hover {
-    background-color: var(--mf-surface);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--mf-surface);
+    }
   }
 
   &.active {

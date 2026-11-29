@@ -20,7 +20,7 @@
   --r-xs:3px; --r-sm:8px; --r-md:10px; --r-lg:12px; --r-xl:14px; --r-sheet:18px; --r-pill:999px;
   --shadow-1:0 2px 8px rgba(0,0,0,.2); --shadow-2:0 6px 18px rgba(0,0,0,.25); --shadow-3:0 20px 50px rgba(0,0,0,.35);
   --z-float-dim:4; --z-float:5; --z-dim:7; --z-dialog:8; --z-toast:9;
-  --dur-fast:.15s; --dur-base:.22s; --dur-glow:.9s; --ease:ease-out;
+  --dur-fast:.15s; --dur-base:.22s; --dur-glow:.9s; --ease:ease-out; --ease-out:cubic-bezier(.23,1,.32,1); --press:.97;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1611; --surface:#17211a; --surface2:#1d2a20; --line:#2a3a2d;
@@ -129,6 +129,7 @@ button.badge.mute{border:1px solid var(--line)}
 .rnote{margin:10px 0 0;font-size:12px;color:var(--muted)}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:var(--s-2) var(--s-3);font-weight:600;white-space:nowrap}
 .btn.lg{padding:var(--s-3) var(--s-4)}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}.btn:active{transform:scale(var(--press))}}
 .btn.p{background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf)}
 .chips{display:flex;gap:var(--s-2);flex-wrap:wrap;margin-bottom:12px}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-pill);padding:4px 12px;font-size:13px;color:var(--muted)}
@@ -228,7 +229,7 @@ button.badge.mute{border:1px solid var(--line)}
 .mb .mact{flex-direction:column-reverse}
 .mb .mact .btn{max-width:none;flex:none;width:100%;padding:var(--s-3) var(--s-4)}
 .mact .btn.danger{display:inline-flex;align-items:center;justify-content:center;gap:6px}
-@media (prefers-reduced-motion:no-preference){.mscrim{animation:cfade var(--dur-fast) var(--ease)}.modal{animation:cpop var(--dur-base) var(--ease)}.mb .modal,.mb .modal.dB{animation:csheet var(--dur-base) var(--ease)}
+@media (prefers-reduced-motion:no-preference){.mscrim{animation:cfade var(--dur-fast) var(--ease)}.modal{animation:cpop var(--dur-base) var(--ease-out)}.mb .modal,.mb .modal.dB{animation:csheet var(--dur-base) var(--ease-out)}
 @keyframes cfade{from{opacity:0}}@keyframes cpop{from{opacity:0;transform:translate(-50%,-47%) scale(.96)}}@keyframes csheet{from{transform:translateY(100%)}}}
 .t-warn{--tone:var(--sun);--tone-soft:var(--sun-soft);--tone-ink:var(--on-sun)}
 .t-ok{--tone:var(--leaf);--tone-soft:var(--leaf-soft);--tone-ink:var(--on-leaf)}
@@ -648,14 +649,14 @@ function secBreak(){
   fix('Two values for the same thing',['This design system page switches its own menu at 860px. It now switches at 768px.','The prototype has no switch. Phone styles hang off a <code>.mb</code> class that the phone frame sets. A real app needs a media query at 768px.']))
 }
 function secMotion(){
- var T=tbl(['Motion','Where','Time','Token'],[['Fade in dim','Dim behind a dialog','0.15s ease-out','<code>--dur-fast</code>'],['Pop in','Centred dialog, from 96% scale with a slight rise','0.18s ease-out','<code>--dur-base</code> (0.22s)'],['Slide up','Bottom sheet','0.22s ease-out','<code>--dur-base</code>'],['Pop in','Quick-action labels','0.15s ease-out','<code>--dur-fast</code>'],['Fade and rise','Plays only when you move to another screen, never on clicks inside a screen (<code>.main.enter</code>)','0.25s ease-out','<code>--dur-base</code>'],['Glow','Selected list row','0.9s ease-out','<code>--dur-glow</code>'],['Typing dots','Assistant is replying','1s loop, 0.15s stagger','none']]);
+ var T=tbl(['Motion','Where','Time','Token'],[['Fade in dim','Dim behind a dialog','0.15s ease-out','<code>--dur-fast</code>'],['Pop in','Centred dialog, from 96% scale with a slight rise, no overshoot or bounce','0.22s strong ease-out (<code>--ease-out</code>)','<code>--dur-base</code> (0.22s)'],['Slide up','Bottom sheet','0.22s ease-out','<code>--dur-base</code>'],['Pop in','Quick-action labels','0.15s ease-out','<code>--dur-fast</code>'],['Fade and rise','Plays only when you move to another screen, never on clicks inside a screen (<code>.main.enter</code>)','0.25s ease-out','<code>--dur-base</code>'],['Press','Button while held down: shrinks to 97% so a tap feels answered','0.15s strong ease-out','<code>--press</code>, <code>--dur-fast</code>'],['Glow','Selected list row','0.9s ease-out','<code>--dur-glow</code>'],['Typing dots','Assistant is replying','1s loop, 0.15s stagger','none']]);
  return sec('ds-motion','Motion','Short, ease-out, and only when the device allows motion. Each example plays the real component.',
   '<div class="ds-lab">Try it</div><div class="mo-bar"><button class="btn" data-replay="dlg">Dialog open</button><button class="btn" data-replay="sheet">Bottom sheet</button><button class="btn" data-replay="glow">Selection glow</button></div>'+
   '<div class="ds-var"><div class="ds-col"><div class="ds-lab">Desktop · dialog</div><div class="mo-stage" id="moD"></div></div><div class="ds-col m"><div class="ds-lab">Mobile · bottom sheet</div><div class="mo-stage mb" id="moM"></div></div></div>'+
   '<div class="ds-lab">Selection glow</div><div class="card" style="max-width:460px"><div class="row" id="moRow"><button class="lrow" tabindex="-1"><span class="dot" style="background:var(--clay)"></span><div class="grow"><b>North Plot</b><small>Onion</small></div><span class="amt">2.40 ac</span></button></div></div>'+
   '<div class="ds-lab">Typing dots</div><div class="ds-demo"><span class="dots" aria-label="Assistant is typing"><i></i><i></i><i></i></span></div>'+
   '<div class="ds-lab">Timings</div>'+T+
-  '<div class="ds-fix"><b>Reduced motion</b><ul><li>Every animation sits inside <code>@media (prefers-reduced-motion: no-preference)</code>. When the device asks for less motion, things appear with no animation.</li><li id="rmNow">Your device: checking.</li><li>The mobile bottom sheet was animating even with reduced motion on. That is fixed here. Fix it in the prototype too.</li></ul></div>'+
+  '<div class="ds-fix"><b>Reduced motion</b><ul><li>Every animation sits inside <code>@media (prefers-reduced-motion: no-preference)</code>. When the device asks for less motion, things appear with no animation.</li><li>Hover styles apply only where a real pointer exists (<code>@media (hover: hover)</code>), so a tap on a phone never leaves a button looking hovered.</li><li id="rmNow">Your device: checking.</li><li>The mobile bottom sheet was animating even with reduced motion on. That is fixed here. Fix it in the prototype too.</li></ul></div>'+
   fix('Two values for the same thing',['Dialog pop is 0.18s, sheet slide is 0.22s and screen change is 0.25s. They now share <code>--dur-base</code> at 0.22s.']))
 }
 var ICMAP=[['home','house','Home'],['map','map','Lands, Draw land'],['sprout','flower1','Crops nav, Add crop'],['list','list-ul','Activity, Log activity'],['cloud','cloud-sun','Weather, partly cloudy forecast'],['chat','chat-dots','Assistant'],['warn','exclamation-triangle','Alerts, warning popup'],['leaf','tree','Brand, daily brief'],['plus','plus-lg','Floating button, zoom in'],['minus','dash-lg','Zoom out'],['search','search','Map search'],['locate','crosshair','My location'],['layers','layers','Map layers'],['chev','chevron-right','Link actions'],['trash','trash3','Delete'],['edit','pencil','Rename'],['x','x-lg','Close'],['check','check-lg','Done, success popup'],['send','send','Chat send'],['rupee','currency-rupee','Add expense'],['more','three-dots-vertical','Row actions menu trigger'],['sun','sun','Forecast: clear'],['cloudrain','cloud-rain','Forecast: rain']];
