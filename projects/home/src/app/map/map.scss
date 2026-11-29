@@ -139,9 +139,11 @@
   justify-content: center;
   cursor: pointer;
 
-  &:hover {
-    background-color: var(--mf-surface2) !important;
-    color: var(--mf-leaf-ink) !important;
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--mf-surface2) !important;
+      color: var(--mf-leaf-ink) !important;
+    }
   }
 }
 
@@ -166,13 +168,21 @@
   background-color: var(--mf-surface) !important;
   color: var(--mf-fg) !important;
   border: 1px solid var(--mf-line) !important;
-  transition: all 0.2s ease !important;
+  transition:
+    background-color var(--mf-dur-base) var(--mf-ease),
+    border-color var(--mf-dur-base) var(--mf-ease),
+    box-shadow var(--mf-dur-base) var(--mf-ease),
+    color var(--mf-dur-base) var(--mf-ease),
+    transform var(--mf-dur-base) var(--mf-ease),
+    opacity var(--mf-dur-base) var(--mf-ease) !important;
 }
 
-:host ::ng-deep .leaflet-bar a:hover {
-  background-color: var(--mf-surface) !important;
-  border-color: var(--mf-line) !important;
-  box-shadow: 0 2px 4px rgba(var(--mf-shadow-rgb), 0.08) !important;
+@media (hover: hover) {
+  :host ::ng-deep .leaflet-bar a:hover {
+    background-color: var(--mf-surface) !important;
+    border-color: var(--mf-line) !important;
+    box-shadow: 0 2px 4px rgba(var(--mf-shadow-rgb), 0.08) !important;
+  }
 }
 
 :host ::ng-deep .leaflet-layer-toggle-button {

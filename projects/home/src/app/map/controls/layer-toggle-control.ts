@@ -46,7 +46,7 @@ export class LayerToggleControl extends L.Control {
       border-radius: 50rem;
       color: var(--mf-muted);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color var(--mf-dur-base) var(--mf-ease), border-color var(--mf-dur-base) var(--mf-ease), box-shadow var(--mf-dur-base) var(--mf-ease), color var(--mf-dur-base) var(--mf-ease), transform var(--mf-dur-base) var(--mf-ease), opacity var(--mf-dur-base) var(--mf-ease);
       user-select: none;
     `;
 
@@ -60,7 +60,7 @@ export class LayerToggleControl extends L.Control {
       background: linear-gradient(135deg, var(--mf-leaf), var(--mf-leaf-ink));
       color: var(--mf-on-leaf);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color var(--mf-dur-base) var(--mf-ease), border-color var(--mf-dur-base) var(--mf-ease), box-shadow var(--mf-dur-base) var(--mf-ease), color var(--mf-dur-base) var(--mf-ease), transform var(--mf-dur-base) var(--mf-ease), opacity var(--mf-dur-base) var(--mf-ease);
       user-select: none;
     `;
 
@@ -100,7 +100,7 @@ export class LayerToggleControl extends L.Control {
         background: linear-gradient(135deg, var(--mf-leaf), var(--mf-leaf-ink));
         color: var(--mf-on-leaf);
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: background-color var(--mf-dur-base) var(--mf-ease), border-color var(--mf-dur-base) var(--mf-ease), box-shadow var(--mf-dur-base) var(--mf-ease), color var(--mf-dur-base) var(--mf-ease), transform var(--mf-dur-base) var(--mf-ease), opacity var(--mf-dur-base) var(--mf-ease);
         user-select: none;
       `;
       streetBtn.classList.add('active');
@@ -112,7 +112,7 @@ export class LayerToggleControl extends L.Control {
         border-radius: 50rem;
         color: var(--mf-muted);
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: background-color var(--mf-dur-base) var(--mf-ease), border-color var(--mf-dur-base) var(--mf-ease), box-shadow var(--mf-dur-base) var(--mf-ease), color var(--mf-dur-base) var(--mf-ease), transform var(--mf-dur-base) var(--mf-ease), opacity var(--mf-dur-base) var(--mf-ease);
         user-select: none;
       `;
       satelliteBtn.classList.remove('active');
@@ -124,7 +124,7 @@ export class LayerToggleControl extends L.Control {
         border-radius: 50rem;
         color: var(--mf-muted);
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: background-color var(--mf-dur-base) var(--mf-ease), border-color var(--mf-dur-base) var(--mf-ease), box-shadow var(--mf-dur-base) var(--mf-ease), color var(--mf-dur-base) var(--mf-ease), transform var(--mf-dur-base) var(--mf-ease), opacity var(--mf-dur-base) var(--mf-ease);
         user-select: none;
       `;
       streetBtn.classList.remove('active');
@@ -137,7 +137,7 @@ export class LayerToggleControl extends L.Control {
         background: linear-gradient(135deg, var(--mf-leaf), var(--mf-leaf-ink));
         color: var(--mf-on-leaf);
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: background-color var(--mf-dur-base) var(--mf-ease), border-color var(--mf-dur-base) var(--mf-ease), box-shadow var(--mf-dur-base) var(--mf-ease), color var(--mf-dur-base) var(--mf-ease), transform var(--mf-dur-base) var(--mf-ease), opacity var(--mf-dur-base) var(--mf-ease);
         user-select: none;
       `;
       satelliteBtn.classList.add('active');

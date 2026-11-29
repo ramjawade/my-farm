@@ -115,12 +115,16 @@
   transition: transform 0.2s ease-in-out;
 }
 
-.sunrise:hover i {
-  transform: scale(1.15) translateY(-2px);
+@media (hover: hover) {
+  .sunrise:hover i {
+    transform: scale(1.15) translateY(-2px);
+  }
 }
 
-.sunset:hover i {
-  transform: scale(1.15) translateY(-2px);
+@media (hover: hover) {
+  .sunset:hover i {
+    transform: scale(1.15) translateY(-2px);
+  }
 }
 
 .time-container {

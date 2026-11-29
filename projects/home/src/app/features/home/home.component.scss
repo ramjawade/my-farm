@@ -169,10 +169,12 @@
   border: 1px solid rgba(var(--mf-shadow-rgb), 0.05);
   background: var(--mf-surface);
 
-  &:hover {
-    border-color: rgba(var(--mf-leaf-rgb), 0.2);
-    background: var(--mf-leaf-soft);
-    box-shadow: 0 4px 12px rgba(var(--mf-leaf-rgb), 0.03);
+  @media (hover: hover) {
+    &:hover {
+      border-color: rgba(var(--mf-leaf-rgb), 0.2);
+      background: var(--mf-leaf-soft);
+      box-shadow: 0 4px 12px rgba(var(--mf-leaf-rgb), 0.03);
+    }
   }
 }
 
@@ -188,19 +190,27 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color var(--mf-dur-base) var(--mf-ease),
+    border-color var(--mf-dur-base) var(--mf-ease),
+    box-shadow var(--mf-dur-base) var(--mf-ease),
+    color var(--mf-dur-base) var(--mf-ease),
+    transform var(--mf-dur-base) var(--mf-ease),
+    opacity var(--mf-dur-base) var(--mf-ease);
   font-size: 0.75rem;
   padding: 0;
   flex-shrink: 0;
 
-  &:hover {
-    border-color: var(--mf-leaf);
-    background: rgba(var(--mf-leaf-rgb), 0.1);
-    color: var(--mf-leaf);
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--mf-leaf);
+      background: rgba(var(--mf-leaf-rgb), 0.1);
+      color: var(--mf-leaf);
 
-    i::before {
-      content: '\f272'; // bi-check in bootstrap icons
-      font-weight: bold;
+      i::before {
+        content: '\f272'; // bi-check in bootstrap icons
+        font-weight: bold;
+      }
     }
   }
 }
@@ -209,10 +219,12 @@
   border: 1px solid rgba(var(--mf-shadow-rgb), 0.05);
   background: var(--mf-surface);
 
-  &:hover {
-    border-color: rgba(var(--mf-sky-rgb), 0.2);
-    background: var(--mf-sky-soft);
-    box-shadow: 0 4px 12px rgba(var(--mf-sky-rgb), 0.03);
+  @media (hover: hover) {
+    &:hover {
+      border-color: rgba(var(--mf-sky-rgb), 0.2);
+      background: var(--mf-sky-soft);
+      box-shadow: 0 4px 12px rgba(var(--mf-sky-rgb), 0.03);
+    }
   }
 }
 

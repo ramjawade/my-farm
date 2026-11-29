@@ -129,6 +129,8 @@
   --mf-dur-fast: 0.15s;
   --mf-dur-base: 0.22s;
   --mf-ease: ease-out;
+  --mf-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --mf-press: 0.97;
 
   color-scheme: light;
 }

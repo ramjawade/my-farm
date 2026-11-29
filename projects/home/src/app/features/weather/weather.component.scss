@@ -104,8 +104,10 @@
   &::-webkit-scrollbar-thumb {
     background: rgba(var(--mf-leaf-rgb), 0.15);
     border-radius: 10px;
-    &:hover {
-      background: rgba(var(--mf-leaf-rgb), 0.3);
+    @media (hover: hover) {
+      &:hover {
+        background: rgba(var(--mf-leaf-rgb), 0.3);
+      }
     }
   }
 
@@ -135,12 +137,20 @@
   background: var(--mf-surface);
   border-radius: 16px;
   border: 1px solid rgba(var(--mf-leaf-rgb), 0.05);
-  transition: all 0.2s ease-in-out;
+  transition:
+    background-color var(--mf-dur-base) var(--mf-ease),
+    border-color var(--mf-dur-base) var(--mf-ease),
+    box-shadow var(--mf-dur-base) var(--mf-ease),
+    color var(--mf-dur-base) var(--mf-ease),
+    transform var(--mf-dur-base) var(--mf-ease),
+    opacity var(--mf-dur-base) var(--mf-ease);
 
-  &:hover {
-    background: rgba(var(--mf-leaf-rgb), 0.08);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(var(--mf-leaf-rgb), 0.06);
+  @media (hover: hover) {
+    &:hover {
+      background: rgba(var(--mf-leaf-rgb), 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(var(--mf-leaf-rgb), 0.06);
+    }
   }
 }
 
@@ -223,7 +233,13 @@
   padding: 20px;
   position: relative;
   overflow: hidden;
-  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition:
+    background-color var(--mf-dur-base) var(--mf-ease),
+    border-color var(--mf-dur-base) var(--mf-ease),
+    box-shadow var(--mf-dur-base) var(--mf-ease),
+    color var(--mf-dur-base) var(--mf-ease),
+    transform var(--mf-dur-base) var(--mf-ease),
+    opacity var(--mf-dur-base) var(--mf-ease);
   margin-top: auto;
 
   &::before {
@@ -236,15 +252,17 @@
     background: var(--mf-leaf);
   }
 
-  &:hover {
-    background: linear-gradient(
-      135deg,
-      rgba(var(--mf-leaf-rgb), 0.07),
-      rgba(var(--mf-leaf-rgb), 0.11)
-    );
-    border-color: rgba(var(--mf-leaf-rgb), 0.4);
-    box-shadow: 0 6px 18px rgba(var(--mf-leaf-rgb), 0.06);
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    &:hover {
+      background: linear-gradient(
+        135deg,
+        rgba(var(--mf-leaf-rgb), 0.07),
+        rgba(var(--mf-leaf-rgb), 0.11)
+      );
+      border-color: rgba(var(--mf-leaf-rgb), 0.4);
+      box-shadow: 0 6px 18px rgba(var(--mf-leaf-rgb), 0.06);
+      transform: translateY(-2px);
+    }
   }
 
   .ai-badge {
@@ -289,7 +307,9 @@
   transition:
     background-color 0.15s ease-in-out,
     color 0.15s ease-in-out;
-  &:hover {
-    background-color: rgba(var(--mf-leaf-rgb), 0.05) !important;
+  @media (hover: hover) {
+    &:hover {
+      background-color: rgba(var(--mf-leaf-rgb), 0.05) !important;
+    }
   }
 }
