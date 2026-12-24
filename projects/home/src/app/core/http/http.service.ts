@@ -1,13 +1,17 @@
 import { I18n } from '../i18n/i18n.service';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
+import { Observable, firstValueFrom, timeout } from 'rxjs';
 import { EnvironmentService } from '../services/environment.service';
 import { LoaderService, ToastService } from 'shared';
 
 /** Per-request options. The chat shows its own typing dots, so it turns the app-wide loader off. */
 export interface RequestOptions {
   showLoader?: boolean;
+  /** Skip the "server unreachable" toast. For callers that retry or show their own message. */
+  errorToast?: boolean;
+  /** Give up after this many milliseconds; the request then rejects with rxjs `TimeoutError`. */
+  timeoutMs?: number;
 }
 
 /**
@@ -60,10 +64,14 @@ export class HttpService {
   }
 
   post<T>(path: string, body: unknown, options?: RequestOptions): Promise<T> {
-    return this.withLoader(
-      this.withErrorToast(
-        firstValueFrom(this.http.post<T>(this.url(path), body, { headers: this.headers() })),
+    const request = firstValueFrom(
+      this.withTimeout(
+        this.http.post<T>(this.url(path), body, { headers: this.headers() }),
+        options,
       ),
+    );
+    return this.withLoader(
+      options?.errorToast === false ? request : this.withErrorToast(request),
       options,
     );
   }
@@ -91,6 +99,10 @@ export class HttpService {
       ),
       options,
     );
+  }
+
+  private withTimeout<T>(request: Observable<T>, options?: RequestOptions): Observable<T> {
+    return options?.timeoutMs ? request.pipe(timeout(options.timeoutMs)) : request;
   }
 
   /** Shows the app-wide loader for the duration of one request, unless `showLoader` is false. */

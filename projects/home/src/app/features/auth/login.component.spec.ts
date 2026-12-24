@@ -13,7 +13,7 @@ import {
 import { LanguageService } from '../../core/i18n/language.service';
 import { FarmerRegistrationData } from '../farmer-registration/farmer-registration.models';
 import { FarmerRegistrationService } from '../farmer-registration/farmer-registration.service';
-import { LoginComponent } from './login.component';
+import { LoginComponent, WAKE_STAGE_MS } from './login.component';
 
 const farmer = { id: 7, fullName: 'Rajesh Patil', phone: '9822012345' } as FarmerRegistrationData;
 const session: SessionResult = { token: 'tok', farmer };
@@ -128,6 +128,32 @@ describe('LoginComponent', () => {
     await tap('1', '2', '3', '4', 'ok');
     expect(alertText()).toBe('login.errUnreachable');
     expect(login).not.toHaveBeenCalled();
+  });
+
+  it('says the server is waking while a slow first sign-in waits, then clears it', async () => {
+    let answer!: (o: SessionOutcome) => void;
+    createSession.and.returnValue(new Promise<SessionOutcome>((r) => (answer = r)));
+    const note = () => host.querySelector('[data-testid="wake-note"]')?.textContent?.trim();
+    await toPinStep();
+    await tap('1', '2', '3', '4', 'ok');
+    expect(note()).toBeUndefined();
+
+    jasmine.clock().tick(WAKE_STAGE_MS[0]);
+    fixture.detectChanges();
+    expect(note()).toBe('login.waking1');
+    jasmine.clock().tick(WAKE_STAGE_MS[1] - WAKE_STAGE_MS[0]);
+    fixture.detectChanges();
+    expect(note()).toBe('login.waking2');
+    jasmine.clock().tick(WAKE_STAGE_MS[2] - WAKE_STAGE_MS[1]);
+    fixture.detectChanges();
+    expect(note()).toBe('login.waking3');
+
+    answer({ status: 'unreachable' });
+    for (let i = 0; i < 10; i++) await Promise.resolve();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(note()).toBeUndefined();
+    expect(alertText()).toBe('login.errUnreachable');
   });
 
   it('Change returns to the number step and clears the PIN', async () => {

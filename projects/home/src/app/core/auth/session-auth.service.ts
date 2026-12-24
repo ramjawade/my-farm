@@ -11,6 +11,23 @@ import {
   SessionResponse,
 } from '../api/contracts';
 
+/** How long the first sign-in keeps trying while a sleeping server starts (Render free plan). */
+export const WAKE_BUDGET_MS = 60_000;
+/** Pauses between tries; the last one repeats until the budget runs out. */
+export const WAKE_RETRY_DELAYS_MS: readonly number[] = [2_000, 4_000, 8_000];
+
+/** What a sleeping or starting server looks like from the browser: no answer at all
+ * (status 0, which is also how an error page without CORS headers shows up) or a
+ * gateway error from the host while the app boots. Any other answer is real. */
+function isWaking(err: unknown): boolean {
+  return (
+    err instanceof HttpErrorResponse &&
+    (err.status === 0 || err.status === 502 || err.status === 503 || err.status === 504)
+  );
+}
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
 export interface SessionResult {
   token: string;
   farmer: FarmerRegistrationData;
@@ -80,19 +97,36 @@ export class SessionAuthService {
 
   /** Exchange phone + PIN for a session. The backend's status code maps
    * straight to the outcome — `404 -> no-account`, `401 -> wrong-pin`, `429 -> locked` — so
-   * there is no separate "does this phone exist" pre-check. */
+   * there is no separate "does this phone exist" pre-check.
+   *
+   * The free Render server sleeps when idle, so the first sign-in of the day can hit it
+   * while it starts. Only those failures (see `isWaking`) are tried again, with a pause
+   * between tries, for up to `WAKE_BUDGET_MS` in all. A wrong PIN, a lock or any other
+   * answer from the server is never retried. Each try is limited to the time left, so the
+   * whole call ends within the budget. */
   async createSession(phone: string, pin: string): Promise<SessionOutcome> {
-    try {
-      const body: SessionRequest = { phone, pin };
-      const resp = await this.httpService.post<SessionResponse>('/auth/session', body);
-      return { status: 'ok', result: { token: resp.token, farmer: mapFarmer(resp.farmer) } };
-    } catch (err) {
-      if (err instanceof HttpErrorResponse) {
-        if (err.status === 404) return { status: 'no-account' };
-        if (err.status === 401) return { status: 'wrong-pin' };
-        if (err.status === 429) return { status: 'locked' };
+    const body: SessionRequest = { phone, pin };
+    const deadline = Date.now() + WAKE_BUDGET_MS;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const resp = await this.httpService.post<SessionResponse>('/auth/session', body, {
+          showLoader: false,
+          errorToast: false,
+          timeoutMs: Math.max(deadline - Date.now(), 1),
+        });
+        return { status: 'ok', result: { token: resp.token, farmer: mapFarmer(resp.farmer) } };
+      } catch (err) {
+        if (err instanceof HttpErrorResponse) {
+          if (err.status === 404) return { status: 'no-account' };
+          if (err.status === 401) return { status: 'wrong-pin' };
+          if (err.status === 429) return { status: 'locked' };
+        }
+        const pause = WAKE_RETRY_DELAYS_MS[Math.min(attempt, WAKE_RETRY_DELAYS_MS.length - 1)];
+        if (!isWaking(err) || Date.now() + pause >= deadline) {
+          return { status: 'unreachable' };
+        }
+        await sleep(pause);
       }
-      return { status: 'unreachable' };
     }
   }
 

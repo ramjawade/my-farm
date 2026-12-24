@@ -733,19 +733,19 @@ var LG_T={
   pinTitle:'तुमचा PIN टाका',number:'नंबर',change:'बदला',createTitle:'नवीन PIN निवडा',confirmTitle:'PIN पुन्हा टाका',pinHint:'4 अंकी PIN — लक्षात राहील असा',
   nameTitle:'नवीन शेतकरी, स्वागत आहे!',nameHint:'हा नंबर नवीन आहे. तुमचे नाव सांगा.',nameLabel:'तुमचे पूर्ण नाव',namePh:'उदा. राजेश पाटील',next:'पुढे चला',
   doneTitle:'स्वागत आहे',opening:'तुमची शेती उघडत आहे…',safe:'तुमची माहिती सुरक्षित आहे',showPin:'PIN दाखवा',hidePin:'PIN लपवा',
-  badPhone:'कृपया 10 अंकी नंबर टाका',shortPin:'PIN 4 अंकी असावा',wrongPin:'चुकीचा PIN. पुन्हा प्रयत्न करा.',mismatch:'दोन्ही PIN जुळत नाहीत. पुन्हा निवडा.',shortName:'कृपया पूर्ण नाव लिहा'},
+  badPhone:'कृपया 10 अंकी नंबर टाका',shortPin:'PIN 4 अंकी असावा',wrongPin:'चुकीचा PIN. पुन्हा प्रयत्न करा.',mismatch:'दोन्ही PIN जुळत नाहीत. पुन्हा निवडा.',shortName:'कृपया पूर्ण नाव लिहा',wake1:'सर्व्हर सुरू होत आहे. पहिल्यांदा लॉगिनला एक मिनिटापर्यंत वेळ लागू शकतो.',wake2:'अजून सुरू होत आहे. कृपया ही स्क्रीन उघडी ठेवा.',wake3:'बस, थोडाच वेळ…'},
  hi:{greet:'राम राम जी 🙏',tagline:'आपकी खेती का भरोसेमंद साथी।',f1:'खेत का नक्शा',f2:'कामों का रिकॉर्ड',f3:'खर्च का हिसाब',f4:'मौसम',
   phoneTitle:'आपका मोबाइल नंबर',phoneHint:'लॉगिन के लिए 10 अंकों का नंबर डालें',newHere:'नए हैं? बस नंबर डालें — हम खाता बना देंगे।',
   pinTitle:'अपना PIN डालें',number:'नंबर',change:'बदलें',createTitle:'नया PIN चुनें',confirmTitle:'PIN दोबारा डालें',pinHint:'4 अंकों का PIN — जो याद रहे',
   nameTitle:'नए किसान, स्वागत है!',nameHint:'यह नंबर नया है। अपना नाम बताएं।',nameLabel:'आपका पूरा नाम',namePh:'जैसे: राजेश पाटिल',next:'आगे बढ़ें',
   doneTitle:'स्वागत है',opening:'आपकी खेती खुल रही है…',safe:'आपकी जानकारी सुरक्षित है',showPin:'PIN दिखाएं',hidePin:'PIN छिपाएं',
-  badPhone:'कृपया 10 अंकों का नंबर डालें',shortPin:'PIN 4 अंकों का होना चाहिए',wrongPin:'गलत PIN। फिर से कोशिश करें।',mismatch:'दोनों PIN मेल नहीं खाते। फिर से चुनें।',shortName:'कृपया पूरा नाम लिखें'},
+  badPhone:'कृपया 10 अंकों का नंबर डालें',shortPin:'PIN 4 अंकों का होना चाहिए',wrongPin:'गलत PIN। फिर से कोशिश करें।',mismatch:'दोनों PIN मेल नहीं खाते। फिर से चुनें।',shortName:'कृपया पूरा नाम लिखें',wake1:'सर्वर शुरू हो रहा है। पहली बार साइन इन में एक मिनट तक लग सकता है।',wake2:'अभी भी शुरू हो रहा है। कृपया यह स्क्रीन खुली रखें।',wake3:'बस थोड़ी देर और…'},
  en:{greet:'Namaste, friends 🙏',tagline:'Your farm’s trusted companion.',f1:'Field map',f2:'Work diary',f3:'Expenses',f4:'Weather',
   phoneTitle:'Your mobile number',phoneHint:'Enter your 10-digit number to sign in',newHere:'New here? Just enter your number — we’ll set up your account.',
   pinTitle:'Enter your PIN',number:'Number',change:'Change',createTitle:'Choose a new PIN',confirmTitle:'Enter the PIN again',pinHint:'4 digits — one you’ll remember',
   nameTitle:'Welcome, new farmer!',nameHint:'This number is new. Tell us your name.',nameLabel:'Your full name',namePh:'e.g. Rajesh Patil',next:'Next',
   doneTitle:'Welcome',opening:'Opening your farm…',safe:'Your information is safe with us',showPin:'Show PIN',hidePin:'Hide PIN',
-  badPhone:'Please enter a 10-digit number',shortPin:'PIN must be 4 digits',wrongPin:'Wrong PIN. Please try again.',mismatch:'The PINs don’t match. Choose again.',shortName:'Please write your full name'}
+  badPhone:'Please enter a 10-digit number',shortPin:'PIN must be 4 digits',wrongPin:'Wrong PIN. Please try again.',mismatch:'The PINs don’t match. Choose again.',shortName:'Please write your full name',wake1:'Waking up the server. The first sign-in can take up to a minute.',wake2:'Still waking up. Please keep this screen open.',wake3:'Almost there…'}
 };
 var LG_DEV='०१२३४५६७८९',LG_TITLE={phone:'phoneTitle',pin:'pinTitle',create:'createTitle',confirm:'confirmTitle',name:'nameTitle'},LG_BUF={phone:'phone',pin:'pin',create:'newPin',confirm:'confirm'};
 var LG_SUNMARK='<svg viewBox="-24 -24 48 48" width="30" height="30" aria-hidden="true"><circle r="9" fill="currentColor"/><circle r="15" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="2 3.9"/></svg>';
@@ -1638,23 +1638,26 @@ function mk(el,mode){
         '<button type="button" class="lg-eye" data-lgeye aria-pressed="'+g.reveal+'">'+ic(g.reveal?'eyeoff':'eye',18)+'<span>'+(g.reveal?L.hidePin:L.showPin)+'</span></button>'}
     if(st==='name')o+='<form data-lgname novalidate><label class="lg-label" for="lgname-'+mode+'">'+L.nameLabel+'</label><input id="lgname-'+mode+'" class="lg-input'+(shake==='name'?' lg-shake lg-bad':'')+'" data-lgin type="text" autocomplete="name" placeholder="'+L.namePh+'" value="'+lgEsc(g.name)+'"><button type="submit" class="'+(B?'lg-go':'btn p lg-block')+'">'+L.next+ic('arrowr',18)+'</button></form>';
     if(st==='done')o+='<div class="lg-done"><div class="lg-tick">'+ic('check',40)+'</div></div>';
+    if(g.busy&&g.wake)o+='<div class="lg-hint" role="status">'+ic('info',18)+'<span>'+L['wake'+g.wake]+'</span></div>';
     if(g.err)o+='<div class="lg-err" role="alert">'+ic('warn',18)+'<span>'+L[g.err]+'</span></div>';
     if(st==='phone')o+='<div class="lg-hint">'+ic('info',18)+'<span>'+L.newHere+'</span></div>';
     if(key)o+='<div class="lg-pad" role="group" aria-label="Number keypad">'+['1','2','3','4','5','6','7','8','9','del','0','ok'].map(function(k){
       var lab=k==='del'?ic('bksp',22):k==='ok'?(g.busy?'<span class="lg-spin"></span>':ic('arrowr',22)):(g.lang==='en'?k:k+'<small>'+LG_DEV[+k]+'</small>');
       return '<button type="button" class="lg-key'+(k==='del'?' del':k==='ok'?' ok':'')+'" data-lgk="'+k+'"'+(k==='del'?' aria-label="Delete"':k==='ok'?' aria-label="Next"':'')+(g.busy?' disabled':'')+'>'+lab+'</button>'}).join('')+'</div>';
     o+='<p class="lg-safe">'+ic('shield',15)+'<button type="button" class="lnk" data-go="legal" style="margin:0;padding:0;font-weight:500">'+L.safe+'</button></p>';
-    if(!FINAL&&mode==='d')o+='<p class="lg-demo">Demo: a number ending in 0 → new farmer · PIN 1234 signs in</p>';
+    if(!FINAL&&mode==='d')o+='<p class="lg-demo">Demo: a number ending in 0 → new farmer · ending in 9 → server waking up · PIN 1234 signs in</p>';
     o+='</div></div></section>';
     return '<div class="lg lg-'+(B?'b':'a')+'" lang="'+g.lang+'" tabindex="-1">'+o+'</div>';
   }
   function lgGo(st){S.lg.step=st;S.lg.err=null;render()}
   function lgFail(err,where){S.lg.err=err;S.lg.shake=where;render()}
   function lgBusy(fn){var g=S.lg;g.busy=true;render();setTimeout(function(){g.busy=false;if(S.lg===g&&S.screen==='login')fn()},900)}
+  // server asleep: sign-in keeps trying for up to a minute and says so in stages (shortened here: 3s, 6s, 9s)
+  function lgWake(fn){var g=S.lg;g.busy=true;g.wake=0;render();[1,2,3].forEach(function(n){setTimeout(function(){if(S.lg===g&&g.busy){g.wake=n;render()}},n*3000)});setTimeout(function(){g.busy=false;g.wake=0;if(S.lg===g&&S.screen==='login')fn()},11000)}
   function lgDone(){var g=S.lg;lgGo('done');setTimeout(function(){if(S.lg===g&&S.screen==='login'&&g.step==='done'){S.lg=null;S.screen=okScreen('home')?'home':firstOk();render()}},1600)}
   function lgSubmit(){var g=S.lg;
     if(g.step==='phone'){if(g.phone.length!==10)return lgFail('badPhone','num');g.pin='';g.isNew=false;return lgGo('pin')}
-    if(g.step==='pin'){if(g.pin.length!==4)return lgFail('shortPin','pin');return lgBusy(function(){if(g.phone.slice(-1)==='0'){g.isNew=true;g.name='';g.focusName=true;lgGo('name')}else if(g.pin==='1234')lgDone();else{g.pin='';lgFail('wrongPin','pin')}})}
+    if(g.step==='pin'){if(g.pin.length!==4)return lgFail('shortPin','pin');return (g.phone.slice(-1)==='9'?lgWake:lgBusy)(function(){if(g.phone.slice(-1)==='0'){g.isNew=true;g.name='';g.focusName=true;lgGo('name')}else if(g.pin==='1234')lgDone();else{g.pin='';lgFail('wrongPin','pin')}})}
     if(g.step==='create'){if(g.newPin.length!==4)return lgFail('shortPin','pin');g.confirm='';return lgGo('confirm')}
     if(g.step==='confirm'){if(g.confirm!==g.newPin){g.newPin='';g.confirm='';g.step='create';return lgFail('mismatch','pin')}return lgBusy(lgDone)}
   }

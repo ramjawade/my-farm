@@ -162,6 +162,17 @@
           }
         }
 
+        @if (wakeStage() > 0) {
+          <div
+            class="alert alert-info d-flex gap-2 align-items-start mt-3 mb-0 py-2"
+            role="status"
+            data-testid="wake-note"
+          >
+            <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+            <span>{{ 'login.waking' + wakeStage() | translate }}</span>
+          </div>
+        }
+
         @if (error(); as messageKey) {
           <div
             class="alert alert-danger d-flex gap-2 align-items-start mt-3 mb-0 py-2"
