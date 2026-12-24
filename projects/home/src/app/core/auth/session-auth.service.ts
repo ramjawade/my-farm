@@ -26,7 +26,17 @@ function isWaking(err: unknown): boolean {
   );
 }
 
-const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+/** Waits `ms`, or less if `signal` aborts first. */
+const sleep = (ms: number, signal?: AbortSignal) =>
+  new Promise<void>((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', done);
+      resolve();
+    };
+    const timer = setTimeout(done, ms);
+    signal?.addEventListener('abort', done);
+  });
 
 export interface SessionResult {
   token: string;
@@ -40,7 +50,8 @@ export type SessionOutcome =
   | { status: 'no-account' }
   | { status: 'wrong-pin' }
   | { status: 'locked' }
-  | { status: 'unreachable' };
+  | { status: 'unreachable' }
+  | { status: 'cancelled' };
 
 /** Outcome of a registration attempt. */
 export type RegisterOutcome =
@@ -103,19 +114,25 @@ export class SessionAuthService {
    * while it starts. Only those failures (see `isWaking`) are tried again, with a pause
    * between tries, for up to `WAKE_BUDGET_MS` in all. A wrong PIN, a lock or any other
    * answer from the server is never retried. Each try is limited to the time left, so the
-   * whole call ends within the budget. */
-  async createSession(phone: string, pin: string): Promise<SessionOutcome> {
+   * whole call ends within the budget.
+   *
+   * Aborting `signal` cancels the request in flight, stops the retries and ends the call
+   * as `cancelled`. */
+  async createSession(phone: string, pin: string, signal?: AbortSignal): Promise<SessionOutcome> {
     const body: SessionRequest = { phone, pin };
     const deadline = Date.now() + WAKE_BUDGET_MS;
     for (let attempt = 0; ; attempt++) {
+      if (signal?.aborted) return { status: 'cancelled' };
       try {
         const resp = await this.httpService.post<SessionResponse>('/auth/session', body, {
           showLoader: false,
           errorToast: false,
           timeoutMs: Math.max(deadline - Date.now(), 1),
+          signal,
         });
         return { status: 'ok', result: { token: resp.token, farmer: mapFarmer(resp.farmer) } };
       } catch (err) {
+        if (signal?.aborted) return { status: 'cancelled' };
         if (err instanceof HttpErrorResponse) {
           if (err.status === 404) return { status: 'no-account' };
           if (err.status === 401) return { status: 'wrong-pin' };
@@ -125,7 +142,7 @@ export class SessionAuthService {
         if (!isWaking(err) || Date.now() + pause >= deadline) {
           return { status: 'unreachable' };
         }
-        await sleep(pause);
+        await sleep(pause, signal);
       }
     }
   }
