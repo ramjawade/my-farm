@@ -1,0 +1,22 @@
+name: Bug
+description: Something on the app is broken. Small bugs can go straight to a PR.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: Where in the app, what you did, what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How we'll know it's fixed
+      placeholder: "- [ ] ..."

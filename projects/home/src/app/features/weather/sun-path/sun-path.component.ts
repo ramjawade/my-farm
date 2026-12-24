@@ -1,16 +1,17 @@
 import { TranslatePipe } from '@ngx-translate/core';
 import { Component, computed, input, OnDestroy, OnInit, signal } from '@angular/core';
+import { LocalDatePipe } from '../../../core/i18n/localized.pipes';
 
 @Component({
   selector: 'app-sun-path',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, LocalDatePipe],
   templateUrl: './sun-path.component.html',
   styleUrl: './sun-path.component.scss',
 })
 export class SunPathComponent implements OnInit, OnDestroy {
-  // Inputs for customizable sunrise/sunset times
-  readonly sunriseTime = input('6:01 AM');
-  readonly sunsetTime = input('6:54 PM');
+  // Today's sunrise and sunset in epoch ms; absent shows a dash.
+  readonly sunrise = input<number>();
+  readonly sunset = input<number>();
 
   // Dynamic live clock signal
   readonly currentTime = signal('');
@@ -43,22 +44,11 @@ export class SunPathComponent implements OnInit, OnDestroy {
   // Dasharray configuration
   readonly dashArray = `${this.circumference} ${this.circumference}`;
 
-  // Helper method to parse time string (e.g. "6:01 AM") into seconds since midnight
-  private parseTimeToSeconds(timeStr: string): number {
-    const match = timeStr.match(/^(\d+):(\d+)\s*(AM|PM)$/i);
-    if (!match) return 0;
-
-    let hours = parseInt(match[1], 10);
-    const minutes = parseInt(match[2], 10);
-    const ampm = match[3].toUpperCase();
-
-    if (ampm === 'PM' && hours !== 12) {
-      hours += 12;
-    } else if (ampm === 'AM' && hours === 12) {
-      hours = 0;
-    }
-
-    return (hours * 60 + minutes) * 60;
+  /** Seconds since local midnight, or null when the time is unknown. */
+  private secondsOfDay(time: number | undefined): number | null {
+    if (time === undefined) return null;
+    const date = new Date(time);
+    return (date.getHours() * 60 + date.getMinutes()) * 60;
   }
 
   // Reactively track the current time in seconds, floored to 30-minute intervals
@@ -73,19 +63,21 @@ export class SunPathComponent implements OnInit, OnDestroy {
 
   // Reactively calculate whether it is currently daytime (based on the 30-minute floored time)
   readonly isDaytime = computed(() => {
-    const sunrise = this.parseTimeToSeconds(this.sunriseTime());
-    const sunset = this.parseTimeToSeconds(this.sunsetTime());
+    const sunrise = this.secondsOfDay(this.sunrise());
+    const sunset = this.secondsOfDay(this.sunset());
     const current = this.flooredTimeSeconds();
 
+    if (sunrise === null || sunset === null) return false;
     return current > sunrise && current < sunset;
   });
 
   // Reactively calculate live daylight progress (value between 0 and 1) based on the 30-minute floored time
   readonly liveProgress = computed(() => {
-    const sunrise = this.parseTimeToSeconds(this.sunriseTime());
-    const sunset = this.parseTimeToSeconds(this.sunsetTime());
+    const sunrise = this.secondsOfDay(this.sunrise());
+    const sunset = this.secondsOfDay(this.sunset());
     const current = this.flooredTimeSeconds();
 
+    if (sunrise === null || sunset === null) return 0;
     if (current <= sunrise) return 0;
     if (current >= sunset) return 1;
 
@@ -97,9 +89,11 @@ export class SunPathComponent implements OnInit, OnDestroy {
 
   // Reactively calculate live nighttime progress (value between 0 and 1) based on the 30-minute floored time
   readonly nightProgress = computed(() => {
-    const sunrise = this.parseTimeToSeconds(this.sunriseTime());
-    const sunset = this.parseTimeToSeconds(this.sunsetTime());
+    const sunrise = this.secondsOfDay(this.sunrise());
+    const sunset = this.secondsOfDay(this.sunset());
     const current = this.flooredTimeSeconds();
+
+    if (sunrise === null || sunset === null) return 0;
 
     const totalSecondsInDay = 24 * 3600;
     const nightDuration = totalSecondsInDay - sunset + sunrise;

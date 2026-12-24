@@ -935,6 +935,7 @@
     "byMonth": "महीने के अनुसार खर्च"
   },
   "weather": {
+    "credit": "मौसम की जानकारी: Open-Meteo.com",
     "setLocation": "अपनी जगह तय करें",
     "dashboardTitle": "स्मार्ट खेती डैशबोर्ड",
     "beta": "बीटा",

@@ -2975,6 +2975,95 @@
         "title": "FarmerUpdate",
         "type": "object"
       },
+      "ForecastDay": {
+        "description": "One day of the forecast, in the location's own time zone.",
+        "properties": {
+          "condition": {
+            "title": "Condition",
+            "type": "string"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "rain_chance": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rain Chance"
+          },
+          "rainfall_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rainfall Mm"
+          },
+          "sunrise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sunrise"
+          },
+          "sunset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sunset"
+          },
+          "temp_max": {
+            "title": "Temp Max",
+            "type": "number"
+          },
+          "temp_min": {
+            "title": "Temp Min",
+            "type": "number"
+          },
+          "uv_index": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uv Index"
+          }
+        },
+        "required": [
+          "date",
+          "temp_max",
+          "temp_min",
+          "condition",
+          "icon"
+        ],
+        "title": "ForecastDay",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -4087,6 +4176,14 @@
               }
             ],
             "title": "Fetched At"
+          },
+          "forecast": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ForecastDay"
+            },
+            "title": "Forecast",
+            "type": "array"
           },
           "source": {
             "title": "Source",

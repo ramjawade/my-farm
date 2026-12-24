@@ -6,12 +6,14 @@ export interface CurrentWeather {
   humidity: number;
   windSpeed: number;
   windDirection?: number;
-  rainProbability: number;
+  /** Absent when there is no forecast to read it from. */
+  rainProbability?: number;
   rainfall?: number;
   pressure?: number;
   uvIndex?: number;
   visibility?: number;
-  feelsLikeRange?: { min: number; max: number };
+  sunrise?: number;
+  sunset?: number;
   fetchedAt: number;
 }
 
@@ -21,7 +23,7 @@ export interface ForecastDay {
   tempMin: number;
   condition: string;
   conditionCode: string;
-  rainProbability: number;
+  rainProbability?: number;
   rainfall?: number;
   uvIndex?: number;
   sunrise?: number;
@@ -68,7 +70,21 @@ export interface WeatherError {
 
 export type WeatherDataSource = 'live' | 'cache' | 'demo';
 
-// OpenWeatherMap API response types (internal)
+/** One day of the backend `/weather` forecast. */
+export interface ForecastDayResponse {
+  date: string;
+  temp_max: number;
+  temp_min: number;
+  condition: string;
+  icon: string;
+  rain_chance?: number | null;
+  rainfall_mm?: number | null;
+  uv_index?: number | null;
+  sunrise?: number | null;
+  sunset?: number | null;
+}
+
+// Current conditions use the OpenWeather-style keys (internal)
 export interface OpenWeatherResponse {
   main: {
     temp: number;
@@ -85,15 +101,4 @@ export interface OpenWeatherResponse {
   dt: number;
   sys?: { sunrise?: number; sunset?: number; country?: string };
   uvi?: number;
-}
-
-export interface OpenWeatherForecastResponse {
-  list: Array<{
-    dt: number;
-    main: { temp_max: number; temp_min: number; temp: number };
-    weather: Array<{ id: number; main: string; icon: string }>;
-    clouds: { all: number };
-    pop: number;
-    rain?: { '3h': number };
-  }>;
 }
