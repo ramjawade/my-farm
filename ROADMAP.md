@@ -57,7 +57,7 @@ it, not this section, when the backend changes). Visual counterpart: the
   (`SessionAuthService`); there is no offline sign-in. Firebase phone OTP is
   a deferred add-on (a verify step before the same JWT) — Backend Stage 7.
 - Live weather and a 7-day forecast from Open-Meteo (no key), fetched by the
-  backend with a 30-min cache and a fallback (API → cache → sample data).
+  backend with a 30-min cache and a fallback (API → cache → sample data). Spec: `openspec/specs/weather-data`.
 
 **MVP1 — client-presentable prototype** (full findings/decisions history:
 git log for `claude/mvp1-*` branches)

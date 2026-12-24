@@ -25,4 +25,4 @@ schema change run `python scripts/export_openapi.py` (from `projects/backend/`) 
 
 - [x] 3.1 Remove `WEATHER_API_SETUP.md`; update `ROADMAP.md` weather line; note Open-Meteo terms in the README's data sources if listed.
 - [x] 3.2 `npm run lint`, `npm run build`, `npm test`; backend `ruff`, `mypy`, `pytest`.
-- [ ] 3.3 Mark the PR ready (issue #410 moves to Review); after CI is green, `/opsx:archive` on the branch (sync `openspec/specs/weather-data`, tick the roadmap).
+- [x] 3.3 Mark the PR ready (issue #410 moves to Review); after CI is green, `/opsx:archive` on the branch (sync `openspec/specs/weather-data`, tick the roadmap).
