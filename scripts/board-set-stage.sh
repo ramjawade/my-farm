@@ -13,6 +13,7 @@
 #   PROJECT_TOKEN  classic token with the `project` scope (repo secret PROJECT_TOKEN).
 #                  If it is empty, only the label moves and the board card does not.
 #   AUTO           set to 1 for automatic moves, which skip issues on Hold
+#   BOARD_TITLE    board to use, by title (default "farm", any case)
 #   GITHUB_REPOSITORY, BOARD_OWNER, BOARD_NUMBER  optional overrides
 set -euo pipefail
 
@@ -24,7 +25,8 @@ REPO="${GITHUB_REPOSITORY:-ramjawade/my-farm}"
 # and that lookup fails with "unknown owner type" for a token with only the
 # `project` scope.
 OWNER="${BOARD_OWNER:-@me}"
-NUMBER="${BOARD_NUMBER:-6}"
+BOARD_TITLE="${BOARD_TITLE:-farm}"
+NUMBER="${BOARD_NUMBER:-}"
 STAGES="Backlog Spec Build Review Deploy Testing Hold Done"
 
 case " $STAGES " in
@@ -78,6 +80,18 @@ if [ -z "${PROJECT_TOKEN:-}" ]; then
   exit 0
 fi
 export GH_TOKEN="$PROJECT_TOKEN"
+# Find the board by its title ("farm"), not a fixed number: the owner has more
+# than one project, and number 6 was not the "farm" board.
+projects=$(gh project list --owner "$OWNER" --format json --limit 100)
+echo "Projects: $(echo "$projects" | jq -r '[.projects[] | "#\(.number) \(.title)"] | join(", ")')"
+if [ -z "$NUMBER" ]; then
+  NUMBER=$(echo "$projects" | jq -r --arg t "$BOARD_TITLE" '[.projects[] | select((.title | ascii_downcase) == ($t | ascii_downcase))][0].number // empty')
+fi
+if [ -z "$NUMBER" ]; then
+  echo "::error::No project titled '$BOARD_TITLE' for this token. Set BOARD_NUMBER or rename the board."
+  exit 1
+fi
+echo "Board: #$NUMBER ($BOARD_TITLE)"
 project_id=$(gh project view "$NUMBER" --owner "$OWNER" --format json --jq .id)
 item_id=$(gh project item-add "$NUMBER" --owner "$OWNER" \
   --url "https://github.com/$REPO/issues/$ISSUE" --format json --jq .id)

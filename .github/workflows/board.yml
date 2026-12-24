@@ -1,6 +1,6 @@
 name: Board
 
-# Keeps the "farm" board (user project 6) in step with the pipeline:
+# Keeps the "farm" board (found by its title "farm") in step with the pipeline:
 #   issue opened            -> Backlog
 #   stage:* label added     -> that column (Spec, Build, Review, ...)
 #   draft PR opened         -> linked issues to Spec (OpenSpec change under review)
