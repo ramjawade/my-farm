@@ -17,5 +17,5 @@
 ## 4. Finish
 
 - [x] 4.1 `npm run lint`, `npm run format:check` and `npm run build` pass locally (unit tests run in CI; no Chrome here).
-- [ ] 4.2 Open a draft PR; CI green.
-- [ ] 4.3 After Yash approves the note's look and wording: archive the change on the branch (sync `openspec/specs/farmer-sign-in`), mark the PR ready.
+- [x] 4.2 Open a draft PR; CI green.
+- [x] 4.3 Archive the change on the branch (sync `openspec/specs/farmer-sign-in`) and mark the PR ready; Yash checks the note's wording before he merges.

@@ -40,3 +40,7 @@ sequenceDiagram
 ## Note on screen
 
 The component starts three timers when the PIN request starts (3 s, 20 s, 40 s) and clears them when it ends. The note is driven by elapsed time, not by retries, so a request that Render simply holds open still gets the note. It uses `role="status"` so screen readers announce it without interrupting, and the existing `role="alert"` error stays for failures.
+
+## Loader
+
+The sign-in request turns the app-wide loader off. The overlay's slow-start line (change `2026-11-03-slow-start-loader`) used to cover the login wait; the waking note replaces it there, so the farmer never sees two messages. Later first loads still use the overlay and its line.
