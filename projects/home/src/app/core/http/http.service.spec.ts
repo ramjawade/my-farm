@@ -3,6 +3,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { LoaderService, ToastService } from 'shared';
+import { TimeoutError } from 'rxjs';
 import { HttpService } from './http.service';
 
 describe('HttpService', () => {
@@ -125,6 +126,29 @@ describe('HttpService', () => {
 
     await expectAsync(promise).toBeRejected();
     expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it('does not toast when a POST opts out, and still rethrows', async () => {
+    spyOn(toast, 'error');
+    const promise = service.post('/auth/session', {}, { errorToast: false });
+    httpMock.expectOne('/api/v1/auth/session').error(new ProgressEvent('error'));
+
+    await expectAsync(promise).toBeRejected();
+    expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it('gives up on a POST after its timeout', async () => {
+    jasmine.clock().install();
+    try {
+      const promise = service.post('/auth/session', {}, { timeoutMs: 5_000, errorToast: false });
+      const req = httpMock.expectOne('/api/v1/auth/session');
+      jasmine.clock().tick(5_000);
+
+      await expectAsync(promise).toBeRejectedWithError(TimeoutError);
+      expect(req.cancelled).toBeTrue();
+    } finally {
+      jasmine.clock().uninstall();
+    }
   });
 
   it('shows the app-wide loader for the duration of a request, and hides it once settled', async () => {
