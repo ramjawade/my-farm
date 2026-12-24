@@ -9,7 +9,7 @@
 | Stage | Board column / label | What happens | Moved by |
 |---|---|---|---|
 | 1. Issue | **Backlog** `stage:backlog` | Issue opened from a template. The agent posts an analysis and feasibility comment. | Board + Agent workflows, on open |
-| 2. Spec | **Spec** `stage:spec` | OpenSpec change (proposal, specs, design, tasks) on its branch, draft PR. The agent reviews the plan once (re-run **Agent - plan review** by hand after changes). Waits for the user's approval. | Draft PR opened with `Refs #N` |
+| 2. Spec | **Spec** `stage:spec` | OpenSpec change (proposal, specs, design, tasks) on its branch, draft PR. The agent reviews the plan once, answers routine open questions and asks the user only the important ones (re-run **Agent - plan review** by hand after changes). Waits for the user's approval. | Draft PR opened with `Refs #N` |
 | 3. Build | **Build** `stage:build` | `/opsx:apply` on the same branch after approval. CI runs on each push. | Add `stage:build` when apply starts |
 | 4. Review | **Review** `stage:review` | PR marked ready: CI green, the agent reviews once (re-run it by hand after more pushes), Claude reviews, the user merges. | PR marked ready for review |
 | 5. Deploy | **Deploy** `stage:deploy` | Merge to main: frontend to GitHub Pages, backend to Render (deploy hook, only if backend changed). | PR merged into main |
