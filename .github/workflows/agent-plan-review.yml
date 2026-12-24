@@ -89,7 +89,8 @@ jobs:
                 echo "# File $f"; cat "$f"; echo
               done
             done
-          } | head -c 200000 > .gemini/context.md
+          } > .gemini/full.md
+          head -c 200000 .gemini/full.md > .gemini/context.md
           echo "found=true" >> "$GITHUB_OUTPUT"
 
       - name: Run Gemini
