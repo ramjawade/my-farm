@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { Router, provideRouter } from '@angular/router';
@@ -13,7 +15,7 @@ import {
 import { LanguageService } from '../../core/i18n/language.service';
 import { FarmerRegistrationData } from '../farmer-registration/farmer-registration.models';
 import { FarmerRegistrationService } from '../farmer-registration/farmer-registration.service';
-import { LoginComponent } from './login.component';
+import { LoginComponent, WAKE_STAGE_MS } from './login.component';
 
 const farmer = { id: 7, fullName: 'Rajesh Patil', phone: '9822012345' } as FarmerRegistrationData;
 const session: SessionResult = { token: 'tok', farmer };
@@ -21,7 +23,9 @@ const session: SessionResult = { token: 'tok', farmer };
 describe('LoginComponent', () => {
   let fixture: ComponentFixture<LoginComponent>;
   let host: HTMLElement;
-  let createSession: jasmine.Spy<(phone: string, pin: string) => Promise<SessionOutcome>>;
+  let createSession: jasmine.Spy<
+    (phone: string, pin: string, signal?: AbortSignal) => Promise<SessionOutcome>
+  >;
   let register: jasmine.Spy<(req: { pin: string }) => Promise<RegisterOutcome>>;
   let login: jasmine.Spy;
   let navigate: jasmine.Spy;
@@ -95,7 +99,7 @@ describe('LoginComponent', () => {
     createSession.and.resolveTo({ status: 'ok', result: session });
     await toPinStep();
     await tap('1', '2', '3', '4', 'ok');
-    expect(createSession).toHaveBeenCalledWith('9822012345', '1234');
+    expect(createSession).toHaveBeenCalledWith('9822012345', '1234', jasmine.any(AbortSignal));
     expect(title()).toBe('login.title.done');
     expect(login).not.toHaveBeenCalled();
     jasmine.clock().tick(1600);
@@ -107,7 +111,7 @@ describe('LoginComponent', () => {
     createSession.and.resolveTo({ status: 'ok', result: session });
     await toPinStep();
     await tap(...'123456'.split(''), 'ok');
-    expect(createSession).toHaveBeenCalledWith('9822012345', '123456');
+    expect(createSession).toHaveBeenCalledWith('9822012345', '123456', jasmine.any(AbortSignal));
   });
 
   it('clears the PIN on a wrong PIN', async () => {
@@ -128,6 +132,32 @@ describe('LoginComponent', () => {
     await tap('1', '2', '3', '4', 'ok');
     expect(alertText()).toBe('login.errUnreachable');
     expect(login).not.toHaveBeenCalled();
+  });
+
+  it('says the server is waking while a slow first sign-in waits, then clears it', async () => {
+    let answer!: (o: SessionOutcome) => void;
+    createSession.and.returnValue(new Promise<SessionOutcome>((r) => (answer = r)));
+    const note = () => host.querySelector('[data-testid="wake-note"]')?.textContent?.trim();
+    await toPinStep();
+    await tap('1', '2', '3', '4', 'ok');
+    expect(note()).toBeUndefined();
+
+    jasmine.clock().tick(WAKE_STAGE_MS[0]);
+    fixture.detectChanges();
+    expect(note()).toBe('login.waking1');
+    jasmine.clock().tick(WAKE_STAGE_MS[1] - WAKE_STAGE_MS[0]);
+    fixture.detectChanges();
+    expect(note()).toBe('login.waking2');
+    jasmine.clock().tick(WAKE_STAGE_MS[2] - WAKE_STAGE_MS[1]);
+    fixture.detectChanges();
+    expect(note()).toBe('login.waking3');
+
+    answer({ status: 'unreachable' });
+    for (let i = 0; i < 10; i++) await Promise.resolve();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(note()).toBeUndefined();
+    expect(alertText()).toBe('login.errUnreachable');
   });
 
   it('Change returns to the number step and clears the PIN', async () => {
@@ -265,5 +295,140 @@ describe('LoginComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(boxes()).toEqual(['1', '2', '', '']);
+  });
+});
+
+describe('LoginComponent cancelling a sign-in that is waiting for the server', () => {
+  let fixture: ComponentFixture<LoginComponent>;
+  let host: HTMLElement;
+  let http: HttpTestingController;
+  let login: jasmine.Spy;
+  let navigate: jasmine.Spy;
+
+  const answer = {
+    token: 't',
+    farmer: { id: 1, full_name: 'Ram', created_at: '2026-10-01T00:00:00Z' },
+  };
+
+  beforeEach(() => {
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2026-12-24T06:00:00Z'));
+    login = jasmine.createSpy('login');
+    TestBed.configureTestingModule({
+      imports: [LoginComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        provideTranslateService(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { isLoggedIn: () => false, login } },
+        { provide: FarmerRegistrationService, useValue: { upsertFarmer: () => undefined } },
+        {
+          provide: LanguageService,
+          useValue: { language: () => 'en', setDeviceLanguage: () => undefined },
+        },
+      ],
+    });
+    navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(LoginComponent);
+    host = fixture.nativeElement;
+    fixture.detectChanges();
+  });
+
+  afterEach(() => jasmine.clock().uninstall());
+
+  const requests = () => http.match((r) => r.url.endsWith('/auth/session'));
+  const change = () => host.querySelector<HTMLButtonElement>('.login-sub button')!;
+  const settle = async () => {
+    for (let i = 0; i < 20; i++) await Promise.resolve();
+    fixture.detectChanges();
+  };
+
+  /** No `whenStable()` here: it would wait for the request that is being held open. */
+  async function tap(...keys: string[]) {
+    for (const k of keys) {
+      host.querySelector<HTMLButtonElement>(`[data-testid="key-${k}"]`)!.click();
+      fixture.detectChanges();
+    }
+    await settle();
+  }
+
+  async function signIn() {
+    await tap(...'9822012345'.split(''), 'ok');
+    await tap('1', '2', '3', '4', 'ok');
+  }
+
+  /** The server does not answer, so the next try is waiting on its pause. */
+  async function failTry() {
+    requests()[0].error(new ProgressEvent('error'));
+    await settle();
+  }
+
+  async function passTheWholeWait() {
+    for (let second = 0; second < 70; second++) {
+      jasmine.clock().tick(1_000);
+      await settle();
+    }
+  }
+
+  it('Change cancels the request in flight', async () => {
+    await signIn();
+    const [req] = requests();
+
+    change().click();
+    await settle();
+
+    expect(req.cancelled).toBeTrue();
+    expect(host.querySelector('h2')!.textContent!.trim()).toBe('login.title.phone');
+    await passTheWholeWait();
+    expect(requests().length).toBe(0);
+    expect(host.querySelector('[role="alert"]')).toBeNull();
+    expect(host.querySelector('[data-testid="wake-note"]')).toBeNull();
+    expect(login).not.toHaveBeenCalled();
+  });
+
+  it('Change stops the retries, and the corrected number signs in', async () => {
+    await signIn();
+    await failTry();
+
+    change().click();
+    await settle();
+    await tap('del', '6', 'ok');
+    await tap('1', '2', '3', '4', 'ok');
+    jasmine.clock().tick(10_000);
+    await settle();
+
+    const sent = requests();
+    expect(sent.map((r) => r.request.body.phone)).toEqual(['9822012346']);
+    sent[0].flush(answer);
+    await settle();
+    jasmine.clock().tick(1_600);
+    expect(login).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaving the screen cancels the request in flight', async () => {
+    await signIn();
+    const [req] = requests();
+
+    fixture.destroy();
+
+    expect(req.cancelled).toBeTrue();
+  });
+
+  it('leaving the screen stops the retries', async () => {
+    await signIn();
+    await failTry();
+
+    fixture.destroy();
+    for (let second = 0; second < 70; second++) {
+      jasmine.clock().tick(1_000);
+      for (let i = 0; i < 20; i++) await Promise.resolve();
+    }
+
+    expect(requests().length).toBe(0);
+    expect(login).not.toHaveBeenCalled();
+    expect(navigate).not.toHaveBeenCalled();
   });
 });

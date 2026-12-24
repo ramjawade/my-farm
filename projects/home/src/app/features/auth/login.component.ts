@@ -33,6 +33,9 @@ export const SIGN_IN_PIN_MAX = 6;
 const MIN_NAME_LENGTH = 3;
 const REVEAL_MS = 900;
 const WELCOME_MS = 1600;
+/** Sign-in waits longer than a normal reply only while a sleeping server starts. These
+ * are the moments (ms after Next) at which the "waking up" note appears and changes. */
+export const WAKE_STAGE_MS: readonly number[] = [3_000, 20_000, 40_000];
 
 /** Which part of the screen to shake after a mistake. */
 type ShakeTarget = 'number' | 'pin' | 'name';
@@ -81,10 +84,15 @@ export class LoginComponent {
   /** Index of the PIN digit just typed, shown briefly before it is masked. */
   readonly flashIndex = signal(-1);
   readonly welcomeName = signal('');
+  /** 1-3 while a sign-in has been waiting long enough to say the server is waking; 0 otherwise. */
+  readonly wakeStage = signal(0);
 
   private readonly isNew = signal(false);
   private flashTimer: ReturnType<typeof setTimeout> | undefined;
   private welcomeTimer: ReturnType<typeof setTimeout> | undefined;
+  private wakeTimers: ReturnType<typeof setTimeout>[] = [];
+  /** The sign-in waiting for an answer, if any. */
+  private signIn: AbortController | null = null;
 
   private readonly nameField = viewChild<ElementRef<HTMLInputElement>>('nameField');
 
@@ -138,6 +146,7 @@ export class LoginComponent {
     this.destroyRef.onDestroy(() => {
       clearTimeout(this.flashTimer);
       clearTimeout(this.welcomeTimer);
+      this.cancelSignIn();
     });
   }
 
@@ -176,6 +185,7 @@ export class LoginComponent {
   }
 
   protected changeNumber(): void {
+    this.cancelSignIn();
     this.pin.set('');
     this.fail(null);
     this.step.set('phone');
@@ -219,8 +229,13 @@ export class LoginComponent {
       return;
     }
     this.busy.set(true);
+    this.startWakeNote();
+    const signIn = new AbortController();
+    this.signIn = signIn;
     try {
-      const outcome = await this.sessionAuth.createSession(this.phone(), this.pin());
+      const outcome = await this.sessionAuth.createSession(this.phone(), this.pin(), signIn.signal);
+      // Cancelled by "Change" or by leaving the screen: the answer is no longer wanted.
+      if (signIn.signal.aborted) return;
       switch (outcome.status) {
         case 'ok':
           this.finish(outcome.result);
@@ -245,8 +260,32 @@ export class LoginComponent {
           return;
       }
     } finally {
-      this.busy.set(false);
+      // After a cancel, the screen may already be waiting on a newer sign-in.
+      if (this.signIn === signIn) this.endSignIn();
     }
+  }
+
+  private cancelSignIn(): void {
+    this.signIn?.abort();
+    this.endSignIn();
+  }
+
+  private endSignIn(): void {
+    this.signIn = null;
+    this.stopWakeNote();
+    this.busy.set(false);
+  }
+
+  /** Show "waking up" notes in stages while the first sign-in waits on a sleeping server. */
+  private startWakeNote(): void {
+    this.stopWakeNote();
+    this.wakeTimers = WAKE_STAGE_MS.map((ms, i) => setTimeout(() => this.wakeStage.set(i + 1), ms));
+  }
+
+  private stopWakeNote(): void {
+    this.wakeTimers.forEach((t) => clearTimeout(t));
+    this.wakeTimers = [];
+    this.wakeStage.set(0);
   }
 
   private submitName(): void {

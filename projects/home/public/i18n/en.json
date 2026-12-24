@@ -804,7 +804,10 @@
     "errName": "Please write your full name",
     "errPinMismatch": "The PINs don’t match. Choose again.",
     "errTaken": "That number is already registered. Enter your PIN to sign in.",
-    "errUnreachable": "Cannot reach the server. Check your connection and try again."
+    "errUnreachable": "Cannot reach the server. Check your connection and try again.",
+    "waking1": "Waking up the server. The first sign-in can take up to a minute.",
+    "waking2": "Still waking up. Please keep this screen open.",
+    "waking3": "Almost there…"
   },
   "privacy": {
     "title": "Privacy and terms",
