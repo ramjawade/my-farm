@@ -3,7 +3,8 @@ name: Agent - plan review
 # Reviews an OpenSpec plan before the owner approves it: runs once when a draft PR
 # that changes openspec/changes/ is opened; run it again by hand after the plan
 # changes. Gemini reads the plan, the linked issue and the repo, and the job posts
-# one comment. The agent can only READ files: no shell, no GitHub tools, no approve,
+# one comment: it answers the routine open questions and asks the owner only the
+# important ones. The agent can only READ files: no shell, no GitHub tools, no approve,
 # no merge. Fork PRs are skipped.
 #
 # Needs the repo secret GEMINI_API_KEY; without it the job skips with a warning.
@@ -132,10 +133,22 @@ jobs:
               translation (en/hi/mr) cases? A spec scenario with no task or test?
             - A screen change without a prototype update?
 
+            Then settle the open questions yourself. Answer a question when the
+            repo rules, specs, issue or code point to a clear choice, and say why in
+            one line. Send it to the owner ONLY if it is important:
+            - money, paid plans, licence or terms of use, legal
+            - farmers' data, privacy, security, or anything sent to a third party
+            - removing a feature or data, a database migration, a breaking API change
+            - what a farmer sees or does, beyond the approved prototype
+            - scope, or a choice nothing in the repo or issue decides
+            When in doubt, send it to the owner.
+
             Reply in Markdown, under 450 words:
-            ## Verdict - ready to approve / needs changes, in one line.
-            ## Gaps - numbered, each with the plan or code file and why. "None" if none.
-            ## Open questions for the owner - numbered, each with your suggestion.
+            ## Verdict - ready to approve / needs changes / needs your decision, in one line.
+            ## Needs you - numbered, each a plain yes/no or either/or question with your
+               suggestion. "Nothing" if none.
+            ## Answered by the agent - numbered: question, answer, one-line reason. "None" if none.
+            ## Gaps to fix - numbered, each with the plan or code file and why. "None" if none.
             Only report what you checked; mark guesses as guesses.
             Output only the review text.
 
