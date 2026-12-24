@@ -1651,9 +1651,10 @@ function mk(el,mode){
   }
   function lgGo(st){S.lg.step=st;S.lg.err=null;render()}
   function lgFail(err,where){S.lg.err=err;S.lg.shake=where;render()}
-  function lgBusy(fn){var g=S.lg;g.busy=true;render();setTimeout(function(){g.busy=false;if(S.lg===g&&S.screen==='login')fn()},900)}
+  function lgCancel(){var g=S.lg;if(!g||!g.tm)return;g.tm.forEach(clearTimeout);g.tm=null;g.busy=false;g.wake=0}
+  function lgBusy(fn){var g=S.lg;g.busy=true;render();g.tm=[setTimeout(function(){g.tm=null;g.busy=false;if(S.lg===g&&S.screen==='login')fn()},900)]}
   // server asleep: sign-in keeps trying for up to a minute and says so in stages (shortened here: 3s, 6s, 9s)
-  function lgWake(fn){var g=S.lg;g.busy=true;g.wake=0;render();[1,2,3].forEach(function(n){setTimeout(function(){if(S.lg===g&&g.busy){g.wake=n;render()}},n*3000)});setTimeout(function(){g.busy=false;g.wake=0;if(S.lg===g&&S.screen==='login')fn()},11000)}
+  function lgWake(fn){var g=S.lg;g.busy=true;g.wake=0;render();g.tm=[1,2,3].map(function(n){return setTimeout(function(){if(S.lg===g&&g.busy){g.wake=n;render()}},n*3000)});g.tm.push(setTimeout(function(){g.tm=null;g.busy=false;g.wake=0;if(S.lg===g&&S.screen==='login')fn()},11000))}
   function lgDone(){var g=S.lg;lgGo('done');setTimeout(function(){if(S.lg===g&&S.screen==='login'&&g.step==='done'){S.lg=null;S.screen=okScreen('home')?'home':firstOk();render()}},1600)}
   function lgSubmit(){var g=S.lg;
     if(g.step==='phone'){if(g.phone.length!==10)return lgFail('badPhone','num');g.pin='';g.isNew=false;return lgGo('pin')}
@@ -1674,7 +1675,7 @@ function mk(el,mode){
     if((t=e.target.closest('[data-lgk]'))){lgPress(t.dataset.lgk);return true}
     if((t=e.target.closest('[data-lglang]'))){S.lg.lang=t.dataset.lglang;render();return true}
     if(e.target.closest('[data-lgeye]')){S.lg.reveal=!S.lg.reveal;render();return true}
-    if(e.target.closest('[data-lgchange]')){lgGo('phone');return true}
+    if(e.target.closest('[data-lgchange]')){lgCancel();lgGo('phone');return true}
     return false;
   }
   function body(){
@@ -1682,6 +1683,7 @@ function mk(el,mode){
   }
   function render(){
     if(!okScreen(S.screen))S.screen=firstOk();
+    if(S.screen!=='login')lgCancel();
     if(S.screen==='login'){var had=el.contains(document.activeElement);S.lastScr='login';el.innerHTML=loginHtml();var lg=S.lg;if(lg.focusName){lg.focusName=false;var ni=el.querySelector('.lg-input');if(ni)ni.focus()}else if(had){var lr=el.querySelector('.lg');if(lr)lr.focus({preventScroll:true})}return}
     if(S.screen==='actdetail'&&!ACTS.filter(function(x){return x.id===S.act})[0])S.screen='log';
     if(S.screen==='cropdetail'&&!CROPS.filter(function(x){return x.id===S.crop})[0])S.screen='crops';
