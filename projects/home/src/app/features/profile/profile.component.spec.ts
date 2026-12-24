@@ -92,6 +92,13 @@ describe('ProfileComponent', () => {
       expect(el().textContent).toContain('411057');
     });
 
+    it('links to Privacy and terms from the About group', () => {
+      const link = el().querySelector<HTMLAnchorElement>('a[href="/privacy"]');
+
+      expect(link).not.toBeNull();
+      expect(link!.textContent).toContain('profile.privacyRow');
+    });
+
     it('shows no banner and no farm or farming rows', () => {
       expect(el().querySelector('.alert-warning')).toBeNull();
       const text = el().textContent ?? '';
