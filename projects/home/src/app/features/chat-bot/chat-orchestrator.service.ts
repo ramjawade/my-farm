@@ -15,10 +15,15 @@ import { ChatMessage, ChatMessageKind, ChatQuickReply } from './chat-bot.models'
 import { buildBriefText } from './chat-brief';
 import {
   ClarifyField,
+  ClarifySource,
+  PinnedChoices,
   RoundCounts,
+  applyChoices,
   correctionSentence,
   decideNextStep,
   isSaleField,
+  matchTypedAnswer,
+  releaseCorrectedPins,
 } from './chat-decision';
 import { localDay } from './chat-time';
 
@@ -89,6 +94,12 @@ export class ChatOrchestratorService {
   private accumulatedText = '';
   private roundCounts: RoundCounts = {};
   private currentField: ClarifyField | null = null;
+  /** Crop and land the farmer picked by chip; they win until the farmer types a correction. */
+  private pins: PinnedChoices = {};
+  /** The last parse as the backend returned it, to tell what a typed message changed. */
+  private lastParsed: ResolvedEntry | null = null;
+  /** The chips offered with the open question, to read a typed answer against. */
+  private currentOptions: ChatQuickReply[] = [];
   /** A question the bot could not answer until the farmer picks a crop or land. */
   private pendingQuestion: { text: string; field: 'crop' | 'land' } | null = null;
 
@@ -168,6 +179,9 @@ export class ChatOrchestratorService {
     this.accumulatedText = '';
     this.roundCounts = {};
     this.currentField = null;
+    this.pins = {};
+    this.lastParsed = null;
+    this.currentOptions = [];
     this.pendingQuestion = null;
   }
 
@@ -254,13 +268,24 @@ export class ChatOrchestratorService {
 
     // Answering a clarification for the entry being logged: never routed.
     if (this.currentField) {
+      // A typed "Cotton" or "Ram1" that names exactly one of the offered chips is that chip.
+      const named =
+        this.currentField === 'crop' || this.currentField === 'land'
+          ? matchTypedAnswer(text, this.currentOptions)
+          : null;
+      if (named) {
+        this.pin(this.currentField, named);
+        this.accumulatedText = `${this.accumulatedText} ${correctionSentence(this.currentField, named.label)}`;
+        await this.runParse();
+        return;
+      }
       // A sale answer is a bare "12 crates" or "1250": label it so the re-parse reads it as the
       // answer to that question, not as a new sentence.
       const answer = isSaleField(this.currentField)
         ? correctionSentence(this.currentField, text)
         : text;
       this.accumulatedText = `${this.accumulatedText} ${answer}`;
-      await this.runParse();
+      await this.runParse(true);
       return;
     }
 
@@ -286,8 +311,17 @@ export class ChatOrchestratorService {
     if (!this.currentField) return;
 
     this.appendFarmerMessage(chip.label);
+    this.pin(this.currentField, chip);
     this.accumulatedText = `${this.accumulatedText} ${correctionSentence(this.currentField, chip.label)}`;
     await this.runParse();
+  }
+
+  /** Remember a crop or land the farmer picked, by id, so the name can't be misread again. */
+  private pin(field: ClarifyField, chip: ChatQuickReply): void {
+    const id = Number(chip.value);
+    if (!Number.isInteger(id)) return;
+    if (field === 'crop') this.pins = { ...this.pins, cropId: id };
+    if (field === 'land') this.pins = { ...this.pins, landId: id };
   }
 
   /** Ask the backend what a fresh message is, then act on the answer. */
@@ -307,7 +341,7 @@ export class ChatOrchestratorService {
         this.originalInputSignal.set(text);
       }
       this.accumulatedText = this.accumulatedText ? `${this.accumulatedText} ${text}` : text;
-      await this.runParse();
+      await this.runParse(true);
       return;
     }
 
@@ -392,7 +426,8 @@ export class ChatOrchestratorService {
     }
   }
 
-  private async runParse(): Promise<void> {
+  /** `typed` is true when the newest text is the farmer's own words rather than a chip. */
+  private async runParse(typed = false): Promise<void> {
     this.busySignal.set(true);
     try {
       const { parsed, model } = await this.chatEntry.parse(this.accumulatedText);
@@ -404,11 +439,21 @@ export class ChatOrchestratorService {
         this.crops.getCrops(userId),
       ]);
 
-      const { decision, rounds } = decideNextStep(parsed, this.roundCounts, {
+      const source: ClarifySource = {
         lands: lands.map((l) => ({ id: l.id, name: l.name })),
-        crops: crops.map((c) => ({ id: c.id, name: c.name })),
-      });
+        crops: crops.map((c) => ({ id: c.id, name: c.name, landId: c.fieldId })),
+      };
+      if (typed && this.lastParsed) {
+        this.pins = releaseCorrectedPins(this.pins, parsed, this.lastParsed, source);
+      }
+      this.lastParsed = parsed;
+      const { decision, rounds } = decideNextStep(
+        applyChoices(parsed, this.pins, source),
+        this.roundCounts,
+        source,
+      );
       this.roundCounts = rounds;
+      this.currentOptions = decision.kind === 'clarify' ? decision.options : [];
 
       if (decision.kind === 'ready') {
         this.currentField = null;

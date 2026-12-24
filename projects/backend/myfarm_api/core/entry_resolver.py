@@ -63,6 +63,9 @@ class ResolutionContext:
     expense_categories: dict[str, list[int]] = field(default_factory=dict)
     lands: dict[str, list[int]] = field(default_factory=dict)
     crops: dict[str, list[int]] = field(default_factory=dict)
+    # Crop id -> the land it grows on. Lets a land named in the same sentence
+    # pick one crop out of several that share a name (two cotton plantings).
+    crop_lands: dict[int, int] = field(default_factory=dict)
 
     # The same names in their original casing, for the prompt. Kept here so
     # the values offered to the model and the values the resolver will accept
@@ -79,7 +82,11 @@ def _add(table: dict[str, list[int]], name: str | None, row_id: int) -> None:
     key = normalize(name)
     if not key:
         return
-    table.setdefault(key, []).append(row_id)
+    ids = table.setdefault(key, [])
+    # One crop reachable by its label, its catalog name and an alias that are
+    # the same word ("Cotton" / "Cotton") is still one crop, not an ambiguity.
+    if row_id not in ids:
+        ids.append(row_id)
 
 
 async def load_context(farmer_id: int) -> ResolutionContext:
@@ -109,11 +116,14 @@ async def load_context(farmer_id: int) -> ResolutionContext:
             _add(context.lands, name, row_id)
 
         crop_rows = (await session.execute(
-            select(Crop.id, Crop.label, CropCatalog.name, CropCatalog.common_names)
+            select(
+                Crop.id, Crop.land_id, Crop.label, CropCatalog.name, CropCatalog.common_names
+            )
             .join(CropCatalog, Crop.crop_catalog_id == CropCatalog.id)
             .where(Crop.farmer_id == farmer_id, Crop.deleted_at.is_(None))
         )).all()
-        for row_id, label, catalog_name, common_names in crop_rows:
+        for row_id, land_id, label, catalog_name, common_names in crop_rows:
+            context.crop_lands[row_id] = land_id
             # A farmer says "cotton", "kapas" or their own label for the same
             # planting. `crop_catalog.common_names` exists for exactly this.
             _add(context.crops, label, row_id)
@@ -155,6 +165,27 @@ def _lookup(
         )
     )
     return None
+
+
+def _lookup_crop(
+    context: ResolutionContext,
+    name: str | None,
+    land_id: int | None,
+    dropped: list[DroppedField],
+) -> int | None:
+    """Resolve a crop name, using the land named in the same sentence to break a tie.
+
+    "Sprayed the cotton on Ram1" with cotton on two lands is not ambiguous: the
+    farmer said which land. Without this, the chat asks "Which crop?", the
+    farmer answers "Cotton", and the same tie comes back, so the bot asks
+    again (the loop seen on 24 Dec 2026).
+    """
+    if name and name.strip() and land_id is not None:
+        matches = context.crops.get(normalize(name), [])
+        on_land = [c for c in matches if context.crop_lands.get(c) == land_id]
+        if len(matches) > 1 and len(on_land) == 1:
+            return on_land[0]
+    return _lookup(context.crops, name, "crop", dropped)
 
 
 SALE_TYPE = normalize("Sale")
@@ -208,7 +239,7 @@ def resolve_entry(parsed: ParsedEntry, context: ResolutionContext) -> ResolvedEn
         raise UnresolvableActivityType(parsed.activity_type or "")
 
     land_id = _lookup(context.lands, parsed.land, "land", dropped)
-    crop_id = _lookup(context.crops, parsed.crop, "crop", dropped)
+    crop_id = _lookup_crop(context, parsed.crop, land_id, dropped)
 
     expenses = [
         ResolvedExpense(
