@@ -131,7 +131,6 @@ jobs:
               would still be wrong after all the tasks are done?
             - Anything vague or left as "either/or"? Missing error, offline, empty or
               translation (en/hi/mr) cases? A spec scenario with no task or test?
-            - A screen change without a prototype update?
 
             Then settle the open questions yourself. Answer a question when the
             repo rules, specs, issue or code point to a clear choice, and say why in
@@ -139,7 +138,7 @@ jobs:
             - money, paid plans, licence or terms of use, legal
             - farmers' data, privacy, security, or anything sent to a third party
             - removing a feature or data, a database migration, a breaking API change
-            - what a farmer sees or does, beyond the approved prototype
+            - what a farmer sees or does, beyond what the issue asks
             - scope, or a choice nothing in the repo or issue decides
             When in doubt, send it to the owner.
 

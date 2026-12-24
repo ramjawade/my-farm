@@ -104,8 +104,7 @@ jobs:
             ## Summary - one or two sentences in plain words.
             ## Feasibility - feasible / feasible with caveats / not feasible, and why.
             ## OpenSpec - is a change needed (user-visible or API behaviour) or is it a
-               chore/bug for a plain PR? Suggest a change name. Does it touch any screen,
-               so the prototype step (design/prototype/myfarm-prototype.html) applies?
+               chore/bug for a plain PR? Suggest a change name.
             ## Files likely to change - a short list of paths.
             ## Task outline - 3 to 8 steps.
             ## Risks and open questions - what the owner should decide before the spec.
