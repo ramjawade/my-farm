@@ -430,7 +430,8 @@ describe('ChatOrchestratorService', () => {
 
       expect(assistant.ask).toHaveBeenCalledTimes(1);
       expect(chatEntry.parse).toHaveBeenCalledTimes(2);
-      expect(chatEntry.parse.calls.argsFor(1)[0]).toBe('100 rs fertilizer north plot');
+      // A typed answer that names one of the offered lands counts as that land's chip.
+      expect(chatEntry.parse.calls.argsFor(1)[0]).toBe('100 rs fertilizer Land: North Plot.');
     });
 
     it('treats the message as a log entry when routing fails', async () => {
