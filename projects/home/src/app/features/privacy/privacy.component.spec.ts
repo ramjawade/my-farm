@@ -65,6 +65,19 @@ describe('PrivacyComponent', () => {
     expect(el.textContent).toContain(environment.supportPhone);
   });
 
+  it('hides the help bar when no support number is configured', () => {
+    const configured = environment.supportPhone;
+    environment.supportPhone = '';
+    try {
+      const { el } = render();
+
+      expect(el.querySelector('.sticky-bottom')).toBeNull();
+      expect(el.querySelectorAll('a.btn').length).toBe(0);
+    } finally {
+      environment.supportPhone = configured;
+    }
+  });
+
   it('keeps the help bar at the bottom of the page', () => {
     const { el } = render();
 

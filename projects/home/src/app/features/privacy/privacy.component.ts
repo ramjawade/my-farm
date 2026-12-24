@@ -66,25 +66,27 @@ const QUESTIONS = ['keep', 'who', 'retention', 'delete', 'trust', 'pin'] as cons
         </details>
       }
 
-      <div class="sticky-bottom bg-body border-top mt-3 pt-2 pb-2">
-        <p class="small text-body-secondary text-center mb-2">
-          <span>{{ 'privacy.helpLabel' | translate }}</span> ·
-          <strong class="text-body">{{ phone }}</strong>
-        </p>
-        <div class="d-flex gap-2">
-          <a class="btn btn-lg btn-primary flex-fill" [href]="telHref()">
-            {{ 'privacy.call' | translate }}
-          </a>
-          <a
-            class="btn btn-lg btn-outline-secondary flex-fill"
-            [href]="whatsAppHref()"
-            target="_blank"
-            rel="noopener"
-          >
-            {{ 'privacy.whatsapp' | translate }}
-          </a>
+      @if (phone) {
+        <div class="sticky-bottom bg-body border-top mt-3 pt-2 pb-2">
+          <p class="small text-body-secondary text-center mb-2">
+            <span>{{ 'privacy.helpLabel' | translate }}</span> ·
+            <strong class="text-body">{{ phone }}</strong>
+          </p>
+          <div class="d-flex gap-2">
+            <a class="btn btn-lg btn-primary flex-fill" [href]="telHref()">
+              {{ 'privacy.call' | translate }}
+            </a>
+            <a
+              class="btn btn-lg btn-outline-secondary flex-fill"
+              [href]="whatsAppHref()"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ 'privacy.whatsapp' | translate }}
+            </a>
+          </div>
         </div>
-      </div>
+      }
     </div>
   `,
 })

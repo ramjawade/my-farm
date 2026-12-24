@@ -34,7 +34,7 @@ The Privacy and terms page SHALL show the title "Privacy and terms", the date th
 - **THEN** each question is a control that announces whether it is open or closed, and can be opened and closed with Enter or Space
 
 ### Requirement: Help and data deletion by phone
-The page SHALL keep a bar at the bottom that shows "Help and data deletion", the support phone number, a **Call** button that opens the phone's dialler with that number, and a **WhatsApp** button that opens a WhatsApp chat with it. The number SHALL come from one configured value and SHALL NOT be written into translations or templates. The answer to "Can I delete my data?" SHALL say that the farmer can see, correct or delete their data, or close their account, by calling or messaging that number, and that the same number takes complaints.
+When a support number is configured, the page SHALL keep a bar at the bottom that shows "Help and data deletion", the support phone number, a **Call** button that opens the phone's dialler with that number, and a **WhatsApp** button that opens a WhatsApp chat with it. The number SHALL come from one configured value and SHALL NOT be written into translations or templates. The answer to "Can I delete my data?" SHALL say that the farmer can see, correct or delete their data, or close their account, by calling or messaging that number, and that the same number takes complaints.
 
 #### Scenario: Call
 - **WHEN** the farmer selects Call on a phone
@@ -48,8 +48,12 @@ The page SHALL keep a bar at the bottom that shows "Help and data deletion", the
 - **WHEN** the farmer scrolls the page
 - **THEN** the bar stays at the bottom, and no answer text is hidden behind it
 
-#### Scenario: Number is never a placeholder in production
+#### Scenario: No number configured
 - **WHEN** the app is built for production without a support number configured
+- **THEN** the page is published without the help bar, and the deploy warns that the number is missing
+
+#### Scenario: Number is never a placeholder in production
+- **WHEN** a support number is configured but is not a real phone number
 - **THEN** the production deploy fails instead of publishing the page
 
 ### Requirement: The page opens without signing in
