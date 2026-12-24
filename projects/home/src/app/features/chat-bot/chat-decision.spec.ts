@@ -3,8 +3,11 @@ import {
   ClarifySource,
   EXPENSE_CATEGORIES,
   MAX_CLARIFY_ROUNDS,
+  applyChoices,
   correctionSentence,
+  cropOptions,
   decideNextStep,
+  matchTypedAnswer,
 } from './chat-decision';
 
 function entry(overrides: Partial<ResolvedEntry> = {}): ResolvedEntry {
@@ -112,7 +115,7 @@ describe('decideNextStep', () => {
     }
   });
 
-  it('keeps asking (does not escalate) while still under the round limit', () => {
+  it('never asks the same question twice: the second time it offers the manual form', () => {
     const stillDropped = entry({
       land: null,
       land_id: null,
@@ -123,8 +126,7 @@ describe('decideNextStep', () => {
     expect(first.decision.kind).toBe('clarify');
 
     const second = decideNextStep(stillDropped, first.rounds, source);
-    expect(second.decision.kind).toBe('clarify');
-    expect(second.rounds.land).toBe(MAX_CLARIFY_ROUNDS);
+    expect(second.decision.kind).toBe('escape');
   });
 
   it('tracks round counts independently per field', () => {
@@ -238,7 +240,7 @@ describe('decideNextStep for a Sale', () => {
     expect(asked(droppedLand)).toBe('ready');
   });
 
-  it('escapes to the form on the third ask of the same sale question', () => {
+  it('escapes to the form instead of asking the same sale question again', () => {
     const missing = sale({ sale_quantity: null });
     expect(asked(missing, { saleQuantity: MAX_CLARIFY_ROUNDS })).toBe('saleQuantity');
     const { decision } = decideNextStep(missing, { saleQuantity: MAX_CLARIFY_ROUNDS }, source);
@@ -249,5 +251,94 @@ describe('decideNextStep for a Sale', () => {
     const other = entry({ sale_quantity: null, sale_unit: null, sale_rate: null });
     expect(asked(other)).toBe('ready');
     expect(asked(entry({ crop_id: null, crop: null }))).toBe('ready');
+  });
+});
+
+describe('two crops with one name (the "Which crop?" loop, 24 Dec 2026)', () => {
+  const farm: ClarifySource = {
+    lands: [
+      { id: 20, name: 'Ram1' },
+      { id: 21, name: 'Ram2' },
+    ],
+    crops: [
+      { id: 30, name: 'Cotton', landId: 20 },
+      { id: 31, name: 'Cotton', landId: 21 },
+      { id: 32, name: 'Soybean', landId: 20 },
+    ],
+  };
+  const ambiguousCotton = (overrides: Partial<ResolvedEntry> = {}): ResolvedEntry =>
+    entry({
+      crop: null,
+      crop_id: null,
+      land: null,
+      land_id: null,
+      dropped: [{ field: 'crop', value: 'Cotton', reason: 'ambiguous' }],
+      ...overrides,
+    });
+
+  it('offers only the cottons, each named with its land', () => {
+    const { decision } = decideNextStep(ambiguousCotton(), {}, farm);
+    expect(decision.kind).toBe('clarify');
+    if (decision.kind === 'clarify') {
+      expect(decision.options).toEqual([
+        { label: 'Cotton · Ram1', value: '30' },
+        { label: 'Cotton · Ram2', value: '31' },
+      ]);
+    }
+  });
+
+  it('numbers two crops that share a name and a land, so no two chips read the same', () => {
+    const options = cropOptions(
+      [
+        { id: 30, name: 'Cotton', landId: 20 },
+        { id: 33, name: 'Cotton', landId: 20 },
+      ],
+      farm.lands,
+    );
+    expect(options.map((o) => o.label)).toEqual(['Cotton · Ram1 (1)', 'Cotton · Ram1 (2)']);
+  });
+
+  it('settles the crop from the land named in the same message, without asking', () => {
+    const settled = applyChoices(ambiguousCotton({ land: 'Ram1', land_id: 20 }), {}, farm);
+    expect(settled.crop_id).toBe(30);
+    expect(settled.dropped).toEqual([]);
+    expect(decideNextStep(settled, {}, farm).decision.kind).toBe('ready');
+  });
+
+  it('keeps a crop picked by chip through a re-parse that is still ambiguous, and fills its land', () => {
+    const settled = applyChoices(ambiguousCotton(), { cropId: 31 }, farm);
+    expect([settled.crop_id, settled.land_id, settled.land]).toEqual([31, 21, 'Ram2']);
+    expect(settled.dropped).toEqual([]);
+  });
+
+  it('keeps a land picked by chip, and lets it settle the crop', () => {
+    const settled = applyChoices(
+      ambiguousCotton({
+        dropped: [
+          { field: 'land', value: 'ram 2', reason: 'not_found' },
+          { field: 'crop', value: 'Cotton', reason: 'ambiguous' },
+        ],
+      }),
+      { landId: 21 },
+      farm,
+    );
+    expect([settled.land_id, settled.crop_id, settled.dropped.length]).toEqual([21, 31, 0]);
+  });
+
+  it('does not override a crop the parse resolved on its own', () => {
+    const settled = applyChoices(entry({ crop_id: 32, crop: 'Soybean' }), {}, farm);
+    expect(settled.crop_id).toBe(32);
+  });
+
+  it('reads a typed answer as the one chip it names, and nothing when it names several', () => {
+    const options = [
+      { label: 'Cotton · Ram1', value: '30' },
+      { label: 'Cotton · Ram2', value: '31' },
+      { label: 'Soybean', value: '32' },
+    ];
+    expect(matchTypedAnswer('cotton · ram2', options)?.value).toBe('31');
+    expect(matchTypedAnswer('Soybean.', options)?.value).toBe('32');
+    expect(matchTypedAnswer('Cotton', options)).toBeNull();
+    expect(matchTypedAnswer('कापूस', options)).toBeNull();
   });
 });

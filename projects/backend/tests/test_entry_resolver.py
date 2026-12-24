@@ -150,3 +150,62 @@ def test_other_fields_pass_through_untouched() -> None:
 
 def test_normalize() -> None:
     assert normalize("  North   PLOT ") == "north plot"
+
+
+# ------------------------------------- the "Which crop?" loop (24 Dec 2026)
+
+
+def _add_names(table: dict[str, list[int]], row_id: int, *names: str) -> None:
+    from myfarm_api.core.entry_resolver import _add
+
+    for name in names:
+        _add(table, name, row_id)
+
+
+def test_a_crop_whose_label_is_its_catalog_name_is_one_crop_not_two() -> None:
+    """Label "Cotton" and catalog name "Cotton" used to list the same id twice,
+    so a farmer with one cotton crop got "Which crop?" on every cotton entry."""
+    crops: dict[str, list[int]] = {}
+    _add_names(crops, 30, "Cotton", "Cotton", "cotton")
+    assert crops == {"cotton": [30]}
+    out = resolve_entry(_parsed(crop="Cotton"), _context(crops=crops))
+    assert (out.crop_id, out.dropped) == (30, [])
+
+
+def _two_cottons() -> ResolutionContext:
+    return ResolutionContext(
+        activity_types={"spraying": [3]},
+        lands={"ram1": [20], "ram2": [21]},
+        crops={"cotton": [30, 31], "kapas": [30, 31]},
+        crop_lands={30: 20, 31: 21},
+    )
+
+
+def test_the_land_in_the_same_sentence_picks_the_crop_growing_there() -> None:
+    out = resolve_entry(
+        _parsed(activity_type="Spraying", land="Ram1", crop="Cotton"), _two_cottons()
+    )
+    assert (out.land_id, out.crop_id, out.dropped) == (20, 30, [])
+
+
+def test_the_land_also_settles_a_vernacular_crop_name() -> None:
+    out = resolve_entry(
+        _parsed(activity_type="Spraying", land="ram2", crop="kapas"), _two_cottons()
+    )
+    assert out.crop_id == 31
+
+
+def test_two_crops_with_one_name_and_no_land_stay_ambiguous() -> None:
+    out = resolve_entry(_parsed(activity_type="Spraying", crop="Cotton"), _two_cottons())
+    assert out.crop_id is None
+    assert [(d.field, d.reason) for d in out.dropped] == [("crop", "ambiguous")]
+
+
+def test_two_crops_with_one_name_on_the_same_land_stay_ambiguous() -> None:
+    context = _two_cottons()
+    context.crop_lands[31] = 20
+    out = resolve_entry(
+        _parsed(activity_type="Spraying", land="Ram1", crop="Cotton"), context
+    )
+    assert out.crop_id is None
+    assert [(d.field, d.reason) for d in out.dropped] == [("crop", "ambiguous")]
