@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Move one issue to a pipeline stage: sets its stage:* label and its column on
+# the "farm" GitHub Project board (user project 6).
+#
+#   scripts/board-set-stage.sh <issue-number> <Backlog|Spec|Build|Review|Deploy|Testing|Done>
+#
+# Env:
+#   REPO_TOKEN     token that can edit this repo's issue labels (GITHUB_TOKEN in Actions)
+#   PROJECT_TOKEN  classic token with the `project` scope (repo secret PROJECT_TOKEN).
+#                  If it is empty, only the label moves and the board card does not.
+#   GITHUB_REPOSITORY, BOARD_OWNER, BOARD_NUMBER  optional overrides
+set -euo pipefail
+
+ISSUE="$1"
+STAGE="$2"
+REPO="${GITHUB_REPOSITORY:-ramjawade/my-farm}"
+OWNER="${BOARD_OWNER:-ramjawade}"
+NUMBER="${BOARD_NUMBER:-6}"
+STAGES="Backlog Spec Build Review Deploy Testing Done"
+
+case " $STAGES " in
+  *" $STAGE "*) ;;
+  *) echo "::error::Unknown stage '$STAGE' (expected one of: $STAGES)"; exit 1 ;;
+esac
+
+lower() { echo "$1" | tr '[:upper:]' '[:lower:]'; }
+want="stage:$(lower "$STAGE")"
+
+# 1. Labels: exactly one stage:* label; none once the issue is Done (closed).
+for s in $STAGES; do
+  label="stage:$(lower "$s")"
+  if [ "$label" != "$want" ] || [ "$STAGE" = "Done" ]; then
+    GH_TOKEN="$REPO_TOKEN" gh api -X DELETE "repos/$REPO/issues/$ISSUE/labels/$label" >/dev/null 2>&1 || true
+  fi
+done
+if [ "$STAGE" != "Done" ]; then
+  GH_TOKEN="$REPO_TOKEN" gh api "repos/$REPO/issues/$ISSUE/labels" -f "labels[]=$want" >/dev/null
+fi
+
+# 2. Board column.
+if [ -z "${PROJECT_TOKEN:-}" ]; then
+  echo "::warning::PROJECT_TOKEN is not set: issue #$ISSUE labelled $want, board card not moved."
+  exit 0
+fi
+export GH_TOKEN="$PROJECT_TOKEN"
+project_id=$(gh project view "$NUMBER" --owner "$OWNER" --format json --jq .id)
+item_id=$(gh project item-add "$NUMBER" --owner "$OWNER" \
+  --url "https://github.com/$REPO/issues/$ISSUE" --format json --jq .id)
+fields=$(gh project field-list "$NUMBER" --owner "$OWNER" --format json)
+field_id=$(echo "$fields" | jq -r '.fields[] | select(.name == "Status") | .id')
+option_id=$(echo "$fields" | jq -r --arg s "$STAGE" \
+  '.fields[] | select(.name == "Status") | .options[] | select(.name == $s) | .id')
+if [ -z "$option_id" ]; then
+  echo "::error::The board's Status field has no '$STAGE' column. Add it on the board (see CLAUDE.md, Pipeline)."
+  exit 1
+fi
+gh project item-edit --id "$item_id" --project-id "$project_id" \
+  --field-id "$field_id" --single-select-option-id "$option_id" >/dev/null
+echo "Issue #$ISSUE -> $STAGE"

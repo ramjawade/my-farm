@@ -1,18 +1,38 @@
 # Claude Code Rules
 
-## Workflow: OpenSpec-first
+## Workflow: board, then OpenSpec
 
-📐 **Everything starts as an OpenSpec change, not in code.** The GitHub Project board is set aside for now: no issues are needed.
+📋 **Every piece of work starts as a GitHub issue on the "farm" board** (user project 6), then becomes an OpenSpec change. Status lives on the board; the plan lives in the OpenSpec change.
+
+### Pipeline
+
+| Stage | Board column / label | What happens | Moved by |
+|---|---|---|---|
+| 1. Issue | **Backlog** `stage:backlog` | Issue opened from a template. The agent posts an analysis and feasibility comment. | Board + Agent workflows, on open |
+| 2. Spec | **Spec** `stage:spec` | OpenSpec change (proposal, specs, design, tasks) on its branch, draft PR. Waits for the user's approval. | Draft PR opened with `Refs #N` |
+| 3. Build | **Build** `stage:build` | `/opsx:apply` on the same branch after approval. CI runs on each push. | Add `stage:build` when apply starts |
+| 4. Review | **Review** `stage:review` | PR marked ready: CI green, the agent reviews automatically, Claude reviews, the user merges. | PR marked ready for review |
+| 5. Deploy | **Deploy** `stage:deploy` | Merge to main: frontend to GitHub Pages, backend to Render (deploy hook, only if backend changed). | PR merged into main |
+| 6. Testing | **Testing** `stage:testing` | Post-deploy check (backend health, new frontend build live), then test on the live app. | Post-deploy check passes |
+| 7. Done | **Done** | Issue closed once the live app works. | Issue closed |
+
+Rules for the pipeline:
+
+- Automated tests (lint, unit, backend, e2e) run in CI **before** merge; the Testing stage is the check on the live app after deploy.
+- PRs link their issue with **`Refs #N`**, never `Fixes #N`, so the issue stays open through Deploy and Testing. Close it after the live check.
+- To move an issue by hand, add its `stage:*` label (or run the Board workflow by hand). Never edit board columns directly from a cloud session; the Board workflow does it with the `PROJECT_TOKEN` secret.
+- The agent (Gemini, `GEMINI_API_KEY` secret) only comments: it never pushes, labels, approves or merges.
+- Small bugs and chores still get an issue; the plan can live in the issue and the PR instead of an OpenSpec change.
 
 Flow, **one change = one branch = one PR**:
 
 1. `/opsx:explore` (optional, chat only, no files).
 1a. **Prototype first.** If the change affects any screen, form, flow or visible behaviour, update `design/prototype/myfarm-prototype.html` (and the design system file if tokens or components change) on the change's branch. Show the user what changed and get **explicit approval of the prototype** before `/opsx:propose`. Skip only for changes with no UI impact (backend-only, chores); say so when skipping.
-2. `/opsx:propose` on a new branch from `origin/main` (reuse the 1a branch); commit the prototype update and the plan, and open a **draft PR**. Proposal and specs must match the approved prototype.
+2. `/opsx:propose` on a new branch from `origin/main` (reuse the 1a branch); commit the prototype update and the plan, and open a **draft PR** whose description starts with `Refs #N`. Proposal and specs must match the approved prototype.
 3. User reviews the plan and approves (in the PR or in chat). No code before this.
-4. `/opsx:apply` on the same branch; tick tasks as you go; CI runs on each push.
+4. `/opsx:apply` on the same branch (add `stage:build` to the issue); tick tasks as you go; CI runs on each push.
 5. `/opsx:archive` **on the same branch once CI is green** (moves the change to `archive/`, syncs `openspec/specs/`, ticks the roadmap).
-6. Mark the PR ready; the user merges once. Then delete the local branch and pull `main`.
+6. Mark the PR ready (moves the issue to Review); the user merges once. Then delete the local branch and pull `main`. After the post-deploy check, test on the live app and close the issue.
 
 Non-negotiables:
 

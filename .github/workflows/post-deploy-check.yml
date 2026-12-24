@@ -1,0 +1,76 @@
+name: Post-deploy check
+
+# Runs after a push to main has finished CI and the GitHub Pages deploy.
+# Checks the live app, then moves issues in Deploy to Testing.
+#   - backend: https://myfarm-api.onrender.com/health answers (free plan may take ~60 s to wake;
+#     Render builds after the CI deploy hook, so this waits and retries)
+#   - frontend: the live page carries this commit's build stamp (YYYYMMDD.<sha7>)
+# Note: /health does not report a version, so a backend that has not finished
+# redeploying still passes; the frontend stamp is the real "new code is live" check.
+
+on:
+  workflow_run:
+    workflows: ['CI', 'Lint, Test, Build, and Deploy']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: post-deploy-check
+  cancel-in-progress: true
+
+env:
+  API_URL: https://myfarm-api.onrender.com
+  APP_URL: https://ramjawade.github.io/my-farm/
+
+jobs:
+  check:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Backend answers /health
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS --max-time 30 "$API_URL/health" | grep -q '"ok"'; then
+              echo "Backend healthy."; exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::$API_URL/health did not answer within 10 minutes"; exit 1
+
+      - name: Frontend serves this commit
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          short="${SHA::7}"
+          for i in $(seq 1 40); do
+            index=$(curl -fsS --max-time 30 "$APP_URL" || true)
+            for f in $(printf '%s' "$index" | grep -oE '(src|href)="[^"]+\.js"' | cut -d'"' -f2); do
+              if curl -fsS --max-time 30 "${APP_URL}${f#/my-farm/}" | grep -q "\.${short}"; then
+                echo "Live frontend carries build ${short}."; exit 0
+              fi
+            done
+            sleep 15
+          done
+          echo "::error::The live frontend does not carry build ${short} after 10 minutes"; exit 1
+
+      - name: Move issues in Deploy to Testing
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for n in $(gh issue list --state open --label stage:deploy --json number --jq '.[].number'); do
+            scripts/board-set-stage.sh "$n" Testing
+            gh issue comment "$n" --body "Live check passed for build ${{ github.event.workflow_run.head_sha || github.sha }}: backend healthy, new frontend live. Ready to test on the live app; close this issue once it works."
+          done
