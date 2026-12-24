@@ -19,7 +19,11 @@ set -euo pipefail
 ISSUE="$1"
 STAGE="$2"
 REPO="${GITHUB_REPOSITORY:-ramjawade/my-farm}"
-OWNER="${BOARD_OWNER:-ramjawade}"
+# "@me" = the PROJECT_TOKEN's own account, which owns the board. Naming the user
+# ("ramjawade") makes gh look up whether the owner is a user or an organization,
+# and that lookup fails with "unknown owner type" for a token with only the
+# `project` scope.
+OWNER="${BOARD_OWNER:-@me}"
 NUMBER="${BOARD_NUMBER:-6}"
 STAGES="Backlog Spec Build Review Deploy Testing Hold Done"
 
