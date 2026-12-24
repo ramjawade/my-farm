@@ -32,7 +32,7 @@ jobs:
       (github.event.pull_request.draft == false &&
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     env:
       PR: ${{ github.event.pull_request.number || inputs.pr }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -59,16 +59,21 @@ jobs:
       - name: Run Gemini
         if: env.HAS_KEY == 'true'
         id: gemini
+        # Cap the model step so a stuck run (for example free-tier rate-limit retries)
+        # ends well inside the job's 10 minutes.
+        timeout-minutes: 8
         uses: google-github-actions/run-gemini-cli@v0
         env:
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           gemini_model: ${{ vars.GEMINI_MODEL }}
+          # Stream the CLI's output into the job log, so a slow or failing run shows why.
+          gemini_debug: true
           workflow_name: agent-pr-review
           settings: |-
             {
-              "model": { "maxSessionTurns": 30 },
+              "model": { "maxSessionTurns": 15 },
               "tools": { "core": ["read_file", "read_many_files", "list_directory", "glob", "search_file_content"] }
             }
           prompt: |-
