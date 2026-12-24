@@ -31,7 +31,17 @@ esac
 lower() { echo "$1" | tr '[:upper:]' '[:lower:]'; }
 want="stage:$(lower "$STAGE")"
 
-# 0. Automatic moves leave issues on Hold alone (label check; board check below).
+# 0a. A closed issue only ever goes to Done (avoids a merged "Fixes #N" PR
+#     racing the close and leaving the card in Deploy).
+if [ "$STAGE" != "Done" ]; then
+  state=$(GH_TOKEN="$REPO_TOKEN" gh api "repos/$REPO/issues/$ISSUE" --jq .state)
+  if [ "$state" = "closed" ]; then
+    echo "Issue #$ISSUE is closed: not moved to $STAGE."
+    exit 0
+  fi
+fi
+
+# 0b. Automatic moves leave issues on Hold alone (label check; board check below).
 if [ "${AUTO:-}" = "1" ] && [ "$STAGE" != "Done" ]; then
   if GH_TOKEN="$REPO_TOKEN" gh api "repos/$REPO/issues/$ISSUE/labels" --jq '.[].name' | grep -qx 'stage:hold'; then
     echo "Issue #$ISSUE is on Hold (label): not moved to $STAGE."
@@ -60,7 +70,7 @@ fi
 
 # 2. Board column.
 if [ -z "${PROJECT_TOKEN:-}" ]; then
-  echo "::warning::PROJECT_TOKEN is not set: issue #$ISSUE labelled $want, board card not moved."
+  echo "::warning::PROJECT_TOKEN is not set: issue #$ISSUE labels set for $STAGE, board card not moved."
   exit 0
 fi
 export GH_TOKEN="$PROJECT_TOKEN"
