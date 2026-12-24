@@ -135,6 +135,19 @@ describe('CreateActivityComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/activities', mockNewActivity.id]);
   });
 
+  it('has no photo control and sends no image data', async () => {
+    setup();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('input[type="file"]')).toBeNull();
+
+    component.form.patchValue({ type: 'Irrigation', date: '2026-01-01' });
+    await component.onSubmit();
+
+    expect('attachments' in addActivitySpy.calls.mostRecent().args[0]).toBeFalse();
+  });
+
   it('navigates back relatively after create when crop-scoped', async () => {
     paramMap = new BehaviorSubject(convertToParamMap({ cropId: '5' }));
     setup();

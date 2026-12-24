@@ -8,4 +8,6 @@ export const environment = {
   buildStamp: 'dev',
   openWeatherApiKey: '',
   apiBaseUrl: '/api/v1',
+  /** Public help line shown on Privacy and terms. A visible placeholder in development. */
+  supportPhone: '+91 00000 00000',
 };

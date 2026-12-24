@@ -360,52 +360,6 @@
             ></textarea>
           </div>
 
-          <!-- Attach Field Images (User Request) -->
-          <div>
-            <label class="form-label"
-              ><i class="bi bi-camera-fill me-1"></i
-              >{{ 'createActivity.attachImages' | translate }}</label
-            >
-            <div class="d-flex align-items-center gap-3">
-              <label
-                class="btn btn-outline-success btn-sm d-flex align-items-center px-3 py-2 cursor-pointer border-dashed m-0"
-              >
-                <i class="bi bi-cloud-arrow-up me-1.5 fs-5"></i
-                >{{ 'createActivity.uploadPhoto' | translate }}
-                <input
-                  type="file"
-                  accept="image/*"
-                  class="d-none"
-                  (change)="onImageSelected($event)"
-                />
-              </label>
-
-              <!-- Base64 Preview Thumbnail Row -->
-              <div class="d-flex flex-wrap gap-2">
-                @for (img of uploadedImages(); track img; let i = $index) {
-                  <div
-                    class="attachment-preview position-relative border rounded overflow-hidden"
-                    style="width: 50px; height: 50px"
-                  >
-                    <img
-                      [src]="img"
-                      class="w-100 h-100 object-fit-cover"
-                      [alt]="'createActivity.thumbnailAlt' | translate"
-                    />
-                    <button
-                      type="button"
-                      class="btn btn-danger btn-xs position-absolute top-0 end-0 p-0 rounded-circle d-flex align-items-center justify-content-center"
-                      (click)="removeImage(i)"
-                      style="width: 16px; height: 16px; font-size: 0.6rem"
-                    >
-                      <i class="bi bi-x text-white"></i>
-                    </button>
-                  </div>
-                }
-              </div>
-            </div>
-          </div>
-
           <!-- Actions -->
           <div class="mf-action-row mt-3 pt-3 border-top">
             <button type="button" class="btn btn-secondary" (click)="onCancel()">
