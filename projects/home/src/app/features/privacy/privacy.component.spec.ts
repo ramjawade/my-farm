@@ -43,7 +43,7 @@ describe('PrivacyComponent', () => {
 
     items[2].querySelector('summary')!.click();
 
-    expect(items.map((d) => d.open)).toEqual([true, false, true, false, false]);
+    expect(items.map((d) => d.open)).toEqual([true, false, true, false, false, false]);
   });
 
   it('makes each question a summary control at least 44 px tall', () => {
