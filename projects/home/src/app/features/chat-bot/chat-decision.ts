@@ -65,7 +65,7 @@ export interface ClarifySource {
   crops: { id: number; name: string; landId?: number }[];
 }
 
-/** Choices the farmer made by tapping a chip. They outlast every later re-parse. */
+/** Choices the farmer made by tapping a chip. They hold until the farmer types something else. */
 export interface PinnedChoices {
   cropId?: number;
   landId?: number;
@@ -198,6 +198,37 @@ export function applyChoices(
       }
     }
   }
+  return next;
+}
+
+/**
+ * Let go of the pins that a newer typed message overrules. `parsed` is the parse that includes the
+ * message and `previous` the one before it: a crop or land counts as a correction only when it is
+ * in neither the tap nor the earlier parse, so a repeated misreading never undoes a tap.
+ */
+export function releaseCorrectedPins(
+  pins: PinnedChoices,
+  parsed: ResolvedEntry,
+  previous: ResolvedEntry,
+  source: ClarifySource,
+): PinnedChoices {
+  const next = { ...pins };
+  const newLand = parsed.land_id !== null && parsed.land_id !== previous.land_id;
+  if (newLand && next.landId !== parsed.land_id) delete next.landId;
+
+  const crop = source.crops.find((c) => c.id === next.cropId);
+  if (!crop) return next;
+  // A crop name the backend could not settle (it grows on several lands) is still a correction.
+  const said = norm(parsed.dropped.find((d) => d.field === 'crop')?.value);
+  const saidBefore = norm(previous.dropped.find((d) => d.field === 'crop')?.value);
+  const otherName =
+    said !== saidBefore &&
+    said !== norm(crop.name) &&
+    source.crops.some((c) => norm(c.name) === said);
+  const otherCrop =
+    parsed.crop_id !== null && parsed.crop_id !== crop.id && parsed.crop_id !== previous.crop_id;
+  const otherLand = newLand && crop.landId !== undefined && crop.landId !== parsed.land_id;
+  if (otherName || otherCrop || otherLand) delete next.cropId;
   return next;
 }
 

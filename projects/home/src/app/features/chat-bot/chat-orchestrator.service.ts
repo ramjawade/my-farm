@@ -23,6 +23,7 @@ import {
   decideNextStep,
   isSaleField,
   matchTypedAnswer,
+  releaseCorrectedPins,
 } from './chat-decision';
 import { localDay } from './chat-time';
 
@@ -93,8 +94,10 @@ export class ChatOrchestratorService {
   private accumulatedText = '';
   private roundCounts: RoundCounts = {};
   private currentField: ClarifyField | null = null;
-  /** Crop and land the farmer picked by chip; they win over every later re-parse. */
+  /** Crop and land the farmer picked by chip; they win until the farmer types a correction. */
   private pins: PinnedChoices = {};
+  /** The last parse as the backend returned it, to tell what a typed message changed. */
+  private lastParsed: ResolvedEntry | null = null;
   /** The chips offered with the open question, to read a typed answer against. */
   private currentOptions: ChatQuickReply[] = [];
   /** A question the bot could not answer until the farmer picks a crop or land. */
@@ -177,6 +180,7 @@ export class ChatOrchestratorService {
     this.roundCounts = {};
     this.currentField = null;
     this.pins = {};
+    this.lastParsed = null;
     this.currentOptions = [];
     this.pendingQuestion = null;
   }
@@ -281,7 +285,7 @@ export class ChatOrchestratorService {
         ? correctionSentence(this.currentField, text)
         : text;
       this.accumulatedText = `${this.accumulatedText} ${answer}`;
-      await this.runParse();
+      await this.runParse(true);
       return;
     }
 
@@ -337,7 +341,7 @@ export class ChatOrchestratorService {
         this.originalInputSignal.set(text);
       }
       this.accumulatedText = this.accumulatedText ? `${this.accumulatedText} ${text}` : text;
-      await this.runParse();
+      await this.runParse(true);
       return;
     }
 
@@ -422,7 +426,8 @@ export class ChatOrchestratorService {
     }
   }
 
-  private async runParse(): Promise<void> {
+  /** `typed` is true when the newest text is the farmer's own words rather than a chip. */
+  private async runParse(typed = false): Promise<void> {
     this.busySignal.set(true);
     try {
       const { parsed, model } = await this.chatEntry.parse(this.accumulatedText);
@@ -438,6 +443,10 @@ export class ChatOrchestratorService {
         lands: lands.map((l) => ({ id: l.id, name: l.name })),
         crops: crops.map((c) => ({ id: c.id, name: c.name, landId: c.fieldId })),
       };
+      if (typed && this.lastParsed) {
+        this.pins = releaseCorrectedPins(this.pins, parsed, this.lastParsed, source);
+      }
+      this.lastParsed = parsed;
       const { decision, rounds } = decideNextStep(
         applyChoices(parsed, this.pins, source),
         this.roundCounts,

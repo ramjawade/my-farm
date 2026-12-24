@@ -178,6 +178,92 @@ describe('Assistant regression suite', () => {
     });
   });
 
+  describe('a correction typed after a tap', () => {
+    const unsure = { land: null, land_id: null, date: null };
+
+    /** Ask "which crop?", take the tap on Cotton · Ram1, and land on the date question. */
+    async function tapCotton(): Promise<void> {
+      chatEntry.parse.and.resolveTo({ parsed: spray(unsure), model: 'm' });
+      await service.sendText('sprayed the cotton');
+      await service.selectChip(service.messages().at(-1)!.chips![0]);
+    }
+
+    const soybean = { crop: 'Soybean', crop_id: 32, dropped: [] };
+
+    it('takes the typed crop over the tapped one before save', async () => {
+      await tapCotton();
+
+      chatEntry.parse.and.resolveTo({ parsed: spray(soybean), model: 'm' });
+      await service.sendText('today, and no, it was soybean');
+
+      expect(service.draft()?.crop_id).toBe(32);
+    });
+
+    it('takes a correction typed once the entry is ready to review', async () => {
+      await tapCotton();
+      chatEntry.parse.and.resolveTo({ parsed: spray({ land: null, land_id: null }), model: 'm' });
+      await service.sendText('today');
+      expect(service.draft()?.crop_id).toBe(30);
+
+      chatEntry.parse.and.resolveTo({ parsed: spray(soybean), model: 'm' });
+      await service.sendText('no, it was soybean');
+
+      expect(service.draft()?.crop_id).toBe(32);
+    });
+
+    it('drops the tapped crop when the typed crop grows on several lands', async () => {
+      await tapCotton();
+
+      // Soybean is now ambiguous too, so the parse can only report the name.
+      TestBed.inject(CropsApiService).getCrops = jasmine
+        .createSpy()
+        .and.resolveTo([...CROPS, { id: 33, name: 'Soybean', fieldId: 21 }]);
+      chatEntry.parse.and.resolveTo({
+        parsed: spray({
+          dropped: [{ field: 'crop', value: 'Soybean', reason: 'ambiguous' }],
+          land: null,
+          land_id: null,
+        }),
+        model: 'm',
+      });
+      await service.sendText('no, it was soybean');
+
+      expect(service.ready()).toBeFalse();
+      expect(service.escapeHatch()?.entry.crop_id).toBeNull();
+    });
+
+    it('takes a typed land over the tapped crop that does not grow there', async () => {
+      await tapCotton();
+
+      chatEntry.parse.and.resolveTo({
+        parsed: spray({ land: 'Ram2', land_id: 21, crop: 'Cotton', crop_id: 31, dropped: [] }),
+        model: 'm',
+      });
+      await service.sendText('today, but it was on Ram2');
+
+      expect([service.draft()?.crop_id, service.draft()?.land_id]).toEqual([31, 21]);
+    });
+
+    it('keeps the tap when the typed reply says nothing new about the crop', async () => {
+      chatEntry.parse.and.resolveTo({ parsed: spray(unsure), model: 'm' });
+      await service.sendText('sprayed the cotton');
+      // The parse misreads the tapped chip as the other cotton; the tap still wins.
+      chatEntry.parse.and.resolveTo({
+        parsed: spray({ ...unsure, crop: 'Cotton', crop_id: 30, dropped: [] }),
+        model: 'm',
+      });
+      await service.selectChip(service.messages().at(-1)!.chips![1]);
+
+      chatEntry.parse.and.resolveTo({
+        parsed: spray({ land: null, land_id: null, crop: 'Cotton', crop_id: 30, dropped: [] }),
+        model: 'm',
+      });
+      await service.sendText('today');
+
+      expect(service.draft()?.crop_id).toBe(31);
+    });
+  });
+
   describe('questions and logs in each language', () => {
     const QUESTIONS: [string, string][] = [
       ['en', 'What did I spend this month?'],
