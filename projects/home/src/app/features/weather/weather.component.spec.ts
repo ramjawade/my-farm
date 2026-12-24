@@ -112,6 +112,12 @@ describe('WeatherComponent', () => {
     expect(banners.active().map((b) => b.id)).not.toContain('weather-sample');
   });
 
+  it('shows no forecast, fixed sun times or credit without real data', () => {
+    expect(component.forecast()).toEqual([]);
+    expect(component.sunrise()).toBeUndefined();
+    expect(component.showCredit()).toBeFalse();
+  });
+
   it('should set showEditDialog to true when openLandDialog is called', () => {
     expect(component.showEditDialog()).toBeFalse();
     component.openLandDialog();

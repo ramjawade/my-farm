@@ -28,7 +28,7 @@ Angular 20 PWA (GitHub Pages, static)
    ▼
 FastAPI  (Render · Singapore)
    │   decode JWT (or verify_id_token fallback) · Pydantic validation · tenant-scoped repository
-   ├──────────────▶ OpenWeatherMap   [server holds the key — Stage 6, not yet wired]
+   ├──────────────▶ Open-Meteo       [called by the backend, no key]
    ▼
 SQLAlchemy 2.0 async + asyncpg
    ▼
@@ -56,10 +56,8 @@ it, not this section, when the backend changes). Visual counterpart: the
   single online `POST /api/v1/auth/session` that returns a session JWT
   (`SessionAuthService`); there is no offline sign-in. Firebase phone OTP is
   a deferred add-on (a verify step before the same JWT) — Backend Stage 7.
-- Live weather (OpenWeatherMap), 30-min cache, 4-tier fallback
-  (API → cache → mock → error), farming advisories, severe-weather alerts.
-  Key is currently a CI-injected, origin-restricted client key (see
-  `WEATHER_API_SETUP.md`) — moving it fully server-side is Backend Stage 6.
+- Live weather and a 7-day forecast from Open-Meteo (no key), fetched by the
+  backend with a 30-min cache and a fallback (API → cache → sample data). Spec: `openspec/specs/weather-data`.
 
 **MVP1 — client-presentable prototype** (full findings/decisions history:
 git log for `claude/mvp1-*` branches)
@@ -93,9 +91,8 @@ git log for `claude/mvp1-*` branches)
 - **Prototype adoption (main track).** Adopt the full design prototype
   (`design/prototype/`) — look, feel and features — in phased child changes.
   Plan and progress: [`openspec/changes/prototype-adoption-roadmap/`](./openspec/changes/prototype-adoption-roadmap/).
-- **Backend Stage 6 — Weather + attachments (#42).** Move the OpenWeatherMap
-  key server-side (shared cache keyed by location grid, not per farmer); wire
-  Cloudflare R2 for activity photo attachments (currently disabled in the UI).
+- **Backend Stage 6 — Attachments (#42).** Wire Cloudflare R2 for activity
+  photo attachments (currently disabled in the UI). Weather is server-side.
 - **Backend Stage 7 — Firebase phone OTP (deferred).** Add an OTP
   phone-verify step *before* `/api/v1/auth/session` issues the JWT. The
   token, the API contract and every downstream flow stay unchanged. Plan:
@@ -117,7 +114,6 @@ git log for `claude/mvp1-*` branches)
 |---|---|
 | Backend architecture, data model, API, sync protocol, delivery stages | [`BACKEND_PLAN.md`](./BACKEND_PLAN.md) |
 | Visual schema / architecture / flow diagrams | [`design/database-schema/`](./design/database-schema/) → [published canvas](https://claude.ai/code/artifact/261b1e80-742d-4e4a-9bc3-90bcbe29da40) |
-| Weather API key setup | [`WEATHER_API_SETUP.md`](./WEATHER_API_SETUP.md) |
 | Manual demo walkthrough | [`DEMO_SCRIPT.md`](./DEMO_SCRIPT.md) |
 | Backend service README (local dev, endpoints) | [`projects/backend/README.md`](./projects/backend/README.md) |
 | Land-drawing UX exploration | [`design/land-section-ux/`](./design/land-section-ux/) |
