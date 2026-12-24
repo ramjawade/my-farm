@@ -1,7 +1,7 @@
 name: Agent - PR review
 
-# Reviews every pull request that is ready for review (not drafts), on open and on
-# each new push. Gemini reads the diff and the repo and the job posts one review
+# Reviews a pull request once, when it is opened as ready or marked ready for
+# review (drafts are skipped); run it again by hand for later pushes. Gemini reads the diff and the repo and the job posts one review
 # comment. The agent can only READ files: no shell, no GitHub tools, no approve,
 # no merge. Fork PRs are skipped (no secrets there).
 #
@@ -12,7 +12,9 @@ name: Agent - PR review
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    # Not on every push (synchronize): saves the free Gemini quota. Re-run by hand
+    # from the Actions tab (Agent - PR review, Run workflow) after more pushes.
+    types: [opened, reopened, ready_for_review]
   workflow_dispatch:
     inputs:
       pr:

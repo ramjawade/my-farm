@@ -11,7 +11,7 @@
 | 1. Issue | **Backlog** `stage:backlog` | Issue opened from a template. The agent posts an analysis and feasibility comment. | Board + Agent workflows, on open |
 | 2. Spec | **Spec** `stage:spec` | OpenSpec change (proposal, specs, design, tasks) on its branch, draft PR. Waits for the user's approval. | Draft PR opened with `Refs #N` |
 | 3. Build | **Build** `stage:build` | `/opsx:apply` on the same branch after approval. CI runs on each push. | Add `stage:build` when apply starts |
-| 4. Review | **Review** `stage:review` | PR marked ready: CI green, the agent reviews automatically, Claude reviews, the user merges. | PR marked ready for review |
+| 4. Review | **Review** `stage:review` | PR marked ready: CI green, the agent reviews once (re-run it by hand after more pushes), Claude reviews, the user merges. | PR marked ready for review |
 | 5. Deploy | **Deploy** `stage:deploy` | Merge to main: frontend to GitHub Pages, backend to Render (deploy hook, only if backend changed). | PR merged into main |
 | 6. Testing | **Testing** `stage:testing` | Post-deploy check (backend health, new frontend build live), then test on the live app. | Post-deploy check passes |
 | 7. Done | **Done** | Issue closed once the live app works. | Issue closed |
