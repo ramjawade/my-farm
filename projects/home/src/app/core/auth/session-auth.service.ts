@@ -16,18 +16,36 @@ export interface SessionResult {
   farmer: FarmerRegistrationData;
 }
 
-/** Outcome of a sign-in attempt (issue #50). `unreachable` is a real
- * network failure — never treated as "new user". */
+/** Outcome of a sign-in attempt (issue #50). `waking` and `unreachable` are
+ * failures to talk to the server — never treated as "new user". `waking` is
+ * worth retrying (see `isWakingError`); `unreachable` is any other failure. */
 export type SessionOutcome =
   | { status: 'ok'; result: SessionResult }
   | { status: 'no-account' }
   | { status: 'wrong-pin' }
   | { status: 'locked' }
+  | { status: 'waking' }
   | { status: 'unreachable' };
 
 /** Outcome of a registration attempt. */
 export type RegisterOutcome =
-  { status: 'ok'; result: SessionResult } | { status: 'phone-taken' } | { status: 'unreachable' };
+  | { status: 'ok'; result: SessionResult }
+  | { status: 'phone-taken' }
+  | { status: 'waking' }
+  | { status: 'unreachable' };
+
+/** HTTP statuses a sleeping free-tier server answers with while it starts up. */
+const WAKING_STATUSES: ReadonlySet<number> = new Set([0, 502, 503, 504]);
+
+/**
+ * True for a failure that a server waking from sleep produces: no response at
+ * all (status 0, which is also what the browser reports when the host's
+ * "waking up" reply is blocked) or a gateway error. Retrying these is safe and
+ * usually succeeds within a minute; any other error is not retried.
+ */
+export function isWakingError(err: unknown): boolean {
+  return err instanceof HttpErrorResponse && WAKING_STATUSES.has(err.status);
+}
 
 /** App-facing input to `register()` (camelCase); mapped to the wire
  * `RegisterBody` from the API contracts before the request goes out. */
@@ -70,9 +88,9 @@ function mapFarmer(f: FarmerResponse): FarmerRegistrationData {
  * that `AuthService` attaches to every API request. There is deliberately
  * no offline path: an identity can't be minted offline and reconciled
  * later (phone uniqueness and the JWT are server-only, and there's no OTP
- * to prove ownership on merge). A network failure returns `unreachable`
- * and the login screen asks the user to retry — it never falls through to
- * creating a local account.
+ * to prove ownership on merge). A network failure returns `waking` (the
+ * login screen retries it for about a minute) or `unreachable` (it asks the
+ * user to retry) — it never falls through to creating a local account.
  */
 @Injectable({ providedIn: 'root' })
 export class SessionAuthService {
@@ -92,7 +110,7 @@ export class SessionAuthService {
         if (err.status === 401) return { status: 'wrong-pin' };
         if (err.status === 429) return { status: 'locked' };
       }
-      return { status: 'unreachable' };
+      return { status: isWakingError(err) ? 'waking' : 'unreachable' };
     }
   }
 
@@ -111,7 +129,7 @@ export class SessionAuthService {
       if (err instanceof HttpErrorResponse && err.status === 409) {
         return { status: 'phone-taken' };
       }
-      return { status: 'unreachable' };
+      return { status: isWakingError(err) ? 'waking' : 'unreachable' };
     }
   }
 }

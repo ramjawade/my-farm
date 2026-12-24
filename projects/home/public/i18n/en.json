@@ -804,7 +804,13 @@
     "errName": "Please write your full name",
     "errPinMismatch": "The PINs don’t match. Choose again.",
     "errTaken": "That number is already registered. Enter your PIN to sign in.",
-    "errUnreachable": "Cannot reach the server. Check your connection and try again."
+    "errUnreachable": "Cannot reach the server. Check your connection and try again.",
+    "errWakeFailed": "Couldn't connect. Please try again.",
+    "retry": "Try again",
+    "wake": {
+      "start": "Waking up the server, this can take up to a minute.",
+      "still": "Still trying, please wait…"
+    }
   },
   "privacy": {
     "title": "Privacy and terms",

@@ -34,6 +34,19 @@ const MIN_NAME_LENGTH = 3;
 const REVEAL_MS = 900;
 const WELCOME_MS = 1600;
 
+/** How long to keep retrying while the free-tier server wakes from sleep. */
+export const WAKE_WINDOW_MS = 60_000;
+/** Pause between retries while the server wakes. */
+export const WAKE_RETRY_MS = 3_000;
+/** After this long the waking message changes to "still trying". */
+export const STILL_TRYING_MS = 20_000;
+
+/** Which waking message to show while sign-in retries, or null when not waking. */
+export type WakeStage = 'start' | 'still';
+
+/** Errors that offer a Try again button under the message. */
+const RETRY_ERRORS: ReadonlySet<string> = new Set(['login.errWakeFailed', 'login.errUnreachable']);
+
 /** Which part of the screen to shake after a mistake. */
 type ShakeTarget = 'number' | 'pin' | 'name';
 
@@ -81,10 +94,14 @@ export class LoginComponent {
   /** Index of the PIN digit just typed, shown briefly before it is masked. */
   readonly flashIndex = signal(-1);
   readonly welcomeName = signal('');
+  /** Set while sign-in or registration retries because the server is waking up. */
+  readonly wakeStage = signal<WakeStage | null>(null);
 
   private readonly isNew = signal(false);
   private flashTimer: ReturnType<typeof setTimeout> | undefined;
   private welcomeTimer: ReturnType<typeof setTimeout> | undefined;
+  private stillTimer: ReturnType<typeof setTimeout> | undefined;
+  private destroyed = false;
 
   private readonly nameField = viewChild<ElementRef<HTMLInputElement>>('nameField');
 
@@ -129,6 +146,10 @@ export class LoginComponent {
     return step === 'pin' ? null : `login.hint.${step}`;
   });
   protected readonly usesPad = computed(() => this.step() !== 'name' && this.step() !== 'done');
+  protected readonly canRetry = computed(() => {
+    const messageKey = this.error();
+    return messageKey !== null && RETRY_ERRORS.has(messageKey) && !this.busy();
+  });
 
   constructor() {
     if (this.authService.isLoggedIn()) {
@@ -136,8 +157,10 @@ export class LoginComponent {
     }
     effect(() => this.nameField()?.nativeElement.focus());
     this.destroyRef.onDestroy(() => {
+      this.destroyed = true;
       clearTimeout(this.flashTimer);
       clearTimeout(this.welcomeTimer);
+      clearTimeout(this.stillTimer);
     });
   }
 
@@ -169,6 +192,12 @@ export class LoginComponent {
       event.preventDefault();
       this.onKey('ok');
     }
+  }
+
+  /** Try again after the server could not be reached; sends the same number and PIN. */
+  protected retry(): void {
+    if (this.busy()) return;
+    void this.submit();
   }
 
   protected toggleReveal(): void {
@@ -220,7 +249,9 @@ export class LoginComponent {
     }
     this.busy.set(true);
     try {
-      const outcome = await this.sessionAuth.createSession(this.phone(), this.pin());
+      const outcome = await this.whileWaking(() =>
+        this.sessionAuth.createSession(this.phone(), this.pin()),
+      );
       switch (outcome.status) {
         case 'ok':
           this.finish(outcome.result);
@@ -239,6 +270,9 @@ export class LoginComponent {
         case 'locked':
           this.pin.set('');
           this.fail('login.errLocked');
+          return;
+        case 'waking':
+          this.fail('login.errWakeFailed');
           return;
         case 'unreachable':
           this.fail('login.errUnreachable');
@@ -281,12 +315,14 @@ export class LoginComponent {
     }
     this.busy.set(true);
     try {
-      const outcome = await this.sessionAuth.register({
-        phone: this.phone(),
-        fullName: this.name().trim(),
-        pin: this.newPin(),
-        preferredLanguage: this.languageService.language(),
-      });
+      const outcome = await this.whileWaking(() =>
+        this.sessionAuth.register({
+          phone: this.phone(),
+          fullName: this.name().trim(),
+          pin: this.newPin(),
+          preferredLanguage: this.languageService.language(),
+        }),
+      );
       switch (outcome.status) {
         case 'ok':
           this.finish(outcome.result);
@@ -297,6 +333,9 @@ export class LoginComponent {
           this.step.set('pin');
           this.fail('login.errTaken');
           return;
+        case 'waking':
+          this.fail('login.errWakeFailed');
+          return;
         case 'unreachable':
           this.fail('login.errUnreachable');
           return;
@@ -304,6 +343,36 @@ export class LoginComponent {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  /**
+   * Run one sign-in or registration call, and while the server answers like a
+   * free-tier host waking from sleep, keep retrying for up to `WAKE_WINDOW_MS`
+   * with the waking message on screen. Wrong PINs and other answers come back
+   * at once; a call still `waking` after the window is returned as it is.
+   */
+  private async whileWaking<T extends { status: string }>(call: () => Promise<T>): Promise<T> {
+    let outcome = await call();
+    if (outcome.status !== 'waking' || this.destroyed) return outcome;
+    const started = Date.now();
+    this.error.set(null);
+    this.wakeStage.set('start');
+    this.stillTimer = setTimeout(() => this.wakeStage.set('still'), STILL_TRYING_MS);
+    try {
+      while (
+        outcome.status === 'waking' &&
+        !this.destroyed &&
+        Date.now() - started < WAKE_WINDOW_MS
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, WAKE_RETRY_MS));
+        if (this.destroyed) break;
+        outcome = await call();
+      }
+    } finally {
+      clearTimeout(this.stillTimer);
+      this.wakeStage.set(null);
+    }
+    return outcome;
   }
 
   private valueOf(step: LoginStep): string {

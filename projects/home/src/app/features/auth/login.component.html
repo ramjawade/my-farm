@@ -162,13 +162,40 @@
           }
         }
 
+        @if (wakeStage(); as stage) {
+          <div
+            class="alert alert-info d-flex gap-2 align-items-start mt-3 mb-0 py-2"
+            role="status"
+            data-testid="login-waking"
+          >
+            <span
+              class="spinner-border spinner-border-sm flex-shrink-0 mt-1"
+              aria-hidden="true"
+            ></span>
+            <span>{{
+              (stage === 'still' ? 'login.wake.still' : 'login.wake.start') | translate
+            }}</span>
+          </div>
+        }
+
         @if (error(); as messageKey) {
           <div
-            class="alert alert-danger d-flex gap-2 align-items-start mt-3 mb-0 py-2"
+            class="alert alert-danger d-flex flex-wrap gap-2 align-items-start mt-3 mb-0 py-2"
             role="alert"
           >
             <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
-            <span>{{ messageKey | translate }}</span>
+            <span class="flex-grow-1">{{ messageKey | translate }}</span>
+            @if (canRetry()) {
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                data-testid="login-retry"
+                (click)="retry()"
+              >
+                <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i
+                >{{ 'login.retry' | translate }}
+              </button>
+            }
           </div>
         }
 

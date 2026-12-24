@@ -56,7 +56,7 @@ describe('LoginComponent', () => {
 
   const key = (id: string) => host.querySelector<HTMLButtonElement>(`[data-testid="key-${id}"]`)!;
   const title = () => host.querySelector('h2')!.textContent!.trim();
-  const alertText = () => host.querySelector('[role="alert"]')?.textContent?.trim() ?? '';
+  const alertText = () => host.querySelector('[role="alert"] span')?.textContent?.trim() ?? '';
 
   async function tap(...keys: string[]) {
     for (const k of keys) key(k).click();
@@ -128,6 +128,93 @@ describe('LoginComponent', () => {
     await tap('1', '2', '3', '4', 'ok');
     expect(alertText()).toBe('login.errUnreachable');
     expect(login).not.toHaveBeenCalled();
+  });
+
+  describe('server waking from sleep', () => {
+    const wakingText = () =>
+      host.querySelector('[data-testid="login-waking"]')?.textContent?.trim() ?? '';
+    const retryButton = () => host.querySelector<HTMLButtonElement>('[data-testid="login-retry"]');
+
+    async function settle() {
+      for (let i = 0; i < 5; i++) await Promise.resolve();
+      await fixture.whenStable();
+      fixture.detectChanges();
+    }
+
+    async function advance(ms: number) {
+      jasmine.clock().tick(ms);
+      await settle();
+    }
+
+    beforeEach(() => jasmine.clock().mockDate(new Date('2026-12-24T10:00:00Z')));
+
+    it('shows the waking message and signs in once the server answers', async () => {
+      createSession.and.returnValues(
+        Promise.resolve({ status: 'waking' }),
+        Promise.resolve({ status: 'ok', result: session }),
+      );
+      await toPinStep();
+      await tap('1', '2', '3', '4', 'ok');
+      await settle();
+      expect(wakingText()).toBe('login.wake.start');
+      expect(alertText()).toBe('');
+      await advance(3000);
+      expect(createSession).toHaveBeenCalledTimes(2);
+      expect(wakingText()).toBe('');
+      expect(title()).toBe('login.title.done');
+      jasmine.clock().tick(1600);
+      expect(login).toHaveBeenCalledWith(farmer, 'tok');
+    });
+
+    it('says it is still trying, then offers Try again after about a minute', async () => {
+      createSession.and.resolveTo({ status: 'waking' });
+      await toPinStep();
+      await tap('1', '2', '3', '4', 'ok');
+      await settle();
+      for (let elapsed = 0; elapsed < 21000; elapsed += 3000) await advance(3000);
+      expect(wakingText()).toBe('login.wake.still');
+      for (let elapsed = 21000; elapsed <= 63000; elapsed += 3000) await advance(3000);
+      expect(wakingText()).toBe('');
+      expect(alertText()).toBe('login.errWakeFailed');
+      expect(login).not.toHaveBeenCalled();
+
+      createSession.and.resolveTo({ status: 'ok', result: session });
+      retryButton()!.click();
+      await settle();
+      expect(createSession.calls.mostRecent().args).toEqual(['9822012345', '1234']);
+      expect(title()).toBe('login.title.done');
+    });
+
+    it('never retries a wrong PIN', async () => {
+      createSession.and.resolveTo({ status: 'wrong-pin' });
+      await toPinStep();
+      await tap('1', '2', '3', '4', 'ok');
+      await advance(10000);
+      expect(createSession).toHaveBeenCalledTimes(1);
+      expect(wakingText()).toBe('');
+      expect(retryButton()).toBeNull();
+    });
+
+    it('retries registration while the server wakes', async () => {
+      register.and.returnValues(
+        Promise.resolve({ status: 'waking' }),
+        Promise.resolve({ status: 'ok', result: session }),
+      );
+      createSession.and.resolveTo({ status: 'no-account' });
+      await toPinStep();
+      await tap('1', '2', '3', '4', 'ok');
+      host.querySelector<HTMLInputElement>('#nameField')!.value = 'Rajesh Patil';
+      host.querySelector<HTMLInputElement>('#nameField')!.dispatchEvent(new Event('input'));
+      host.querySelector<HTMLFormElement>('form')!.dispatchEvent(new Event('submit'));
+      await settle();
+      await tap('4', '3', '2', '1', 'ok');
+      await tap('4', '3', '2', '1', 'ok');
+      await settle();
+      expect(wakingText()).toBe('login.wake.start');
+      await advance(3000);
+      expect(register).toHaveBeenCalledTimes(2);
+      expect(title()).toBe('login.title.done');
+    });
   });
 
   it('Change returns to the number step and clears the PIN', async () => {
