@@ -1,0 +1,100 @@
+name: Board
+
+# Keeps the "farm" board (user project 6) in step with the pipeline:
+#   issue opened            -> Backlog
+#   stage:* label added     -> that column (Spec, Build, Review, ...)
+#   draft PR opened         -> linked issues to Spec (OpenSpec change under review)
+#   PR ready for review     -> linked issues to Review
+#   PR merged into main     -> linked issues to Deploy (Post-deploy check moves them to Testing)
+#   issue closed            -> Done
+#   stage:hold label        -> Hold; automatic moves then leave the issue alone
+#                              (also when its card is dragged to Hold) until another
+#                              stage:* label is added or the issue is closed.
+# A PR links issues with "Refs #N" in its description (see CLAUDE.md, Pipeline).
+# Board moves need the PROJECT_TOKEN secret; without it only the labels move.
+
+on:
+  issues:
+    types: [opened, labeled, closed]
+  pull_request:
+    types: [opened, ready_for_review, closed]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 'Issue number to move'
+        required: true
+      stage:
+        description: 'Stage'
+        type: choice
+        options: [Backlog, Spec, Build, Review, Deploy, Testing, Hold, Done]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: board-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
+
+jobs:
+  issue:
+    if: github.event_name == 'issues' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move the issue
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          LABEL: ${{ github.event.label.name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue }}
+          INPUT_STAGE: ${{ inputs.stage }}
+          HAS_STAGE: ${{ contains(join(github.event.issue.labels.*.name, ' '), 'stage:') }}
+        run: |
+          stage=""
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            stage="$INPUT_STAGE"
+          elif [ "$ACTION" = "opened" ] && [ "$HAS_STAGE" != "true" ]; then
+            stage="Backlog"; export AUTO=1
+          elif [ "$ACTION" = "labeled" ] && [[ "$LABEL" == stage:* ]]; then
+            s="${LABEL#stage:}"
+            stage="$(tr '[:lower:]' '[:upper:]' <<< "${s:0:1}")${s:1}"
+          elif [ "$ACTION" = "closed" ]; then
+            stage="Done"
+          fi
+          if [ -z "$stage" ]; then echo "Nothing to move."; exit 0; fi
+          scripts/board-set-stage.sh "$ISSUE_NUMBER" "$stage"
+
+  pull-request:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move linked issues
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          ACTION: ${{ github.event.action }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if [ "$ACTION" = "closed" ]; then
+            if [ "$MERGED" = "true" ] && [ "$BASE" = "main" ]; then stage="Deploy"; else exit 0; fi
+          elif [ "$ACTION" = "opened" ] && [ "$DRAFT" = "true" ]; then
+            stage="Spec"
+          else
+            stage="Review"
+          fi
+          if [ "$stage" = "Deploy" ]; then
+            # "Fixes/Closes/Resolves #N" close the issue on merge, and the closed event
+            # moves it to Done. Only "Refs #N" issues stay open and go to Deploy.
+            pattern='refs'
+          else
+            pattern='(refs|fixes|closes|resolves)'
+          fi
+          issues=$(printf '%s' "$BODY" | grep -oiE "${pattern}[[:space:]]+#[0-9]+" | grep -oE '[0-9]+' | sort -u || true)
+          if [ -z "$issues" ]; then echo "No linked issues (use 'Refs #N')."; exit 0; fi
+          for n in $issues; do AUTO=1 scripts/board-set-stage.sh "$n" "$stage"; done

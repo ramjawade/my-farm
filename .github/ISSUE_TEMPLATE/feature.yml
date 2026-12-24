@@ -1,0 +1,29 @@
+name: Feature or change
+description: New behaviour, a screen change or an API change. Goes through an OpenSpec change.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: One or two sentences, in plain words.
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Full requirement
+      description: What it must do, for whom, and any limits (cost, data, languages). This feeds the OpenSpec change.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How we'll know it works
+      description: Checks to run on the live app after deploy.
+      placeholder: "- [ ] ..."
+  - type: textarea
+    id: related
+    attributes:
+      label: Related
+      description: Issues, PRs, specs or roadmap items.

@@ -2,7 +2,7 @@
 
 Canonical plans: [`BACKEND_PLAN.md`](./BACKEND_PLAN.md) (backend) and
 [`ROADMAP.md`](./ROADMAP.md). Work is tracked on the GitHub Project board —
-see [`CLAUDE.md`](./CLAUDE.md) for the board-first workflow.
+see [`CLAUDE.md`](./CLAUDE.md) (Pipeline) for the stages from issue to live check.
 
 ## Gates
 
