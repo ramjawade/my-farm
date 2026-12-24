@@ -120,6 +120,7 @@ Refs #N
 
 - Branches: `claude/feature-N-<slug>` or `claude/bugfix-N-<slug>`; one feature per PR.
 - Never delete issues — close as "not planned" with a comment.
+- Independent tasks (research and searches included) go to subagents, dependent work stays in order; delegated tasks follow this flow and CLAUDE.md, Usage optimization.
 - Never force-push `main`; never skip hooks.
 - Delete a branch right after its PR merges.
 - Destructive or shared actions (deleting files/issues, closing issues, merging) need the user's go-ahead.

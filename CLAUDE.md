@@ -55,6 +55,8 @@ Non-negotiables:
 - Batch independent tool calls; reuse context already in the conversation.
 - Keep commit messages and PR descriptions concise; name the OpenSpec change.
 - Check for existing code to reuse before writing new code.
+- When doing more than one thing at once, delegate the independent tasks (research and searches included) to subagents; keep dependent work in order.
+- Every delegated task still follows the Pipeline above: a subagent never merges, approves or skips a stage, and one that writes code uses its own worktree.
 
 ## Interaction & styling
 
