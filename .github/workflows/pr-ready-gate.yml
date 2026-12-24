@@ -1,0 +1,34 @@
+name: PR ready gate
+
+# A PR stays a draft until its build is done, its tests are green and its OpenSpec
+# change is archived. This fails a PR that is not a draft while it still adds an
+# unarchived change (openspec/changes/<name>/proposal.md). Later slices of an
+# already merged change only edit it, so they pass.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  archived:
+    name: OpenSpec change is archived
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look for an unarchived change added by this PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" \
+            --jq '.[] | select(.status == "added" or .status == "renamed") | .filename' > files.txt
+          open=$(grep -E '^openspec/changes/[^/]+/proposal\.md$' files.txt | grep -v '^openspec/changes/archive/' || true)
+          if [ -n "$open" ]; then
+            echo "::error::Not ready to merge. Convert to draft, finish the build, then run /opsx:archive: $open"
+            exit 1
+          fi
+          echo "No unarchived change added by this PR."

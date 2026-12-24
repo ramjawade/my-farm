@@ -9,7 +9,7 @@
 | Stage | Board column / label | What happens | Moved by |
 |---|---|---|---|
 | 1. Issue | **Backlog** `stage:backlog` | Issue opened from a template. The agent posts an analysis and feasibility comment. | Board + Agent workflows, on open |
-| 2. Spec | **Spec** `stage:spec` | OpenSpec change (proposal, specs, design, tasks) on its branch, draft PR. Waits for the user's approval. | Draft PR opened with `Refs #N` |
+| 2. Spec | **Spec** `stage:spec` | OpenSpec change (proposal, specs, design, tasks) on its branch, draft PR. The agent reviews the plan once (re-run **Agent - plan review** by hand after changes). Waits for the user's approval. | Draft PR opened with `Refs #N` |
 | 3. Build | **Build** `stage:build` | `/opsx:apply` on the same branch after approval. CI runs on each push. | Add `stage:build` when apply starts |
 | 4. Review | **Review** `stage:review` | PR marked ready: CI green, the agent reviews once (re-run it by hand after more pushes), Claude reviews, the user merges. | PR marked ready for review |
 | 5. Deploy | **Deploy** `stage:deploy` | Merge to main: frontend to GitHub Pages, backend to Render (deploy hook, only if backend changed). | PR merged into main |
@@ -33,7 +33,7 @@ Flow, **one change = one branch = one PR**:
 3. User reviews the plan and approves (in the PR or in chat). No code before this.
 4. `/opsx:apply` on the same branch (add `stage:build` to the issue); tick tasks as you go; CI runs on each push.
 5. `/opsx:archive` **on the same branch once CI is green** (moves the change to `archive/`, syncs `openspec/specs/`, ticks the roadmap).
-6. Mark the PR ready (moves the issue to Review); the user merges once. Then delete the local branch and pull `main`. After the post-deploy check, test on the live app and close the issue.
+6. Mark the PR ready only after the build is done, CI is green and the change is archived (the **PR ready gate** check fails otherwise); this moves the issue to Review; the user merges once. Then delete the local branch and pull `main`. After the post-deploy check, test on the live app and close the issue.
 
 Non-negotiables:
 
