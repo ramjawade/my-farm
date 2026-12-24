@@ -51,6 +51,11 @@ interface SoilMetric {
   progressClass: string;
 }
 
+/** A rain chance for display; a dash when there is no forecast to read it from. */
+function percent(value: number | undefined): string {
+  return value === undefined ? '—' : `${value}%`;
+}
+
 @Component({
   selector: 'app-weather',
   imports: [
@@ -202,19 +207,11 @@ export class WeatherComponent implements OnInit {
   });
   readonly feelsLike = computed(() => this.weatherData()?.current.feelsLike ?? 31);
 
-  readonly sunriseTime = computed(() => {
-    const sunrise = this.weatherData()?.current.feelsLikeRange?.min;
-    return sunrise
-      ? new Date(sunrise).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
-      : '6:01 AM';
-  });
+  readonly sunrise = computed(() => this.weatherData()?.current.sunrise);
+  readonly sunset = computed(() => this.weatherData()?.current.sunset);
 
-  readonly sunsetTime = computed(() => {
-    const sunset = this.weatherData()?.current.feelsLikeRange?.max;
-    return sunset
-      ? new Date(sunset).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
-      : '6:54 PM';
-  });
+  /** The credit Open-Meteo's licence asks for; sample data is not theirs. */
+  readonly showCredit = computed(() => this.weatherService.source() !== 'demo');
 
   // Weather metrics list computed signal
   readonly metrics = computed<WeatherMetric[]>(() => {
@@ -228,7 +225,7 @@ export class WeatherComponent implements OnInit {
       },
       {
         title: this.i18n.t('weather.rainChance'),
-        value: `${weather?.current.rainProbability ?? 72}%`,
+        value: percent(weather?.current.rainProbability),
         iconClass: 'bi-cloud-rain-heavy-fill',
         textColorClass: 'text-rain',
       },
@@ -256,7 +253,9 @@ export class WeatherComponent implements OnInit {
     return days.slice(0, 7).map((day: any) => ({
       dayName: this.locale.date(day.date, 'EEE'),
       dateLabel: this.locale.date(day.date, 'd MMM'),
+      date: day.date,
       temp: day.tempMax,
+      rain: percent(day.rainProbability),
       condition: this.i18n.t(weatherConditionKey(day.condition, day.conditionCode)),
       iconClass: this.getIconClass(day.conditionCode),
       iconColorClass: this.getIconColorClass(day.condition),
@@ -278,13 +277,7 @@ export class WeatherComponent implements OnInit {
     return `${this.locale.date(first, 'd MMM')} – ${this.locale.date(last, 'd MMM')}`;
   });
 
-  /**
-   * The backend `/weather` proxy only returns OpenWeather's *current*
-   * conditions (see `WeatherService.fetchFromBackend`'s TODO) -- there's no
-   * real multi-day forecast endpoint yet, so `forecast` here is at most 1
-   * day. Heading text must say so honestly rather than always claiming
-   * "7 Day Forecast" for a single day.
-   */
+  /** Says how many days are shown, never more than the backend sent. */
   readonly forecastHeading = computed(() => {
     const count = this.forecast().length;
     return count > 1
@@ -406,7 +399,7 @@ export class WeatherComponent implements OnInit {
   private generateAdvisory(weather: any, crops: string[]): string[] {
     const advisory: string[] = [];
 
-    if (weather.current.rainProbability > 70) {
+    if ((weather.current.rainProbability ?? 0) > 70) {
       advisory.push(this.i18n.t('weather.advRain1'));
       advisory.push(this.i18n.t('weather.advRain2'));
     }

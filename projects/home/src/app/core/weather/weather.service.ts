@@ -8,7 +8,9 @@ import {
   CurrentWeather,
   WeatherAlert,
   OpenWeatherResponse,
-  OpenWeatherForecastResponse,
+  FiveDayForecast,
+  ForecastDay,
+  ForecastDayResponse,
 } from './weather.models';
 type DataSource = 'live' | 'cache' | 'demo';
 
@@ -21,6 +23,27 @@ function toDataSource(backendSource: string | undefined): DataSource {
   if (backendSource === 'live') return 'live';
   if (backendSource === 'cached') return 'cache';
   return 'demo';
+}
+
+function toMillis(unixSeconds?: number | null): number | undefined {
+  return unixSeconds ? unixSeconds * 1000 : undefined;
+}
+
+function toForecastDay(day: ForecastDayResponse): ForecastDay {
+  // `YYYY-MM-DD` is the land's own date: build it as local, not UTC midnight.
+  const [year, month, date] = day.date.split('-').map(Number);
+  return {
+    date: new Date(year, month - 1, date).getTime(),
+    tempMax: Math.round(day.temp_max),
+    tempMin: Math.round(day.temp_min),
+    condition: day.condition,
+    conditionCode: day.icon,
+    rainProbability: day.rain_chance ?? undefined,
+    rainfall: day.rainfall_mm ?? undefined,
+    uvIndex: day.uv_index ?? undefined,
+    sunrise: toMillis(day.sunrise),
+    sunset: toMillis(day.sunset),
+  };
 }
 
 @Injectable({ providedIn: 'root' })
@@ -100,6 +123,7 @@ export class WeatherService extends IWeatherService {
 
       if (cached && toDataSource(response.source) !== 'demo') {
         cached.current = response.current;
+        cached.forecast = response.forecast;
         cached.lastRefreshed = Date.now();
         cached.isStale = false;
         this.cacheService.set(location, cached);
@@ -154,12 +178,13 @@ export class WeatherService extends IWeatherService {
 
   private async fetchFromBackend(location: WeatherLocation): Promise<{
     current: CurrentWeather;
-    forecast: { days: any[]; fetchedAt: number };
+    forecast: FiveDayForecast;
     alerts: WeatherAlert[];
     source: string;
   }> {
     const response = await this.httpService.get<{
       data: OpenWeatherResponse;
+      forecast?: ForecastDayResponse[];
       source: string;
     }>('/weather', {
       lat: String(location.lat),
@@ -169,6 +194,7 @@ export class WeatherService extends IWeatherService {
     if (!response?.data) throw new Error('Empty response from backend weather API');
 
     const weatherData = response.data;
+    const days = (response.forecast ?? []).map(toForecastDay);
     const current: CurrentWeather = {
       temp: Math.round(weatherData.main.temp),
       feelsLike: Math.round(weatherData.main.feels_like),
@@ -177,7 +203,9 @@ export class WeatherService extends IWeatherService {
       humidity: weatherData.main.humidity,
       windSpeed: Math.round(weatherData.wind.speed * 3.6),
       windDirection: weatherData.wind.deg,
-      rainProbability: 0,
+      rainProbability: days[0]?.rainProbability,
+      sunrise: toMillis(weatherData.sys?.sunrise),
+      sunset: toMillis(weatherData.sys?.sunset),
       rainfall: weatherData.rain?.['1h'],
       pressure: weatherData.main.pressure,
       uvIndex: weatherData.uvi,
@@ -185,23 +213,7 @@ export class WeatherService extends IWeatherService {
       fetchedAt: Date.now(),
     };
 
-    // For now, return a simple forecast based on current data
-    // TODO: Add forecast endpoint to backend
-    const forecast = {
-      days: [
-        {
-          date: Date.now(),
-          tempMax: current.temp,
-          tempMin: current.temp - 3,
-          condition: current.condition,
-          conditionCode: current.conditionCode,
-          rainProbability: current.rainProbability,
-          rainfall: current.rainfall || 0,
-          uvIndex: current.uvIndex,
-        },
-      ],
-      fetchedAt: Date.now(),
-    };
+    const forecast = { days, fetchedAt: Date.now() };
 
     return {
       current,
@@ -224,51 +236,8 @@ export class WeatherService extends IWeatherService {
         rainProbability: 72,
         fetchedAt: Date.now(),
       },
-      forecast: {
-        days: [
-          {
-            date: Date.now(),
-            tempMax: 29,
-            tempMin: 22,
-            condition: 'Cloudy',
-            conditionCode: '04d',
-            rainProbability: 30,
-          },
-          {
-            date: Date.now() + 86400000,
-            tempMax: 26,
-            tempMin: 20,
-            condition: 'Rainy',
-            conditionCode: '10d',
-            rainProbability: 80,
-          },
-          {
-            date: Date.now() + 172800000,
-            tempMax: 31,
-            tempMin: 23,
-            condition: 'Sunny',
-            conditionCode: '01d',
-            rainProbability: 10,
-          },
-          {
-            date: Date.now() + 259200000,
-            tempMax: 27,
-            tempMin: 21,
-            condition: 'Drizzle',
-            conditionCode: '09d',
-            rainProbability: 40,
-          },
-          {
-            date: Date.now() + 345600000,
-            tempMax: 25,
-            tempMin: 19,
-            condition: 'Stormy',
-            conditionCode: '11d',
-            rainProbability: 90,
-          },
-        ],
-        fetchedAt: Date.now(),
-      },
+      // No invented days: without the backend there is no forecast.
+      forecast: { days: [], fetchedAt: Date.now() },
       lastRefreshed: Date.now(),
       isStale: true,
     };
