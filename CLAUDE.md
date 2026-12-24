@@ -2,7 +2,7 @@
 
 ## Workflow: board, then OpenSpec
 
-📋 **Every piece of work starts as a GitHub issue on the "farm" board** (user project 6), then becomes an OpenSpec change. Status lives on the board; the plan lives in the OpenSpec change.
+📋 **Every piece of work starts as a GitHub issue on the "farm" board** (a user project found by its title), then becomes an OpenSpec change. Status lives on the board; the plan lives in the OpenSpec change.
 
 ### Pipeline
 

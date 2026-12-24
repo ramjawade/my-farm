@@ -14,7 +14,7 @@ The GitHub Project board tracks status; the plan lives in an OpenSpec change (`o
 | | |
 |---|---|
 | Repo | `ramjawade/my-farm` (push to remote `origin`) |
-| Board | project **6** "farm", owner `ramjawade` — https://github.com/users/ramjawade/projects/6 |
+| Board | user project titled **"farm"**, owner `ramjawade` (the script finds it by title; project 6 is a different, untitled project) |
 | Project id | `PVT_kwHOAse-7M4Bi2uX` |
 | Status field id | `PVTSSF_lAHOAse-7M4Bi2uXzhhtO_w` |
 | Status columns | **Backlog** · **Spec** · **Build** · **Review** · **Deploy** · **Testing** · **Hold** · **Done** (one per pipeline stage, Hold pauses an issue at any stage, see CLAUDE.md, Pipeline) |
@@ -29,7 +29,7 @@ The `stage:*` label is the source of truth; the Board workflow (`.github/workflo
 gh issue create --title "…" --label bug --project "farm" --body-file body.md
 
 # Board item id for issue N
-gh project item-list 6 --owner ramjawade --limit 200 --format json \
+gh project item-list <farm-number> --owner ramjawade --limit 200 --format json \
   --jq '.items[] | select(.content.number==N) | .id'
 
 # Move status (use an option id from the table)
