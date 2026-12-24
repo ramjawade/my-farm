@@ -82,8 +82,17 @@ fi
 export GH_TOKEN="$PROJECT_TOKEN"
 # Find the board by its title ("farm"), not a fixed number: the owner has more
 # than one project, and number 6 was not the "farm" board.
-projects=$(gh project list --owner "$OWNER" --format json --limit 100)
-echo "Projects: $(echo "$projects" | jq -r '[.projects[] | "#\(.number) \(.title)"] | join(", ")')"
+projects=$(gh project list --owner "$OWNER" --closed --format json --limit 100)
+echo "Projects: $(echo "$projects" | jq -r '[.projects[] | "#\(.number) \(.title)\(if .closed then " (closed)" else "" end)"] | join(", ")')"
+# Where the issue sits now, for the log (any board, any owner the token can see).
+gh api graphql -F owner="${REPO%%/*}" -F name="${REPO##*/}" -F n="$ISSUE" -f query='
+  query($owner: String!, $name: String!, $n: Int!) {
+    repository(owner: $owner, name: $name) { issue(number: $n) { projectItems(first: 20) { nodes {
+      project { number title closed owner { ... on User { login } ... on Organization { login } } }
+      fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
+    } } } }
+  }' --jq '.data.repository.issue.projectItems.nodes[] | "Issue is on: #\(.project.number) \(.project.title) (owner \(.project.owner.login), closed \(.project.closed)), Status: \(.fieldValueByName.name // "none")"' || true
+projects=$(echo "$projects" | jq '{projects: [.projects[] | select(.closed | not)]}')
 if [ -z "$NUMBER" ]; then
   NUMBER=$(echo "$projects" | jq -r --arg t "$BOARD_TITLE" '[.projects[] | select((.title | ascii_downcase) == ($t | ascii_downcase))][0].number // empty')
 fi
