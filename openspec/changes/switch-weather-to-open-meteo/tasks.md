@@ -17,7 +17,9 @@ schema change run `python scripts/export_openapi.py` (from `projects/backend/`) 
 
 - [ ] 2.1 `WeatherService.fetchFromBackend`: map `forecast` days; today's rain chance from day 1; no repeated days when `forecast` is missing. Verify: spec for 7 days, missing forecast, and mock source.
 - [ ] 2.2 Weather screen and Home use the real days (Home: next three). Verify: component specs.
-- [ ] 2.3 Credit line under the 7-day forecast with `weather.credit` in en, hi, mr. Verify: `npm run i18n:check`; component spec.
+- [ ] 2.3 Sunrise and sunset from `data.sys` on the Weather screen; remove the `feelsLikeRange` use and the fixed times (design decision 7). Verify: spec for live and missing values.
+- [ ] 2.4 Remove the invented forecast days from the app's offline fallback; the server's mock sends an empty `forecast` (design decision 8). Verify: service spec for an unreachable backend; backend mock test.
+- [ ] 2.5 Credit line under the 7-day forecast with `weather.credit` in en, hi, mr. Verify: `npm run i18n:check`; component spec.
 
 ## 3. Docs and wrap-up
 

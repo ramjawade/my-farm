@@ -42,7 +42,7 @@ The backend SHALL get weather from Open-Meteo's forecast API, with no API key, f
 - **THEN** it gets the same fields it got before this change
 
 ### Requirement: Cache and fallback
-The backend SHALL cache each grid cell's weather for 30 minutes and serve it with `source` `cached`. When Open-Meteo fails or times out, it SHALL return the last cached weather for that cell with a warning, and with no cache it SHALL return sample data with `source` `mock` and an empty or sample forecast. A failure SHALL never surface as a server error to the farmer.
+The backend SHALL cache each grid cell's weather for 30 minutes and serve it with `source` `cached`. When Open-Meteo fails or times out, it SHALL return the last cached weather for that cell with a warning, and with no cache it SHALL return sample data with `source` `mock` and an empty forecast. A failure SHALL never surface as a server error to the farmer.
 
 #### Scenario: Provider down with cache
 - **WHEN** Open-Meteo times out and the cell was cached an hour ago
@@ -53,7 +53,7 @@ The backend SHALL cache each grid cell's weather for 30 minutes and serve it wit
 - **THEN** the response is sample data with `source` `mock`, and the app shows its sample-data banner
 
 ### Requirement: App shows the real forecast
-The Weather screen's 7-day forecast and Home's next three days SHALL show the days from `forecast`, with each day's rain chance, instead of repeating today. Today's rain chance SHALL come from the first forecast day. When `forecast` is empty or missing the app SHALL show today only, without made-up days.
+The Weather screen's 7-day forecast and Home's next three days SHALL show the days from `forecast`, with each day's rain chance, instead of repeating today. Today's rain chance SHALL come from the first forecast day. When `forecast` is empty or missing the app SHALL show today only, without made-up days, including when the app cannot reach the backend and shows its own sample data.
 
 #### Scenario: Seven days shown
 - **WHEN** the backend returns 7 forecast days
@@ -62,6 +62,21 @@ The Weather screen's 7-day forecast and Home's next three days SHALL show the da
 #### Scenario: No forecast
 - **WHEN** the response has no `forecast`
 - **THEN** the screen shows today's conditions and no repeated days
+
+#### Scenario: Backend unreachable
+- **WHEN** the app cannot reach the backend and has no cached weather
+- **THEN** it shows today's sample conditions with the sample-data banner and no forecast days
+
+### Requirement: App shows real sunrise and sunset
+The Weather screen SHALL show today's sunrise and sunset from the weather response. When they are missing it SHALL show a dash, never a fixed time.
+
+#### Scenario: Live times
+- **WHEN** the response carries sunrise and sunset for the land's location
+- **THEN** the Weather screen shows those times
+
+#### Scenario: Times missing
+- **WHEN** the response has no sunrise or sunset
+- **THEN** the screen shows a dash for each
 
 ### Requirement: Weather data credit
 The Weather screen SHALL show "Weather data by Open-Meteo.com" under the 7-day forecast, translated in en, hi and mr, whenever live or cached data is shown.

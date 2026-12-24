@@ -63,6 +63,13 @@ sequenceDiagram
   end
 ```
 
+7. **Sunrise and sunset** reach the screen as their own current-weather fields, filled from
+   `data.sys` (unix seconds). The `feelsLikeRange` misuse and the fixed fallback times go; with no
+   value the screen shows a dash. Times are formatted in the app's language.
+8. **No sample forecast.** The server's mock answer has an empty `forecast`, and the app's offline
+   fallback (`getMockWeatherData`) drops its five invented days. Today's sample values stay, under
+   the Sample banner.
+
 ## Risks
 
 - **Non-commercial terms:** fine for the pilot; a paid plan is needed before commercial use.

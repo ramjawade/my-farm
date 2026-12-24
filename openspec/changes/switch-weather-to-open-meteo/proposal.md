@@ -29,6 +29,10 @@ sunset in one call, needs no API key, and its free plan covers the pilot.
   UV index, sunrise and sunset. `source` and its values are unchanged.
 - **Frontend:** `WeatherService` maps the real `forecast` days and today's rain chance instead of
   repeating today; the Weather screen's 7-day card and Home's next-three-days use them.
+- **Sunrise and sunset:** the Weather screen shows the location's real times. Today it always shows
+  6:01 AM and 6:54 PM, because it reads a field (`feelsLikeRange`) that nothing fills.
+- **No invented days:** neither the server's sample data nor the app's own offline fallback carries
+  forecast days.
 - **Credit line:** "Weather data by Open-Meteo.com" under the 7-day forecast, in en, hi and mr,
   as the free plan's CC BY 4.0 licence requires.
 - **OpenWeather removed:** the `OPENWEATHER_API_KEY` path and its docs go; one provider to maintain.
