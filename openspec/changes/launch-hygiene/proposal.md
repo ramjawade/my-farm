@@ -6,7 +6,7 @@ Before farmers use MyFarm, two things must be true that are not today. The app c
 
 ## What Changes
 
-- **Privacy and terms page** (new screen, approved in `design/prototype/myfarm-prototype.html`): five plain-language questions that open and close (What do you keep about me? Who can see it? Can I delete my data? Can I trust the weather and prices? How do I look after my PIN?), the first one open, and a bar that stays at the bottom with "Help and data deletion", the support phone number, a **Call** button and a **WhatsApp** button. Text in Marathi, Hindi and English.
+- **Privacy and terms page** (new screen, approved in `design/prototype/myfarm-prototype.html`): a last-updated date and six plain-language questions that open and close (What do you keep about me? Who can see it? How long do you keep it? Can I delete my data? Can I trust the weather and prices? How do I look after my PIN?), the first one open, and a bar that stays at the bottom with "Help and data deletion", the support phone number, a **Call** button and a **WhatsApp** button. Text in Marathi, Hindi and English.
 - **Reachable without signing in.** The sign-in screen's "Your information is safe with us" line becomes a link to the page, and the page works for a signed-out visitor. Back returns to where it was opened from.
 - **Reachable from Profile.** A new "About" group with a "Privacy and terms" row.
 - **Support number is configuration, not copy.** The number comes from one environment value, stamped at deploy time like the API address, and is never written into a template or a translation. **Gate:** the production deploy fails if the value is missing, so the page can never go live with a placeholder; the change is not archived or merged until the real number is set.

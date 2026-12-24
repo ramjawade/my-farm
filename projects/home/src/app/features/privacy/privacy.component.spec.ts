@@ -28,12 +28,12 @@ describe('PrivacyComponent', () => {
     return { el: fixture.nativeElement as HTMLElement, location, navigateByUrl };
   }
 
-  it('shows the five questions with only the first open', () => {
+  it('shows the six questions with only the first open', () => {
     const { el } = render();
     const items = Array.from(el.querySelectorAll('details'));
 
-    expect(items.length).toBe(5);
-    expect(items.map((d) => d.open)).toEqual([true, false, false, false, false]);
+    expect(items.length).toBe(6);
+    expect(items.map((d) => d.open)).toEqual([true, false, false, false, false, false]);
     expect(el.querySelector('h1')?.textContent).toContain('privacy.title');
   });
 

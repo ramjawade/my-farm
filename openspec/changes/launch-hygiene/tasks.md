@@ -12,8 +12,8 @@
 
 ## 3. Privacy and terms page
 
-- [x] 3.1 Add the `privacy.*` keys (title, subtitle, five questions and answers, bar label, Call, WhatsApp) in Marathi, Hindi and English, copying the approved prototype wording; verify `npm run i18n:check` passes.
-- [x] 3.2 Build the standalone page component with native expandable questions (first open), the bottom bar with Call (`tel:`) and WhatsApp (`wa.me`) from `environment.supportPhone`, Bootstrap utilities first and no colour literals; verify with a component spec that five questions render, the first is open, more than one can be open, the links carry the configured number, and each control is at least 44 px tall.
+- [x] 3.1 Add the `privacy.*` keys (title, subtitle, last-updated date, six questions and answers, bar label, Call, WhatsApp) in Marathi, Hindi and English, copying the approved prototype wording; verify `npm run i18n:check` passes.
+- [x] 3.2 Build the standalone page component with native expandable questions (first open), the bottom bar with Call (`tel:`) and WhatsApp (`wa.me`) from `environment.supportPhone`, Bootstrap utilities first and no colour literals; verify with a component spec that six questions render, the first is open, more than one can be open, the links carry the configured number, and each control is at least 44 px tall.
 - [x] 3.3 Add the `/privacy` route outside `authGuard` with title `shell.title.privacy` (add the key) and `data.parent: '/profile'`; give the signed-out view its own Back; verify with specs that a signed-out visitor can open the route and that Back goes to `/login` or the previous screen, and a signed-in farmer's Back goes to Profile.
 - [x] 3.4 Link it from sign-in: turn the "safe" line in `login.component.html` into a link; verify with the login spec that it navigates to `/privacy` and is announced as a link.
 - [x] 3.5 Link it from Profile: add the About group and the "Privacy and terms" row to `profile.component.html`, above Sign out; verify with the profile spec that the row navigates to `/privacy`.

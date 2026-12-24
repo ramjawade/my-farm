@@ -6,8 +6,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/auth/auth.service';
 import { environment } from '../../../environments/environment';
 
-/** The five questions, in order. Keys live under `privacy.q.*` and `privacy.a.*`. */
-const QUESTIONS = ['keep', 'who', 'delete', 'trust', 'pin'] as const;
+/** The six questions, in order. Keys live under `privacy.q.*` and `privacy.a.*`. */
+const QUESTIONS = ['keep', 'who', 'retention', 'delete', 'trust', 'pin'] as const;
 
 /**
  * Privacy and terms: what the app keeps, who sees it and how to reach a person. Opens without
@@ -48,7 +48,8 @@ const QUESTIONS = ['keep', 'who', 'delete', 'trust', 'pin'] as const;
         </button>
       }
       <h1 class="h3 mb-1">{{ 'privacy.title' | translate }}</h1>
-      <p class="text-body-secondary mb-3">{{ 'privacy.subtitle' | translate }}</p>
+      <p class="text-body-secondary mb-1">{{ 'privacy.subtitle' | translate }}</p>
+      <p class="small text-body-secondary mb-3">{{ 'privacy.updated' | translate }}</p>
 
       @for (id of questions; track id; let first = $first) {
         <details class="card mb-2" [open]="first">

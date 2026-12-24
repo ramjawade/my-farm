@@ -6,12 +6,12 @@ The Privacy and terms page tells a farmer, in plain words and in their language,
 
 ## ADDED Requirements
 
-### Requirement: Privacy and terms answers five questions
-The Privacy and terms page SHALL show the title "Privacy and terms" and five questions that open and close: what the app keeps about the farmer, who can see it, whether they can delete their data, whether to trust the weather and prices, and how to look after their PIN. The first question SHALL be open when the page opens, and more than one question MAY be open at once. Each answer SHALL be short, in plain words, and SHALL describe only what the app actually does.
+### Requirement: Privacy and terms answers six questions
+The Privacy and terms page SHALL show the title "Privacy and terms", the date the wording last changed, and six questions that open and close: what the app keeps about the farmer, who can see it, how long it is kept, whether they can delete their data, whether to trust the weather and prices, and how to look after their PIN. The first question SHALL be open when the page opens, and more than one question MAY be open at once. Each answer SHALL be short, in plain words, and SHALL describe only what the app actually does.
 
 #### Scenario: Page opens
 - **WHEN** a farmer opens Privacy and terms
-- **THEN** they see the five questions with the first answer showing
+- **THEN** they see the last-updated date and the six questions with the first answer showing
 
 #### Scenario: Open another question
 - **WHEN** the farmer selects a closed question
@@ -19,18 +19,22 @@ The Privacy and terms page SHALL show the title "Privacy and terms" and five que
 
 #### Scenario: What is kept
 - **WHEN** the farmer reads the first answer
-- **THEN** it lists their name, phone number, PIN (kept scrambled and never readable), village, lands, crops, activities, expenses and sales
+- **THEN** it lists their name, phone number, PIN (kept scrambled and never readable), village, lands with their place on the map, crops, activities, expenses, sales and their chats with the assistant
 
 #### Scenario: Who can see it
 - **WHEN** the farmer reads the second answer
-- **THEN** it says only they can see their data, that the app does not sell it or show ads, and that weather and the assistant use outside services so the farm location and the typed question are sent to them
+- **THEN** it names the farmer and the person who runs MyFarm as the ones who can see it, says the app does not sell it or show ads, names the hosting services (Render, Neon), says the assistant sends the typed question and the farm records it needs (lands, crops, activities, expenses) to Google's Gemini AI, and says the land's location is sent to a weather service
+
+#### Scenario: How long it is kept
+- **WHEN** the farmer reads the third answer
+- **THEN** it says farm records stay until the farmer asks for deletion, that the assistant keeps the last 500 chat messages, and that the farmer can clear the chat in the assistant
 
 #### Scenario: Keyboard and screen reader
 - **WHEN** the farmer uses the keyboard or a screen reader
 - **THEN** each question is a control that announces whether it is open or closed, and can be opened and closed with Enter or Space
 
 ### Requirement: Help and data deletion by phone
-The page SHALL keep a bar at the bottom that shows "Help and data deletion", the support phone number, a **Call** button that opens the phone's dialler with that number, and a **WhatsApp** button that opens a WhatsApp chat with it. The number SHALL come from one configured value and SHALL NOT be written into translations or templates. The answer to "Can I delete my data?" SHALL say that the farmer can see, correct or delete their data by calling or messaging that number.
+The page SHALL keep a bar at the bottom that shows "Help and data deletion", the support phone number, a **Call** button that opens the phone's dialler with that number, and a **WhatsApp** button that opens a WhatsApp chat with it. The number SHALL come from one configured value and SHALL NOT be written into translations or templates. The answer to "Can I delete my data?" SHALL say that the farmer can see, correct or delete their data, or close their account, by calling or messaging that number, and that the same number takes complaints.
 
 #### Scenario: Call
 - **WHEN** the farmer selects Call on a phone
