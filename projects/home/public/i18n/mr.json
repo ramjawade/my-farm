@@ -938,6 +938,7 @@
     "byMonth": "महिन्यानुसार खर्च"
   },
   "weather": {
+    "credit": "हवामान माहिती: Open-Meteo.com",
     "setLocation": "तुमचे ठिकाण निवडा",
     "dashboardTitle": "स्मार्ट शेती डॅशबोर्ड",
     "beta": "बीटा",

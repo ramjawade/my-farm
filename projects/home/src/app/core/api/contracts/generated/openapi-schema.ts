@@ -1986,6 +1986,32 @@ export interface components {
           )
         | null;
     };
+    /**
+     * ForecastDay
+     * @description One day of the forecast, in the location's own time zone.
+     */
+    ForecastDay: {
+      /** Condition */
+      condition: string;
+      /** Date */
+      date: string;
+      /** Icon */
+      icon: string;
+      /** Rain Chance */
+      rain_chance?: number | null;
+      /** Rainfall Mm */
+      rainfall_mm?: number | null;
+      /** Sunrise */
+      sunrise?: number | null;
+      /** Sunset */
+      sunset?: number | null;
+      /** Temp Max */
+      temp_max: number;
+      /** Temp Min */
+      temp_min: number;
+      /** Uv Index */
+      uv_index?: number | null;
+    };
     /** HTTPValidationError */
     HTTPValidationError: {
       /** Detail */
@@ -2347,6 +2373,11 @@ export interface components {
       };
       /** Fetched At */
       fetched_at?: string | null;
+      /**
+       * Forecast
+       * @default []
+       */
+      forecast: components['schemas']['ForecastDay'][];
       /** Source */
       source: string;
       /** Warning */

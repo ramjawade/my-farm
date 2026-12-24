@@ -5,7 +5,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { WeatherService } from './weather.service';
 import { AuthService } from '../auth/auth.service';
 import { WeatherCacheService } from './weather-cache.service';
-import { WeatherLocation, OpenWeatherResponse } from './weather.models';
+import { WeatherLocation, OpenWeatherResponse, ForecastDayResponse } from './weather.models';
 
 describe('WeatherService', () => {
   let service: WeatherService;
@@ -16,8 +16,20 @@ describe('WeatherService', () => {
 
   // The backend's `/weather` response wraps the raw OpenWeather payload —
   // see `WeatherService.fetchFromBackend`, which reads `response.data`.
-  const mockBackendResponse: { data: OpenWeatherResponse; source: string } = {
+  const mockBackendResponse: {
+    data: OpenWeatherResponse;
+    forecast: ForecastDayResponse[];
+    source: string;
+  } = {
     source: 'live',
+    forecast: Array.from({ length: 7 }, (_, i) => ({
+      date: `2026-07-0${i + 1}`,
+      temp_max: 30 + i,
+      temp_min: 22,
+      condition: 'Rain',
+      icon: '10d',
+      rain_chance: 10 * i + 5,
+    })),
     data: {
       main: {
         temp: 28,
@@ -30,6 +42,7 @@ describe('WeatherService', () => {
       wind: { speed: 3.9, deg: 290 },
       clouds: { all: 20 },
       dt: Math.floor(Date.now() / 1000),
+      sys: { sunrise: 1782865800, sunset: 1782912600 },
     },
   };
 
@@ -76,6 +89,31 @@ describe('WeatherService', () => {
     expect(result.forecast.days.length).toBeGreaterThan(0);
     expect(result.isStale).toBeFalse();
     expect(service.source()).toBe('live');
+  });
+
+  it('maps the real forecast days, rain chance, sunrise and sunset', async () => {
+    const promise = service.getWeatherData(testLocation);
+    httpMock.expectOne((r) => r.url === '/api/v1/weather').flush(mockBackendResponse);
+
+    const { current, forecast } = await promise;
+
+    expect(forecast.days.length).toBe(7);
+    expect(forecast.days.map((d) => d.tempMax)).toEqual([30, 31, 32, 33, 34, 35, 36]);
+    expect(forecast.days[0].date).toBe(new Date(2026, 6, 1).getTime());
+    expect(current.rainProbability).toBe(5);
+    expect(current.sunrise).toBe(1782865800000);
+  });
+
+  it('invents no days or rain chance when the response has no forecast', async () => {
+    const promise = service.getWeatherData(testLocation);
+    httpMock
+      .expectOne((r) => r.url === '/api/v1/weather')
+      .flush({ data: mockBackendResponse.data, source: 'mock' });
+
+    const { current, forecast } = await promise;
+
+    expect(forecast.days).toEqual([]);
+    expect(current.rainProbability).toBeUndefined();
   });
 
   describe('data source reported by the backend', () => {
@@ -148,6 +186,7 @@ describe('WeatherService', () => {
     expect(result).toBeTruthy();
     expect(result.current).toBeTruthy();
     expect(result.isStale).toBeTrue();
+    expect(result.forecast.days).toEqual([]);
     expect(service.source()).toBe('demo');
   });
 

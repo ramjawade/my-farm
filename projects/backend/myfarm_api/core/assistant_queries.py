@@ -444,13 +444,15 @@ def centroid(points: Sequence[tuple[float, float]]) -> tuple[float, float]:
     return sum(lats) / len(lats), sum(lngs) / len(lngs)
 
 
-def weather_facts(payload: dict[str, Any], source: str) -> dict[str, Any]:
-    """Boil an OpenWeatherMap payload down to the few facts an answer needs."""
+def weather_facts(
+    payload: dict[str, Any], source: str, forecast: list[dict[str, Any]] | None = None
+) -> dict[str, Any]:
+    """Boil a weather payload down to the few facts an answer needs."""
     main = payload.get("main") or {}
     wind = payload.get("wind") or {}
     conditions = payload.get("weather") or [{}]
     rain = payload.get("rain") or {}
-    return {
+    facts = {
         "temp_c": main.get("temp"),
         "feels_like_c": main.get("feels_like"),
         "humidity_pct": main.get("humidity"),
@@ -460,6 +462,12 @@ def weather_facts(payload: dict[str, Any], source: str) -> dict[str, Any]:
         # 'mock' means no live data — the answer should not present it as real.
         "source": source,
     }
+    today = forecast[0] if forecast else {}
+    if today.get("rain_chance") is not None:
+        facts["rain_chance_today_pct"] = today["rain_chance"]
+    if today.get("rainfall_mm") is not None:
+        facts["rain_mm_today"] = today["rainfall_mm"]
+    return facts
 
 
 async def land_locations(farmer_id: int) -> list[LandLocation]:
@@ -524,5 +532,7 @@ async def weather_for_land(
     return WeatherResult(
         "ok",
         land=chosen.name,
-        facts=weather_facts(weather.get("data") or {}, str(weather.get("source"))),
+        facts=weather_facts(
+            weather.get("data") or {}, str(weather.get("source")), weather.get("forecast")
+        ),
     )

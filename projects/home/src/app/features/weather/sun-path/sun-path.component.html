@@ -89,14 +89,14 @@
       <div class="sunrise">
         <i class="bi bi-sunrise-fill"></i>
         <span class="label-text">{{ 'weather.sunrise' | translate }}</span>
-        <span class="time-val text-nowrap">{{ sunriseTime() }}</span>
+        <span class="time-val text-nowrap">{{ (sunrise() | localDate: 'h:mm a') || '—' }}</span>
       </div>
 
       <!-- SUNSET LABEL (Perfectly centered underneath end of the arc) -->
       <div class="sunset">
         <i class="bi bi-sunset-fill"></i>
         <span class="label-text">{{ 'weather.sunset' | translate }}</span>
-        <span class="time-val text-nowrap">{{ sunsetTime() }}</span>
+        <span class="time-val text-nowrap">{{ (sunset() | localDate: 'h:mm a') || '—' }}</span>
       </div>
     </div>
   </div>

@@ -60,6 +60,13 @@ import { CurrentWeather, ForecastDay } from '../../../core/weather/weather.model
                 <small class="text-body-secondary d-block">{{ day.date | localDate: 'EEE' }}</small>
                 <i class="bi {{ dayIcon(day) }} fs-5" aria-hidden="true"></i>
                 <strong class="d-block">{{ day.tempMax | localNumber: '1.0-0' }}°</strong>
+                @if (day.rainProbability !== undefined) {
+                  <small class="text-body-secondary">
+                    <i class="bi bi-droplet" aria-hidden="true"></i>
+                    <span class="visually-hidden">{{ 'weather.rainChance' | translate }}</span>
+                    {{ day.rainProbability }}%
+                  </small>
+                }
               </div>
             }
           </div>

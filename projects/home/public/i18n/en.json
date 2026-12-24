@@ -938,6 +938,7 @@
     "emptyBody": "Crops sown in {{season}} {{year}} and their sales and expenses will show here."
   },
   "weather": {
+    "credit": "Weather data by Open-Meteo.com",
     "setLocation": "Set Your Location",
     "dashboardTitle": "Smart Farming Dashboard",
     "beta": "Beta",
