@@ -63,6 +63,8 @@
     "confirmDeleteLand": "Are you sure you want to delete and reset your Land & Location settings?",
     "confirmDeleteOperations": "Are you sure you want to delete and reset your Operational Settings?",
     "signOut": "Sign out",
+    "about": "About",
+    "privacyRow": "Privacy and terms",
     "add": "Add",
     "groups": {
       "account": "Account",
@@ -476,15 +478,12 @@
     "currentStatus": "Current Status",
     "descriptionNotes": "Activity Description & Notes",
     "notesPlaceholder": "Mention labor details, soil conditions, materials used, etc.",
-    "attachImages": "Attach Field Images",
-    "uploadPhoto": "Upload Photo",
     "saveChanges": "Save Changes",
     "recordActivity": "Record Activity",
     "saveTypeError": "Could not save the new activity type.",
     "updatedToast": "Activity updated.",
     "saveError": "Could not save the activity. Please try again.",
     "loggedToast": "{{type}} logged.",
-    "thumbnailAlt": "Uploaded thumbnail",
     "customName": "Custom activity name",
     "customNamePlaceholder": "e.g. Mulching",
     "customNameRequired": "Enter a name for this activity.",
@@ -752,6 +751,7 @@
       "editCrop": "Edit crop",
       "addExpense": "Add expense",
       "editExpense": "Edit expense",
+      "privacy": "Privacy and terms",
       "prices": "Mandi prices",
       "myApmcs": "My APMCs",
       "priceDetail": "Price detail",
@@ -805,6 +805,31 @@
     "errPinMismatch": "The PINs don’t match. Choose again.",
     "errTaken": "That number is already registered. Enter your PIN to sign in.",
     "errUnreachable": "Cannot reach the server. Check your connection and try again."
+  },
+  "privacy": {
+    "title": "Privacy and terms",
+    "subtitle": "How we look after your information, and the rules of using MyFarm.",
+    "updated": "Last updated: 24 December 2026",
+    "back": "Back",
+    "q": {
+      "keep": "What do you keep about me?",
+      "who": "Who can see it?",
+      "retention": "How long do you keep it?",
+      "delete": "Can I delete my data?",
+      "trust": "Can I trust the weather and prices?",
+      "pin": "How do I look after my PIN?"
+    },
+    "a": {
+      "keep": "Your name, phone number, PIN (kept scrambled, never readable), village, lands with their place on the map, crops, activities, expenses, sales, and your chats with the assistant.",
+      "who": "You, and [OPERATOR NAME], who runs MyFarm. We do not sell your data or show ads. Our servers are with Render and Neon. To answer you, the assistant sends your question and the farm records it needs (lands, crops, activities, expenses) to Google's Gemini AI. For weather, your land's location is sent to a weather service.",
+      "retention": "Your farm records stay while you use MyFarm, until you ask us to delete them. The assistant keeps your last 500 chat messages, and you can clear the chat yourself in the assistant.",
+      "delete": "Yes. To see, correct or delete your data, or to close your account, call or message us on the number below. Use the same number for any complaint.",
+      "trust": "Weather, prices and assistant answers are a guide, not a promise. Check before you spray, sow or sell.",
+      "pin": "Keep your PIN to yourself. Anyone with it can open your farm."
+    },
+    "helpLabel": "Help and data deletion",
+    "call": "Call",
+    "whatsapp": "WhatsApp"
   },
   "notFound": {
     "title": "This page isn't here",
