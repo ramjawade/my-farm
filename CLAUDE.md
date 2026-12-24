@@ -15,6 +15,7 @@
 | 5. Deploy | **Deploy** `stage:deploy` | Merge to main: frontend to GitHub Pages, backend to Render (deploy hook, only if backend changed). | PR merged into main |
 | 6. Testing | **Testing** `stage:testing` | Post-deploy check (backend health, new frontend build live), then test on the live app. | Post-deploy check passes |
 | 7. Done | **Done** | Issue closed once the live app works. | Issue closed |
+| Hold | **Hold** `stage:hold` | Paused at any stage. Automatic moves leave it alone (also when the card is dragged to Hold). | Add `stage:hold`; add another `stage:*` label to resume |
 
 Rules for the pipeline:
 

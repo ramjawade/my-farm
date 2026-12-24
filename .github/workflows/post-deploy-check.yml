@@ -71,6 +71,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           for n in $(gh issue list --state open --label stage:deploy --json number --jq '.[].number'); do
-            scripts/board-set-stage.sh "$n" Testing
+            AUTO=1 scripts/board-set-stage.sh "$n" Testing
             gh issue comment "$n" --body "Live check passed for build ${{ github.event.workflow_run.head_sha || github.sha }}: backend healthy, new frontend live. Ready to test on the live app; close this issue once it works."
           done

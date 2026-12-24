@@ -2,12 +2,17 @@
 # Move one issue to a pipeline stage: sets its stage:* label and its column on
 # the "farm" GitHub Project board (user project 6).
 #
-#   scripts/board-set-stage.sh <issue-number> <Backlog|Spec|Build|Review|Deploy|Testing|Done>
+#   scripts/board-set-stage.sh <issue-number> <Backlog|Spec|Build|Review|Deploy|Testing|Hold|Done>
+#
+# Hold: an issue on Hold (label stage:hold, or its card in the Hold column) is
+# left where it is by automatic moves (AUTO=1: issue opened, PR events, post-deploy
+# check). Adding another stage:* label by hand, or closing the issue, takes it off Hold.
 #
 # Env:
 #   REPO_TOKEN     token that can edit this repo's issue labels (GITHUB_TOKEN in Actions)
 #   PROJECT_TOKEN  classic token with the `project` scope (repo secret PROJECT_TOKEN).
 #                  If it is empty, only the label moves and the board card does not.
+#   AUTO           set to 1 for automatic moves, which skip issues on Hold
 #   GITHUB_REPOSITORY, BOARD_OWNER, BOARD_NUMBER  optional overrides
 set -euo pipefail
 
@@ -16,7 +21,7 @@ STAGE="$2"
 REPO="${GITHUB_REPOSITORY:-ramjawade/my-farm}"
 OWNER="${BOARD_OWNER:-ramjawade}"
 NUMBER="${BOARD_NUMBER:-6}"
-STAGES="Backlog Spec Build Review Deploy Testing Done"
+STAGES="Backlog Spec Build Review Deploy Testing Hold Done"
 
 case " $STAGES " in
   *" $STAGE "*) ;;
@@ -25,6 +30,22 @@ esac
 
 lower() { echo "$1" | tr '[:upper:]' '[:lower:]'; }
 want="stage:$(lower "$STAGE")"
+
+# 0. Automatic moves leave issues on Hold alone (label check; board check below).
+if [ "${AUTO:-}" = "1" ] && [ "$STAGE" != "Done" ]; then
+  if GH_TOKEN="$REPO_TOKEN" gh api "repos/$REPO/issues/$ISSUE/labels" --jq '.[].name' | grep -qx 'stage:hold'; then
+    echo "Issue #$ISSUE is on Hold (label): not moved to $STAGE."
+    exit 0
+  fi
+  if [ -n "${PROJECT_TOKEN:-}" ]; then
+    current=$(GH_TOKEN="$PROJECT_TOKEN" gh project item-list "$NUMBER" --owner "$OWNER" --limit 1000 --format json \
+      --jq ".items[] | select(.content.number == $ISSUE and .content.repository == \"$REPO\") | .status" || true)
+    if [ "$current" = "Hold" ]; then
+      echo "Issue #$ISSUE is in the Hold column: not moved to $STAGE."
+      exit 0
+    fi
+  fi
+fi
 
 # 1. Labels: exactly one stage:* label; none once the issue is Done (closed).
 for s in $STAGES; do

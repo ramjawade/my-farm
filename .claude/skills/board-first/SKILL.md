@@ -17,7 +17,7 @@ The GitHub Project board tracks status; the plan lives in an OpenSpec change (`o
 | Board | project **6** "farm", owner `ramjawade` — https://github.com/users/ramjawade/projects/6 |
 | Project id | `PVT_kwHOAse-7M4Bi2uX` |
 | Status field id | `PVTSSF_lAHOAse-7M4Bi2uXzhhtO_w` |
-| Status columns | **Backlog** · **Spec** · **Build** · **Review** · **Deploy** · **Testing** · **Done** (one per pipeline stage, see CLAUDE.md, Pipeline) |
+| Status columns | **Backlog** · **Spec** · **Build** · **Review** · **Deploy** · **Testing** · **Hold** · **Done** (one per pipeline stage, Hold pauses an issue at any stage, see CLAUDE.md, Pipeline) |
 | Labels | `bug` `enhancement` `documentation`, plus one `stage:*` label per stage |
 
 The `stage:*` label is the source of truth; the Board workflow (`.github/workflows/board.yml`) moves the card to match, using the `PROJECT_TOKEN` secret. Cloud sessions can't run `gh project` (GraphQL), so they move issues by label only. PRs link issues with `Refs #N` (not `Fixes`), so the issue stays open through Deploy and Testing and is closed after the live check.
