@@ -33,7 +33,7 @@ Flow, **one change = one branch = one PR**:
 3. User reviews the plan and approves (in the PR or in chat). No code before this.
 4. `/opsx:apply` on the same branch (add `stage:build` to the issue); tick tasks as you go; CI runs on each push.
 5. `/opsx:archive` **on the same branch once CI is green** (moves the change to `archive/`, syncs `openspec/specs/`, ticks the roadmap).
-6. Mark the PR ready (moves the issue to Review); the user merges once. Then delete the local branch and pull `main`. After the post-deploy check, test on the live app and close the issue.
+6. Mark the PR ready only after the build is done, CI is green and the change is archived (the **PR ready gate** check fails otherwise); this moves the issue to Review; the user merges once. Then delete the local branch and pull `main`. After the post-deploy check, test on the live app and close the issue.
 
 Non-negotiables:
 
