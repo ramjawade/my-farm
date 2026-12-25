@@ -15,7 +15,7 @@ Designs are HTML, never PNG. Start from `design/prototype/` and use the UI desig
 |---|---|---|---|---|
 | 0 | Setup, one time only | `cds:setup` | `PRODUCT.md` | None, runs in the background |
 | 1 | Requirement discussion | `/impeccable shape` | Short design brief | User confirms the brief |
-| 2 | Versions | User types `/prototype <brief>` | Three HTML demos with a picker | Loop until the user approves one |
+| 2 | Versions | `/prototype <brief>` (Claude or the user) | Three HTML demos with a picker | Loop until the user approves one |
 | 3 | Refine, in HTML | `layout`, `typeset`, `colorize`, `clarify`, `animate`, `onboard` | Detailed design | - |
 | 4 | Review | `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states | - |
 | 5 | Move to canvas | `cds:canvas` | New feature canvas. Page 1: final. Page 2: all states | User approves |
@@ -37,7 +37,7 @@ Setup is a one-time effort. Run `cds:setup` quietly; once `PRODUCT.md` exists it
 ## Rules
 
 - Changes asked at step 5 or 6 go back to step 3.
-- `/prototype` can only be started by the user. Give them the exact line to send; do not imitate it.
+- Claude can run `/prototype` itself with the confirmed brief; the user can also start it.
 - Impeccable commands run as `/impeccable <command>`; use only the ones the feature needs.
 - No app code before step 8.
 
