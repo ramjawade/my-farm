@@ -2,6 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { WeatherComponent } from './weather.component';
 import { BannerService } from '../../core/banners/banner.service';
@@ -27,6 +28,7 @@ describe('WeatherComponent', () => {
         provideZonelessChangeDetection(),
         provideRouter([{ path: 'weather', children: [] }]),
         provideHttpClient(),
+        provideHttpClientTesting(),
         provideTranslateService(),
         AuthService,
         WeatherService,

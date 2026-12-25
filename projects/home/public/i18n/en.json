@@ -812,7 +812,7 @@
   "privacy": {
     "title": "Privacy and terms",
     "subtitle": "How we look after your information, and the rules of using MyFarm.",
-    "updated": "Last updated: 24 December 2026",
+    "updated": "Last updated: 25 December 2026",
     "back": "Back",
     "q": {
       "keep": "What do you keep about me?",
@@ -824,7 +824,7 @@
     },
     "a": {
       "keep": "Your name, phone number, PIN (kept scrambled, never readable), village, lands with their place on the map, crops, activities, expenses, sales, and your chats with the assistant.",
-      "who": "You, and [OPERATOR NAME], who runs MyFarm. We do not sell your data or show ads. Our servers are with Render and Neon. To answer you, the assistant sends your question and the farm records it needs (lands, crops, activities, expenses) to Google's Gemini AI. For weather, your land's location is sent to a weather service.",
+      "who": "You, and [OPERATOR NAME], who runs MyFarm. We do not sell your data or show ads. Our servers are with Render and Neon. To answer you, the assistant sends your question and the farm records it needs (lands, crops, activities, expenses) to Google's Gemini AI. For weather, your phone contacts the weather service Open-Meteo directly, so Open-Meteo sees your phone's internet address and the approximate location of your farm. The assistant gets its weather through our server, which sends Open-Meteo only the approximate location.",
       "retention": "Your farm records stay while you use MyFarm, until you ask us to delete them. The assistant keeps your last 500 chat messages, and you can clear the chat yourself in the assistant.",
       "delete": "Yes. To see, correct or delete your data, or to close your account, call or message us on the number below. Use the same number for any complaint.",
       "trust": "Weather, prices and assistant answers are a guide, not a promise. Check before you spray, sow or sell.",
