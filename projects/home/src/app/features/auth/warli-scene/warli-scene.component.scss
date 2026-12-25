@@ -12,3 +12,167 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Ambient movement is opt-in: without this query the scene is a still picture. */
+@media (prefers-reduced-motion: no-preference) {
+  .rays {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: turn calc(var(--mf-dur-ambient) * 7 / 12) linear infinite;
+  }
+
+  .birds {
+    animation: fly calc(var(--mf-dur-ambient) * 4) linear infinite;
+  }
+
+  .birds-far {
+    animation-duration: calc(var(--mf-dur-ambient) * 5);
+    animation-delay: calc(var(--mf-dur-ambient) * -5 / 2);
+  }
+
+  .tree {
+    transform-box: view-box;
+    transform-origin: 150px 250px;
+    animation: breeze var(--mf-dur-ambient) ease-in-out infinite;
+  }
+
+  .sprouts {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: lean calc(var(--mf-dur-ambient) * 5 / 6) ease-in-out infinite;
+  }
+
+  .team {
+    animation: plough calc(var(--mf-dur-ambient) * 4 / 3) ease-in-out infinite;
+  }
+
+  .woman,
+  .sower {
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: sway calc(var(--mf-dur-ambient) * 3 / 4) ease-in-out infinite;
+  }
+
+  .sower {
+    animation-duration: calc(var(--mf-dur-ambient) * 2 / 3);
+  }
+
+  .seeds circle {
+    animation: fall calc(var(--mf-dur-ambient) / 2) ease-in infinite;
+  }
+
+  .seeds circle:nth-child(2) {
+    animation-delay: calc(var(--mf-dur-ambient) * 1 / 20);
+  }
+
+  .seeds circle:nth-child(3) {
+    animation-delay: calc(var(--mf-dur-ambient) * 2 / 20);
+  }
+
+  .seeds circle:nth-child(4) {
+    animation-delay: calc(var(--mf-dur-ambient) * 3 / 20);
+  }
+
+  .seeds circle:nth-child(5) {
+    animation-delay: calc(var(--mf-dur-ambient) * 4 / 20);
+  }
+
+  .tail {
+    transform-box: fill-box;
+    transform-origin: 100% 0;
+    animation: flick calc(var(--mf-dur-ambient) * 5 / 6) ease-in-out infinite;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(22.5deg);
+  }
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(-430px, 4px);
+  }
+  25% {
+    transform: translate(-255px, -6px);
+  }
+  50% {
+    transform: translate(-80px, 4px);
+  }
+  75% {
+    transform: translate(95px, -6px);
+  }
+  100% {
+    transform: translate(270px, 4px);
+  }
+}
+
+@keyframes breeze {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes lean {
+  0%,
+  100% {
+    transform: skewX(-5deg);
+  }
+  50% {
+    transform: skewX(5deg);
+  }
+}
+
+@keyframes plough {
+  0%,
+  100% {
+    transform: translate(-6px, 0);
+  }
+  25%,
+  75% {
+    transform: translate(0, -1.5px);
+  }
+  50% {
+    transform: translate(7px, 0);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translate(0, -4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(5px, 10px);
+    opacity: 0;
+  }
+}
+
+@keyframes flick {
+  0%,
+  40%,
+  100% {
+    transform: rotate(0);
+  }
+  55% {
+    transform: rotate(16deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+}

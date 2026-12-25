@@ -6,16 +6,16 @@ The Warli village on the sign-in screen is the first thing a farmer sees, and it
 
 ## What Changes
 
-- **Six small loops in the existing scene:** the sun's rays turn, the birds drift, the field sprouts sway, the woman carrying a pot sways, the sower's seeds fall and the bullock flicks its tail. Everything else stays still.
-- **Calm by design:** slow, small movements, all inside the hero; nothing on the card or the number pad moves.
-- **Reduced motion:** the scene is still and looks exactly as it does today.
+- **Gentle loops in the existing scene:** the sun's rays turn; two flocks of birds fly left to right (the second is new: smaller, higher, slower and offset); the tree and the field sprouts sway; the farmer, plough and bullock move forward and back as one; the woman carrying a pot and the sower sway; the sower's seeds fall and the bullock flicks its tail. The hut and ground line stay still.
+- **Calm by design:** slow movements, all inside the hero; nothing on the card or the number pad moves.
+- **Reduced motion:** nothing moves. The still picture is today's drawing plus the second flock.
 - **CSS and SVG only:** no library, image, script or timer is added.
-- **Field and dot fills on wide screens:** the two copies of the scene (phone and wide) reuse the same SVG ids, so on a wide screen the hut hatching, tree dots and sprouts point at patterns inside the hidden copy. Chromium does not paint those (checked with a minimal test page, not yet on the live app). Each copy gets its own ids, otherwise there are no fields to move on desktop.
-- Prototype: not updated (not required for this change); the movements are listed in `design.md`.
+- **Field and dot fills on wide screens:** the two copies of the scene (phone and wide) reuse the same SVG ids, so on a wide screen the hut hatching, tree dots and sprouts point at patterns inside the hidden copy. Each copy gets its own ids.
+- Prototype: not updated. The owner approved a standalone preview of these movements; `design.md` records them.
 
 ## Non-goals
 
-- Redrawing the scene or adding figures, weather or day and night.
+- Redrawing the scene, adding figures other than the second flock, weather or day and night.
 - Animating the hero text, chips, card or number pad.
 - A pause button or setting.
 - The loading screen while the server wakes (#424).

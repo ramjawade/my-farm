@@ -128,6 +128,8 @@
   --mf-z-toast: 1090;
   --mf-dur-fast: 0.15s;
   --mf-dur-base: 0.22s;
+  /* Slow decorative loops (sign-in village); other cycles are multiples of it. */
+  --mf-dur-ambient: 6s;
   --mf-ease: ease-out;
   --mf-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --mf-press: 0.97;
