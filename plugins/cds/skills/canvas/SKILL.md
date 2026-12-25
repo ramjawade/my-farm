@@ -25,10 +25,19 @@ Read `PRODUCT.md` first; it holds the users, languages and constraints.
 4. Page `final`: the approved design, one artboard per screen size.
 5. Page `states`: one artboard per confirmed state, each with a title naming the state. Put
    states in the order the user meets them.
-6. Use the tokens in `design/prototype/myfarm-design-system.html`. New on-screen text is listed
-   for the user in en, hi and mr (see `CLAUDE.md`).
-7. Check the canvas, give the user the link, and stop for approval.
+6. Build every artboard from the prototype's own CSS: copy its tokens, sizes and spacing, and
+   start each artboard with `*{box-sizing:border-box}` as the prototype does. Keep its device
+   details, such as the phone status bar, and its stand-in content and wording.
+7. Make it playable: give every artboard `"is_interactive": true`, and link each button, tab and
+   menu row that has a target artboard with `<a href="/path.dc.html">`. Say which controls have no
+   target.
+8. English only. Use the tokens in `design/prototype/myfarm-design-system.html`.
+9. Check it against the prototype in a browser (CDS step 6b): render each artboard and the same
+   state of the prototype, compare text, sizes, colours and positions side by side, and fix every
+   difference on the canvas. List what was fixed.
+10. Give the user the link, and stop for approval.
 
 ## Done when
 
-Both pages exist, every confirmed state has an artboard, and the user has the link.
+Both pages exist, every confirmed state has an artboard, Play mode works, the canvas matches the
+prototype, and the user has the link.

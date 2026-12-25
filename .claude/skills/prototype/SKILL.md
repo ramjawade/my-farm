@@ -84,6 +84,15 @@ When the user picks: integrate that variant where it belongs, following the proj
 
 **Completion criterion:** the winner renders and responds in its production location on the project's tokens, the project's checks pass, and the prototype surface is deleted (or kept on request) with nothing importing from it.
 
+## In the My Farm CDS workflow
+
+When this skill runs as step 2 of `cds:design`:
+
+- Build in English only.
+- On the pick, do not integrate into app code and do not delete the prototype: refine, review and
+  the canvas build on it. Keep the chosen version as its own HTML file next to the picker.
+- Verify in a real browser (see `cds:setup`). If none runs, say so instead of skipping the check.
+
 ## Invocation Variants
 
 | Invocation | Behavior |

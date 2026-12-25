@@ -13,14 +13,15 @@ Designs are HTML, never PNG. Start from `design/prototype/` and use the UI desig
 
 | # | Step | Tool | Output | Gate |
 |---|---|---|---|---|
-| 0 | Setup, one time only | `cds:setup` | `PRODUCT.md` | None, runs in the background |
+| 0 | Setup, one time only | `cds:setup` | `PRODUCT.md`, a working browser | None, runs in the background |
 | 1 | Requirement discussion | `/impeccable shape` | Short design brief | User confirms the brief |
 | 2 | Versions | `/prototype <brief>` (Claude or the user) | Three HTML demos with a picker | Loop until the user approves one |
 | 3 | Refine, in HTML | `layout`, `typeset`, `colorize`, `clarify`, `animate`, `onboard` | Detailed design | - |
-| 4 | Review | `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states | - |
-| 5 | Move to canvas | `cds:canvas` | New feature canvas. Page 1: final. Page 2: all states | User approves |
-| 6 | Technical approval | PM or tech designer | Approved design and technical design | Approval |
-| 7 | Main app canvas | `extract`, `document` | Feature merged; design system updated | - |
+| 4 | Review, in a browser | `detect`, `measure`, `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states, findings fixed in the same step | - |
+| 5 | Technical approval | PM or tech designer | Approved design and technical design | Approval |
+| 6 | Move to canvas | `cds:canvas` | Feature canvas. Page 1: final. Page 2: all states | - |
+| 6b | Check the canvas | Browser, side by side with the prototype | Canvas matches the prototype | User approves the canvas |
+| 7 | Main app canvas | `extract`, `document` | Feature added to the main app canvas; design system updated | - |
 | 8 | Build | Repo pipeline in `CLAUDE.md` | Issue, plan, code, PR | User approves plan, then merges |
 
 ## Setup (step 0)
@@ -36,12 +37,35 @@ Setup is a one-time effort. Run `cds:setup` quietly; once `PRODUCT.md` exists it
 
 ## Rules
 
-- Changes asked at step 5 or 6 go back to step 3.
+- Steps 1 to 7 happen before the feature is built, with no PR. An issue can be logged early, but a
+  feature with a design change is built only after its design is approved.
+- Prototypes and canvases are in English only. Languages are checked when the code is built.
+- Changes asked at step 5 or 6b go back to step 3.
 - Claude can run `/prototype` itself with the confirmed brief; the user can also start it.
 - Impeccable commands run as `/impeccable <command>`; use only the ones the feature needs.
 - No app code before step 8.
 
+## Review (step 4)
+
+- Open the design in a real browser (see `cds:setup`), at desktop and phone widths, light and dark.
+- Run `detect` and `measure` (align, optical) on the rendered page, then `critique` and `audit`, and
+  fix what they find in the same step before `harden`, `adapt` and `polish`.
+- End the step with a short list of which commands ran and what each found. Say plainly if one
+  could not run.
+
+## Main app canvas (step 7)
+
+- One canvas, "MyFarm app", for the whole app. If it does not exist, ask the user, then create it
+  from the Design type and save a copy in `design/app/`.
+- Page 1, `App`: only full, approved features, one artboard per screen size, playable. States stay on
+  each feature's own canvas and are never copied here.
+- Page 2, `Index`: one row per feature: what it covers, when it was approved, a link to its feature
+  canvas and its folder in the repo.
+- Then `extract`: add the feature's reusable parts and tokens to
+  `design/prototype/myfarm-design-system.html`, replacing any section the feature changes.
+
 ## Open points
 
-- Shell canvas, system design library and per-feature system design: not created yet.
+- `DESIGN.md` (`document`) is not written yet; the design system page is the source of truth.
+- Desktop breakpoint: the design system says 768px, the app shell prototype says 992px.
 - Who the PM or tech designer is, and how they approve.
