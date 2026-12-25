@@ -18,6 +18,10 @@ just do step 2. Run `init` again only when the user asks to redo the setup.
    If Playwright's Chromium or Chrome cannot be downloaded, Chrome for Testing's headless shell
    from storage.googleapis.com works; as root, start it with `--no-sandbox` and point
    `CHROME_PATH` at it for the Impeccable CLI. Say plainly if no browser works.
-4. The design system's source of truth is `design/prototype/myfarm-design-system.html`. Older
+4. Token check, before any demo: compare the breakpoints, colours, spacing, radii and type that
+   the feature's prototype or existing design uses with `design/prototype/myfarm-design-system.html`.
+   List every difference (for example a desktop switch at 992px where the design system says
+   768px) and ask the user which is right. Start no demo while a difference is open.
+5. The design system's source of truth is `design/prototype/myfarm-design-system.html`. Older
    "MyFarm Design System" pages on claude.ai use other colours and fonts; do not use them.
-5. Say in one or two lines what is ready and what is still open. Next step: `/cds:design`.
+6. Say in one or two lines what is ready and what is still open. Next step: `/cds:design`.

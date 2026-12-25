@@ -89,9 +89,12 @@ When the user picks: integrate that variant where it belongs, following the proj
 When this skill runs as step 2 of `cds:design`:
 
 - Build in English only.
+- Every version works at all four widths: mobile (390px), tablet (768px), laptop (1280px) and desktop (1920px). The harness switches between
+  them, one width at a time at full size, using the design system's breakpoints.
 - On the pick, do not integrate into app code and do not delete the prototype: refine, review and
   the canvas build on it. Keep the chosen version as its own HTML file next to the picker.
-- Verify in a real browser (see `cds:setup`). If none runs, say so instead of skipping the check.
+- Verify in a real browser at each width (see `cds:setup`). If none runs, say so instead of skipping
+  the check.
 
 ## Invocation Variants
 
