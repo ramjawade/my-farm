@@ -13,5 +13,5 @@
 
 ## 3. Finish
 
-- [ ] 3.1 `npm run lint`, `npm run format:check`, `npm run build`; CI green.
-- [ ] 3.2 Archive the change on the branch (sync `openspec/specs/farmer-sign-in`, including its Purpose flowchart) and mark the PR ready.
+- [x] 3.1 `npm run lint`, `npm run format:check`, `npm run build`; CI green.
+- [x] 3.2 Archive the change on the branch (sync `openspec/specs/farmer-sign-in`, including its Purpose flowchart) and mark the PR ready.
