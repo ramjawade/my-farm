@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d5a2b">
 <title>MyFarm app shell: Bold, refined</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 /* Refined Bold app shell (CDS steps 3 and 4). Tokens, icons and logo are copied from
    design/prototype/myfarm-prototype.html; words come from projects/home/public/i18n. */
@@ -50,9 +50,6 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
-:is(:lang(mr),:lang(hi)){--body:'Mukta','Figtree',system-ui,sans-serif;--display:'Baloo 2','Mukta',system-ui,sans-serif;font-family:var(--body)}
-.pair:is(:lang(mr),:lang(hi)) .tabs .nav{font-size:14px}
-.pair:is(:lang(mr),:lang(hi)) :is(h1,.pt){line-height:1.35}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
 ::selection{background:var(--leaf-soft);color:var(--leaf-ink)}
@@ -187,10 +184,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="ph-top">
   <div>
     <h1>MyFarm app shell: Bold, refined</h1>
-    <p>The chosen Bold frame after refine, critique, audit, harden and adapt. Screen content is a stand-in. Try the sections, the profile and the Add button, then switch language, offline and theme.</p>
+    <p>The chosen Bold frame after refine, critique, audit, harden and adapt. Screen content is a stand-in. Try the sections, the profile and the Add button, then try offline and the theme.</p>
   </div>
   <div class="ph-ctl">
-    <button type="button" id="lang" aria-pressed="false">मराठी</button>
     <button type="button" id="off" aria-pressed="false">Offline</button>
     <button type="button" id="theme">Theme: system</button>
   </div>
@@ -249,15 +245,7 @@ const T={
   greet:'Good morning, Ram',skip:'Skip to content',mainNav:'Main navigation',tabs:'Sections',openProfile:'Open profile',add:'Add',close:'Close',
   offT:'You are offline',offX:'Saved screens still open, but changes need a connection.',offL:'Offline',
   addact:'Log activity',addexp:'Add expense',addcrop:'Add crop',draw:'Draw land',ask:'Ask assistant',opens:' would open here',content:' screen content (not part of this design)',
-  kpi:[['Active crops','4','across 3 lands'],['Total area','12.5 ac','Sinnar, Nashik'],['Season spend','₹48,200','since 01 Jun'],['Next harvest','6 days','Tomato']]},
- mr:{home:'मुख्यपृष्ठ',lands:'जमिनी',crops:'पिके',log:'कामे',reports:'अहवाल',prices:'भाव',weather:'हवामान',chat:'सहाय्यक',profile:'प्रोफाइल',more:'आणखी',
-  greet:'शुभ सकाळ, Ram',skip:'मजकुराकडे जा',mainNav:'मुख्य नेव्हिगेशन',tabs:'विभाग',openProfile:'प्रोफाइल उघडा',add:'जोडा',close:'बंद करा',
-  offT:'तुम्ही ऑफलाइन आहात',offX:'जतन केलेले स्क्रीन उघडतात, पण बदलांसाठी इंटरनेट लागते.',offL:'ऑफलाइन',
-  addact:'कामाची नोंद करा',addexp:'खर्च जोडा',addcrop:'पीक जोडा',draw:'जमीन आखा',ask:'सहायकाला विचारा'},
- hi:{home:'होम',lands:'ज़मीनें',crops:'फसलें',log:'गतिविधि',reports:'रिपोर्ट',prices:'भाव',weather:'मौसम',chat:'सहायक',profile:'प्रोफ़ाइल',more:'और',
-  greet:'सुप्रभात, Ram',skip:'सामग्री पर जाएँ',mainNav:'मुख्य नेविगेशन',tabs:'अनुभाग',openProfile:'प्रोफ़ाइल खोलें',add:'जोड़ें',close:'बंद करें',
-  offT:'आप ऑफ़लाइन हैं',offX:'सहेजी हुई स्क्रीन खुलती हैं, पर बदलाव के लिए इंटरनेट चाहिए।',offL:'ऑफ़लाइन',
-  addact:'गतिविधि दर्ज करें',addexp:'खर्च जोड़ें',addcrop:'फसल जोड़ें',draw:'ज़मीन बनाएँ',ask:'सहायक से पूछें'}
+  kpi:[['Active crops','4','across 3 lands'],['Total area','12.5 ac','Sinnar, Nashik'],['Season spend','₹48,200','since 01 Jun'],['Next harvest','6 days','Tomato']]}
 };
 const NAV=[['home','home'],['lands','map'],['crops','sprout'],['log','list'],['reports','chart'],['prices','rupee'],['weather','cloud'],['chat','chat']];
 const PHONE=NAV.slice(0,4).concat([['more','more']]);
@@ -270,7 +258,6 @@ const MOB={home:['addact','addexp','addcrop','draw','ask'],lands:['draw','addcro
 // Everything here needs the network: writes, and the assistant (it answers online and records sales)
 const NEEDS_NET={addact:1,addexp:1,addcrop:1,draw:1,ask:1};
 const ME={name:'Ram Jawade',village:'Sinnar',area:'12.5 ac'};
-const LANGS=['en','mr','hi'],LANG_BTN={en:'मराठी',mr:'हिन्दी',hi:'English'};
 
 const S={d:'home',m:'home',open:false,lang:'en',off:false,toast:null,mtoast:null,focus:null};
 const t=k=>(T[S.lang][k]??T.en[k]);
@@ -362,8 +349,7 @@ stage.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.open){S.open=false;S.focus='#m-fab';render()}});
 window.addEventListener('resize',fit);
-const langB=document.getElementById('lang'),offB=document.getElementById('off'),thB=document.getElementById('theme');
-langB.addEventListener('click',()=>{S.lang=LANGS[(LANGS.indexOf(S.lang)+1)%3];langB.textContent=LANG_BTN[S.lang];langB.setAttribute('aria-pressed',S.lang!=='en');render()});
+const offB=document.getElementById('off'),thB=document.getElementById('theme');
 offB.addEventListener('click',()=>{S.off=!S.off;offB.setAttribute('aria-pressed',S.off);say(S.off?t('offT'):'');render()});
 const themes=['system','light','dark'];let ti=0;
 thB.addEventListener('click',()=>{ti=(ti+1)%3;const v=themes[ti];if(v==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);thB.textContent='Theme: '+v});
