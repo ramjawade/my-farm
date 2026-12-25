@@ -34,8 +34,9 @@ const MIN_NAME_LENGTH = 3;
 const REVEAL_MS = 900;
 const WELCOME_MS = 1600;
 /** Sign-in waits longer than a normal reply only while a sleeping server starts. These
- * are the moments (ms after Next) at which the "waking up" note appears and changes. */
-export const WAKE_STAGE_MS: readonly number[] = [3_000, 20_000, 40_000];
+ * are the moments (ms after Next) at which the loading screen opens and its message
+ * changes. */
+export const WAKE_STAGE_MS: readonly number[] = [3_000, 20_000, 60_000];
 
 /** Which part of the screen to shake after a mistake. */
 type ShakeTarget = 'number' | 'pin' | 'name';
@@ -84,8 +85,9 @@ export class LoginComponent {
   /** Index of the PIN digit just typed, shown briefly before it is masked. */
   readonly flashIndex = signal(-1);
   readonly welcomeName = signal('');
-  /** 1-3 while a sign-in has been waiting long enough to say the server is waking; 0 otherwise. */
+  /** 1-3 while a sign-in has been waiting long enough to show the loading screen; 0 otherwise. */
   readonly wakeStage = signal(0);
+  protected readonly loading = computed(() => this.wakeStage() > 0);
 
   private readonly isNew = signal(false);
   private flashTimer: ReturnType<typeof setTimeout> | undefined;
@@ -95,6 +97,7 @@ export class LoginComponent {
   private signIn: AbortController | null = null;
 
   private readonly nameField = viewChild<ElementRef<HTMLInputElement>>('nameField');
+  private readonly loadingTitle = viewChild<ElementRef<HTMLElement>>('loadingTitle');
 
   /** Steps shown in the progress dots for this visit. */
   protected readonly flow = computed<readonly LoginStep[]>(() =>
@@ -143,6 +146,7 @@ export class LoginComponent {
       this.router.navigate(['/map']);
     }
     effect(() => this.nameField()?.nativeElement.focus());
+    effect(() => this.loadingTitle()?.nativeElement.focus());
     this.destroyRef.onDestroy(() => {
       clearTimeout(this.flashTimer);
       clearTimeout(this.welcomeTimer);
@@ -228,13 +232,14 @@ export class LoginComponent {
       this.fail('login.errPin', 'pin');
       return;
     }
+    this.error.set(null);
     this.busy.set(true);
-    this.startWakeNote();
+    this.startWakeStages();
     const signIn = new AbortController();
     this.signIn = signIn;
     try {
       const outcome = await this.sessionAuth.createSession(this.phone(), this.pin(), signIn.signal);
-      // Cancelled by "Change" or by leaving the screen: the answer is no longer wanted.
+      // Cancelled by "Change number" or by leaving the screen: the answer is no longer wanted.
       if (signIn.signal.aborted) return;
       switch (outcome.status) {
         case 'ok':
@@ -272,17 +277,17 @@ export class LoginComponent {
 
   private endSignIn(): void {
     this.signIn = null;
-    this.stopWakeNote();
+    this.stopWakeStages();
     this.busy.set(false);
   }
 
-  /** Show "waking up" notes in stages while the first sign-in waits on a sleeping server. */
-  private startWakeNote(): void {
-    this.stopWakeNote();
+  /** Open the loading screen, and change its message in stages, while a sign-in waits. */
+  private startWakeStages(): void {
+    this.stopWakeStages();
     this.wakeTimers = WAKE_STAGE_MS.map((ms, i) => setTimeout(() => this.wakeStage.set(i + 1), ms));
   }
 
-  private stopWakeNote(): void {
+  private stopWakeStages(): void {
     this.wakeTimers.forEach((t) => clearTimeout(t));
     this.wakeTimers = [];
     this.wakeStage.set(0);

@@ -1,6 +1,7 @@
 import { DEFAULT_LANGUAGE } from '../i18n/app-language';
 import { Injectable, inject } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
+import { TimeoutError } from 'rxjs';
 import { HttpService } from '../http/http.service';
 import { roleLabel } from '../api/farmer-profile-api.service';
 import { FarmerRegistrationData } from '../../features/farmer-registration/farmer-registration.models';
@@ -11,9 +12,9 @@ import {
   SessionResponse,
 } from '../api/contracts';
 
-/** How long the first sign-in keeps trying while a sleeping server starts (Render free plan). */
-export const WAKE_BUDGET_MS = 60_000;
-/** Pauses between tries; the last one repeats until the budget runs out. */
+/** How long one sign-in try may go without a reply before it is dropped and tried again. */
+export const WAKE_ATTEMPT_MS = 90_000;
+/** Pauses between tries; the last one repeats until the server answers. */
 export const WAKE_RETRY_DELAYS_MS: readonly number[] = [2_000, 4_000, 8_000];
 
 /** What a sleeping or starting server looks like from the browser: no answer at all
@@ -112,22 +113,22 @@ export class SessionAuthService {
    *
    * The free Render server sleeps when idle, so the first sign-in of the day can hit it
    * while it starts. Only those failures (see `isWaking`) are tried again, with a pause
-   * between tries, for up to `WAKE_BUDGET_MS` in all. A wrong PIN, a lock or any other
-   * answer from the server is never retried. Each try is limited to the time left, so the
-   * whole call ends within the budget.
+   * between tries, with no overall time limit: the call waits until the server answers. A
+   * try with no reply after `WAKE_ATTEMPT_MS` is dropped and tried again, so a dead
+   * connection cannot hang the call. A wrong PIN, a lock or any other answer from the
+   * server is never retried.
    *
    * Aborting `signal` cancels the request in flight, stops the retries and ends the call
    * as `cancelled`. */
   async createSession(phone: string, pin: string, signal?: AbortSignal): Promise<SessionOutcome> {
     const body: SessionRequest = { phone, pin };
-    const deadline = Date.now() + WAKE_BUDGET_MS;
     for (let attempt = 0; ; attempt++) {
       if (signal?.aborted) return { status: 'cancelled' };
       try {
         const resp = await this.httpService.post<SessionResponse>('/auth/session', body, {
           showLoader: false,
           errorToast: false,
-          timeoutMs: Math.max(deadline - Date.now(), 1),
+          timeoutMs: WAKE_ATTEMPT_MS,
           signal,
         });
         return { status: 'ok', result: { token: resp.token, farmer: mapFarmer(resp.farmer) } };
@@ -138,10 +139,8 @@ export class SessionAuthService {
           if (err.status === 401) return { status: 'wrong-pin' };
           if (err.status === 429) return { status: 'locked' };
         }
+        if (!isWaking(err) && !(err instanceof TimeoutError)) return { status: 'unreachable' };
         const pause = WAKE_RETRY_DELAYS_MS[Math.min(attempt, WAKE_RETRY_DELAYS_MS.length - 1)];
-        if (!isWaking(err) || Date.now() + pause >= deadline) {
-          return { status: 'unreachable' };
-        }
         await sleep(pause, signal);
       }
     }
