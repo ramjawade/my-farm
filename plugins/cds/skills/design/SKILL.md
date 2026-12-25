@@ -59,7 +59,7 @@ Setup is a one-time effort. Run `cds:setup` quietly; once `PRODUCT.md` exists it
   If it does not exist, ask the user, then create it from the Design type and save a copy in
   `design/app/`.
 - Naming: feature canvases are the app name plus the feature ("MyFarm app shell"); pages here are
-  `App` then `Index`; artboards are named by screen size; the Index page lists these rules.
+  `App` then `Index`; artboards are named by screen size.
 - Page 1, `App`: only full, approved features, one artboard per screen size, playable. States stay on
   each feature's own canvas and are never copied here.
 - Page 2, `Index`: one row per feature: what it covers, when it was approved, a link to its feature
