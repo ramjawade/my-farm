@@ -69,36 +69,3 @@ export interface WeatherError {
 }
 
 export type WeatherDataSource = 'live' | 'cache' | 'demo';
-
-/** One day of the backend `/weather` forecast. */
-export interface ForecastDayResponse {
-  date: string;
-  temp_max: number;
-  temp_min: number;
-  condition: string;
-  icon: string;
-  rain_chance?: number | null;
-  rainfall_mm?: number | null;
-  uv_index?: number | null;
-  sunrise?: number | null;
-  sunset?: number | null;
-}
-
-// Current conditions use the OpenWeather-style keys (internal)
-export interface OpenWeatherResponse {
-  main: {
-    temp: number;
-    feels_like: number;
-    humidity: number;
-    pressure: number;
-    visibility?: number;
-  };
-  weather: Array<{ id: number; main: string; description: string; icon: string }>;
-  wind: { speed: number; deg?: number };
-  clouds: { all: number };
-  rain?: { '1h': number };
-  snow?: { '1h': number };
-  dt: number;
-  sys?: { sunrise?: number; sunset?: number; country?: string };
-  uvi?: number;
-}
