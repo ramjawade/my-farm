@@ -4,7 +4,7 @@
   "v": 1,
   "at": "2026-12-25T19:56:37Z"
  },
- "title": "MyFarm app",
+ "title": "MyFarm (App)",
  "launch": {
   "view": "canvas",
   "page": "app"
@@ -42,7 +42,7 @@
    "x": 0,
    "y": 0,
    "w": 1280,
-   "h": 640,
+   "h": 860,
    "title": "Index",
    "page": "index",
    "is_interactive": true
@@ -57,7 +57,7 @@
   "t1": {
    "x": 0,
    "y": -260,
-   "text": "MyFarm app",
+   "text": "MyFarm (App)",
    "kind": "title1",
    "maxW": 1750,
    "page": "app"

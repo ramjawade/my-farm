@@ -16,7 +16,8 @@ Read `PRODUCT.md` first; it holds the users, languages and constraints.
 
 ## Steps
 
-1. Create a new canvas from the Design type, one per feature, titled with the feature name.
+1. Create a new canvas from the Design type, one per feature, titled with the app name and the feature
+   name, such as "MyFarm app shell".
    Follow the instructions that the create call returns. Never add to another feature's canvas.
 2. List the feature's states before drawing, and confirm the list with the user. Check each of:
    default, empty, loading, error, success, disabled, long text, offline, and phone and desktop
