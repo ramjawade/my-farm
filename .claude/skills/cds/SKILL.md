@@ -17,8 +17,8 @@ Designs are HTML, never PNG. Start from `design/prototype/` and use the UI desig
 | 1 | Requirement discussion | `/impeccable shape` | Short design brief | User confirms the brief |
 | 2 | Versions | User types `/prototype <brief>` | Three HTML demos with a picker | Loop until the user approves one |
 | 3 | Refine, in HTML | `layout`, `typeset`, `colorize`, `clarify`, `animate`, `onboard` | Detailed design | - |
-| 4 | Review | `critique`, `audit`, `harden`, `adapt`, then `polish` | Final stages | - |
-| 5 | Move to canvas | To be designed (see open points) | Feature canvas from the shell canvas. Page 1: final. Page 2: stages | User approves |
+| 4 | Review | `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states | - |
+| 5 | Move to canvas | `cds-canvas` skill | New feature canvas. Page 1: final. Page 2: all states | User approves |
 | 6 | Technical approval | PM or tech designer | Approved design and technical design | Approval |
 | 7 | Main app canvas | `extract`, `document` | Feature merged; design system updated | - |
 | 8 | Build | Repo pipeline in `CLAUDE.md` | Issue, plan, code, PR | User approves plan, then merges |
@@ -39,6 +39,5 @@ Designs are HTML, never PNG. Start from `design/prototype/` and use the UI desig
 
 ## Open points
 
-- Step 5: how the final HTML gets onto the feature canvas.
 - Shell canvas, system design library and per-feature system design: not created yet.
 - Who the PM or tech designer is, and how they approve.
