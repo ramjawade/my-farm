@@ -23,9 +23,6 @@ One record of the farmer's own farm, in their language: lands drawn on a map, wi
 activity, expense and sale tied to them, so the farmer can see what a crop earned and whether it
 made a profit. Crop prices at the mandis they follow sit alongside, and an assistant answers from
 their own data and records sales.
-
-(Drafted from the product's specs; awaiting the owner's confirmation.)
-
 ## Operating Context
 
 Installable web app (PWA). Sidebar on wide screens; header and bottom tabs under 992 px.
