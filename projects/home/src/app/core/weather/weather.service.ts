@@ -1,54 +1,34 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal, computed } from '@angular/core';
-import { HttpService } from '../http/http.service';
+import { firstValueFrom, timeout } from 'rxjs';
 import { IWeatherService } from './weather.interface';
 import { WeatherCacheService } from './weather-cache.service';
+import {
+  OPEN_METEO_URL,
+  OpenMeteoResponse,
+  mapOpenMeteo,
+  openMeteoParams,
+  roundCoordinate,
+} from './open-meteo';
 import {
   WeatherData,
   WeatherLocation,
   CurrentWeather,
   WeatherAlert,
-  OpenWeatherResponse,
-  FiveDayForecast,
-  ForecastDay,
-  ForecastDayResponse,
+  WeatherDataSource,
 } from './weather.models';
-type DataSource = 'live' | 'cache' | 'demo';
 
-/**
- * Maps the backend's `source` flag to what the UI shows. The backend answers with
- * `mock` or `error` when its weather provider is down or unconfigured; that is
- * sample data and must not be presented as live.
- */
-function toDataSource(backendSource: string | undefined): DataSource {
-  if (backendSource === 'live') return 'live';
-  if (backendSource === 'cached') return 'cache';
-  return 'demo';
-}
+const TIMEOUT_MS = 10_000;
 
-function toMillis(unixSeconds?: number | null): number | undefined {
-  return unixSeconds ? unixSeconds * 1000 : undefined;
-}
-
-function toForecastDay(day: ForecastDayResponse): ForecastDay {
-  // `YYYY-MM-DD` is the land's own date: build it as local, not UTC midnight.
-  const [year, month, date] = day.date.split('-').map(Number);
-  return {
-    date: new Date(year, month - 1, date).getTime(),
-    tempMax: Math.round(day.temp_max),
-    tempMin: Math.round(day.temp_min),
-    condition: day.condition,
-    conditionCode: day.icon,
-    rainProbability: day.rain_chance ?? undefined,
-    rainfall: day.rainfall_mm ?? undefined,
-    uvIndex: day.uv_index ?? undefined,
-    sunrise: toMillis(day.sunrise),
-    sunset: toMillis(day.sunset),
-  };
+/** One cache entry per 0.1° grid cell, so nearby lands share an answer. */
+function gridCell({ lat, lng }: WeatherLocation): WeatherLocation {
+  return { lat: roundCoordinate(lat), lng: roundCoordinate(lng) };
 }
 
 @Injectable({ providedIn: 'root' })
 export class WeatherService extends IWeatherService {
-  private readonly httpService = inject(HttpService);
+  // Not `HttpService`: that is for our backend, and its bearer token must not reach Open-Meteo.
+  private readonly http = inject(HttpClient);
   private readonly cacheService = inject(WeatherCacheService);
 
   private readonly weatherDataSignal = signal<WeatherData | null>(null);
@@ -60,7 +40,7 @@ export class WeatherService extends IWeatherService {
   private readonly errorSignal = signal<string | null>(null);
   readonly error = computed(() => this.errorSignal());
 
-  private readonly sourceSignal = signal<DataSource>('demo');
+  private readonly sourceSignal = signal<WeatherDataSource>('demo');
   readonly source = computed(() => this.sourceSignal());
 
   readonly currentWeather = computed(() => this.weatherDataSignal());
@@ -70,46 +50,36 @@ export class WeatherService extends IWeatherService {
       this.loadingSignal.set(true);
       this.errorSignal.set(null);
 
+      const cell = gridCell(location);
+
       // Check fresh cache first
-      if (this.cacheService.isFresh(location)) {
-        const cached = this.cacheService.get(location);
+      if (this.cacheService.isFresh(cell)) {
+        const cached = this.cacheService.get(cell);
         if (cached) {
+          const data = { ...cached, location };
           this.sourceSignal.set('cache');
-          this.weatherDataSignal.set(cached);
+          this.weatherDataSignal.set(data);
           this.loadingSignal.set(false);
-          return cached;
+          return data;
         }
       }
 
-      // Fetch from backend endpoint (server-side caching and API key handling)
-      try {
-        const response = await this.fetchFromBackend(location);
-        const weatherData: WeatherData = {
-          location,
-          current: response.current,
-          forecast: response.forecast,
-          alerts: response.alerts || [],
-          lastRefreshed: Date.now(),
-          isStale: false,
-        };
+      const { current, days } = await this.fetchForecast(cell);
+      const weatherData: WeatherData = {
+        location,
+        current,
+        forecast: { days, fetchedAt: Date.now() },
+        alerts: [],
+        lastRefreshed: Date.now(),
+        isStale: false,
+      };
 
-        const source = toDataSource(response.source);
-        // Sample data is never cached: a later fresh-cache hit would show it as "cached" real data.
-        if (source !== 'demo') {
-          this.cacheService.set(location, weatherData);
-        }
-        this.sourceSignal.set(source);
-        this.weatherDataSignal.set(weatherData);
-        this.loadingSignal.set(false);
-
-        return weatherData;
-      } catch (error) {
-        // Fall through to cache/demo
-      }
-
-      // Fallback to cache or demo
+      this.cacheService.set(cell, weatherData);
+      this.sourceSignal.set('live');
+      this.weatherDataSignal.set(weatherData);
       this.loadingSignal.set(false);
-      return this.handleError(new Error('API fetch failed'), location);
+
+      return weatherData;
     } catch (error) {
       this.loadingSignal.set(false);
       return this.handleError(error, location);
@@ -118,33 +88,33 @@ export class WeatherService extends IWeatherService {
 
   override async refreshCurrentWeather(location: WeatherLocation): Promise<CurrentWeather> {
     try {
-      const response = await this.fetchFromBackend(location);
-      const cached = this.cacheService.get(location);
+      const cell = gridCell(location);
+      const { current, days } = await this.fetchForecast(cell);
+      const cached = this.cacheService.get(cell);
 
-      if (cached && toDataSource(response.source) !== 'demo') {
-        cached.current = response.current;
-        cached.forecast = response.forecast;
-        cached.lastRefreshed = Date.now();
-        cached.isStale = false;
-        this.cacheService.set(location, cached);
-        this.weatherDataSignal.set(cached);
+      if (cached) {
+        const data: WeatherData = {
+          ...cached,
+          location,
+          current,
+          forecast: { days, fetchedAt: Date.now() },
+          lastRefreshed: Date.now(),
+          isStale: false,
+        };
+        this.cacheService.set(cell, data);
+        this.weatherDataSignal.set(data);
       }
 
-      return response.current;
+      return current;
     } catch (error) {
       console.error('Failed to refresh current weather:', error);
       throw error;
     }
   }
 
-  override async getWeatherAlerts(location: WeatherLocation): Promise<WeatherAlert[]> {
-    try {
-      const response = await this.fetchFromBackend(location);
-      return response.alerts || [];
-    } catch (error) {
-      console.error('Failed to fetch weather alerts:', error);
-      return [];
-    }
+  /** Open-Meteo's forecast carries no alerts. */
+  override async getWeatherAlerts(_location: WeatherLocation): Promise<WeatherAlert[]> {
+    return [];
   }
 
   override clearCache(): void {
@@ -157,17 +127,17 @@ export class WeatherService extends IWeatherService {
     return this.weatherDataSignal();
   }
 
-  private handleError(error: any, location: WeatherLocation): WeatherData {
+  private handleError(error: unknown, location: WeatherLocation): WeatherData {
     console.error('Weather API error:', error);
 
     // Tier 2: Fallback to cached data
-    const cached = this.cacheService.get(location);
+    const cached = this.cacheService.get(gridCell(location));
     if (cached) {
-      cached.isStale = true;
+      const data = { ...cached, location, isStale: true };
       this.sourceSignal.set('cache');
-      this.weatherDataSignal.set(cached);
+      this.weatherDataSignal.set(data);
       this.errorSignal.set('Using cached weather data (network error)');
-      return cached;
+      return data;
     }
 
     // Tier 3: Mock data
@@ -176,51 +146,15 @@ export class WeatherService extends IWeatherService {
     return this.getMockWeatherData(location);
   }
 
-  private async fetchFromBackend(location: WeatherLocation): Promise<{
-    current: CurrentWeather;
-    forecast: FiveDayForecast;
-    alerts: WeatherAlert[];
-    source: string;
-  }> {
-    const response = await this.httpService.get<{
-      data: OpenWeatherResponse;
-      forecast?: ForecastDayResponse[];
-      source: string;
-    }>('/weather', {
-      lat: String(location.lat),
-      lng: String(location.lng),
-    });
-
-    if (!response?.data) throw new Error('Empty response from backend weather API');
-
-    const weatherData = response.data;
-    const days = (response.forecast ?? []).map(toForecastDay);
-    const current: CurrentWeather = {
-      temp: Math.round(weatherData.main.temp),
-      feelsLike: Math.round(weatherData.main.feels_like),
-      condition: weatherData.weather[0]?.main || 'Unknown',
-      conditionCode: weatherData.weather[0]?.icon || 'unknown',
-      humidity: weatherData.main.humidity,
-      windSpeed: Math.round(weatherData.wind.speed * 3.6),
-      windDirection: weatherData.wind.deg,
-      rainProbability: days[0]?.rainProbability,
-      sunrise: toMillis(weatherData.sys?.sunrise),
-      sunset: toMillis(weatherData.sys?.sunset),
-      rainfall: weatherData.rain?.['1h'],
-      pressure: weatherData.main.pressure,
-      uvIndex: weatherData.uvi,
-      visibility: (weatherData as any).visibility,
-      fetchedAt: Date.now(),
-    };
-
-    const forecast = { days, fetchedAt: Date.now() };
-
-    return {
-      current,
-      forecast,
-      alerts: [],
-      source: response.source,
-    };
+  private async fetchForecast(cell: WeatherLocation) {
+    const response = await firstValueFrom(
+      this.http
+        .get<OpenMeteoResponse>(OPEN_METEO_URL, {
+          params: new HttpParams({ fromObject: openMeteoParams(cell.lat, cell.lng) }),
+        })
+        .pipe(timeout(TIMEOUT_MS)),
+    );
+    return mapOpenMeteo(response);
   }
 
   private getMockWeatherData(location: WeatherLocation): WeatherData {
@@ -236,7 +170,7 @@ export class WeatherService extends IWeatherService {
         rainProbability: 72,
         fetchedAt: Date.now(),
       },
-      // No invented days: without the backend there is no forecast.
+      // No invented days: without an answer there is no forecast.
       forecast: { days: [], fetchedAt: Date.now() },
       lastRefreshed: Date.now(),
       isStale: true,
