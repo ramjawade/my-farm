@@ -1,0 +1,13 @@
+{
+  "name": "my-farm",
+  "owner": {
+    "name": "My Farm"
+  },
+  "plugins": [
+    {
+      "name": "cds",
+      "source": "./plugins/cds",
+      "description": "Canvas Design System"
+    }
+  ]
+}
