@@ -19,6 +19,7 @@ rules:
     - Use Mermaid diagrams where they clarify, not for decoration - flowchart for architecture, sequenceDiagram for multi-step or multi-service calls (include failure paths), stateDiagram-v2 for client/UI state, erDiagram for new tables.
     - Fence every diagram as ```mermaid so it renders on GitHub and in the VS Code Markdown preview; keep each diagram small enough to read without scrolling.
   tasks:
+    - When on-screen text is added or changed, list each string in en, hi and mr and include a task for the owner to check the Hindi and Marathi wording; `npm run i18n:check` only checks that the text exists.
     - One PR-sized group of tasks per change; split large features into several changes.
     - Final tasks always include `npm run lint` and `npm run build` (backend - ruff, mypy, pytest).
     - Final tasks open the draft PR, archive the change on the branch once CI is green (sync specs, tick the roadmap), and mark the PR ready. No task waits for the merge.
