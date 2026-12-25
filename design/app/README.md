@@ -1,8 +1,9 @@
 # MyFarm app: main app canvas
 
-The main app canvas from the CDS workflow (step 7). Each feature adds its pages here once its
-own canvas is approved.
+The main app canvas from the CDS workflow (step 7). It holds only full, approved feature designs.
+Each feature's states stay on its own feature canvas.
 
 - Claude canvas: "MyFarm app" (private to the owner).
-- Pages: App shell, App shell: all states. Source canvas: `design/app-shell/`.
-- First feature: the app shell, approved 25 Dec 2026.
+- Page 1, App: the whole app, playable (desktop and phone).
+- Page 2, Index: each feature, where it came from, and a link to its feature canvas.
+- Features so far: the app shell, approved 25 Dec 2026 (feature canvas in `design/app-shell/`).
