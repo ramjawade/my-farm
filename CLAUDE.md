@@ -39,6 +39,8 @@ Non-negotiables:
 - The plan lives in `openspec/changes/<name>/` (proposal, specs, design, tasks). No other local PLAN/DESIGN docs.
 - A change is required for user-visible or API behaviour. Small bugs and chores can go straight to a PR with the plan in its description.
 - No code until the user approves the change. No prototype update or approval is needed first.
+- New or changed on-screen text: the plan lists each string in en, hi and mr and asks the user to check the Hindi and Marathi wording. `npm run i18n:check` only checks that the text exists, never that it reads correctly.
+- A plan, review or report cites a check only for what that check actually tests; anything no check covers stays an open item for the user.
 - Big features: one change per PR-sized slice. A change that depends on an unmerged one starts after it merges.
 - Branch: `claude/feature-<change-name>` from `origin/main`, ideally in its own worktree so two changes never share a working tree. The PR names the change and holds its plan, code and archive; there are no separate planning or archive PRs.
 - Stage explicit paths on every commit (never `git add -A`), so a PR holds only its own files.

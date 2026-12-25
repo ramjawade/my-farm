@@ -131,6 +131,9 @@ jobs:
               would still be wrong after all the tasks are done?
             - Anything vague or left as "either/or"? Missing error, offline, empty or
               translation (en/hi/mr) cases? A spec scenario with no task or test?
+            - Is every check the plan relies on really testing that thing? Read the
+              script before citing it. `npm run i18n:check` only checks that text
+              exists, so new Hindi or Marathi wording always goes under Needs you.
 
             Then settle the open questions yourself. Answer a question when the
             repo rules, specs, issue or code point to a clear choice, and say why in
