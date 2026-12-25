@@ -1,5 +1,5 @@
 ---
-name: cds-canvas
+name: canvas
 description: Turn an approved HTML prototype into its own design canvas, with the final design on page 1 and all its states on page 2. Use after a prototype version is approved, or when the user asks to put a prototype on a canvas.
 ---
 
