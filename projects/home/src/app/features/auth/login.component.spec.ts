@@ -134,30 +134,89 @@ describe('LoginComponent', () => {
     expect(login).not.toHaveBeenCalled();
   });
 
-  it('says the server is waking while a slow first sign-in waits, then clears it', async () => {
+  const status = () => host.querySelector('[data-testid="wake-note"]')!.textContent!.trim();
+  const pad = () => host.querySelector('app-number-pad');
+  const button = (text: string) =>
+    [...host.querySelectorAll('button')].find((b) => b.textContent!.trim() === text);
+
+  /** Sign-in that stays unanswered until the returned function is called. */
+  async function signInSlowly() {
     let answer!: (o: SessionOutcome) => void;
     createSession.and.returnValue(new Promise<SessionOutcome>((r) => (answer = r)));
-    const note = () => host.querySelector('[data-testid="wake-note"]')?.textContent?.trim();
     await toPinStep();
     await tap('1', '2', '3', '4', 'ok');
-    expect(note()).toBeUndefined();
+    return async (outcome: SessionOutcome) => {
+      answer(outcome);
+      for (let i = 0; i < 10; i++) await Promise.resolve();
+      await fixture.whenStable();
+      fixture.detectChanges();
+    };
+  }
 
-    jasmine.clock().tick(WAKE_STAGE_MS[0]);
+  function pass(ms: number) {
+    jasmine.clock().tick(ms);
     fixture.detectChanges();
-    expect(note()).toBe('login.waking1');
-    jasmine.clock().tick(WAKE_STAGE_MS[1] - WAKE_STAGE_MS[0]);
-    fixture.detectChanges();
-    expect(note()).toBe('login.waking2');
-    jasmine.clock().tick(WAKE_STAGE_MS[2] - WAKE_STAGE_MS[1]);
-    fixture.detectChanges();
-    expect(note()).toBe('login.waking3');
+  }
 
-    answer({ status: 'unreachable' });
-    for (let i = 0; i < 10; i++) await Promise.resolve();
+  it('never opens the loading screen for a fast answer', async () => {
+    const answer = await signInSlowly();
+    pass(WAKE_STAGE_MS[0] - 1);
+    expect(status()).toBe('');
+    expect(pad()).toBeTruthy();
+    await answer({ status: 'wrong-pin' });
+    pass(WAKE_STAGE_MS[2]);
+    expect(status()).toBe('');
+  });
+
+  it('swaps the pad for the loading screen and changes its message', async () => {
+    await signInSlowly();
+    pass(WAKE_STAGE_MS[0]);
+    await fixture.whenStable();
+
+    expect(pad()).toBeNull();
+    expect(host.querySelector('.login-pin')).toBeNull();
+    expect(title()).toBe('login.waitTitle');
+    expect(button('login.changeNumber')).toBeTruthy();
+    expect(status()).toBe('login.waking1');
+    pass(WAKE_STAGE_MS[1] - WAKE_STAGE_MS[0]);
+    expect(status()).toBe('login.waking2');
+    pass(WAKE_STAGE_MS[2] - WAKE_STAGE_MS[1]);
+    expect(status()).toBe('login.waking3');
+  });
+
+  const landings: [SessionOutcome, string, string][] = [
+    [{ status: 'ok', result: session }, 'login.title.done', ''],
+    [{ status: 'no-account' }, 'login.title.name', ''],
+    [{ status: 'wrong-pin' }, 'login.title.pin', 'login.errWrongPin'],
+    [{ status: 'locked' }, 'login.title.pin', 'login.errLocked'],
+    [{ status: 'unreachable' }, 'login.title.pin', 'login.errUnreachable'],
+  ];
+  for (const [outcome, heading, message] of landings) {
+    it(`leaves the loading screen on ${outcome.status}`, async () => {
+      const answer = await signInSlowly();
+      pass(WAKE_STAGE_MS[0]);
+      await answer(outcome);
+
+      expect(status()).toBe('');
+      expect(title()).toBe(heading);
+      expect(alertText()).toBe(message);
+      expect(!!button('login.tryAgain')).toBe(outcome.status === 'unreachable');
+    });
+  }
+
+  it('Try again sends the same number and PIN', async () => {
+    createSession.and.resolveTo({ status: 'unreachable' });
+    await toPinStep();
+    await tap('1', '2', '3', '4', 'ok');
+    createSession.calls.reset();
+    createSession.and.resolveTo({ status: 'ok', result: session });
+
+    button('login.tryAgain')!.click();
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(note()).toBeUndefined();
-    expect(alertText()).toBe('login.errUnreachable');
+
+    expect(createSession).toHaveBeenCalledOnceWith('9822012345', '1234', jasmine.any(AbortSignal));
+    expect(title()).toBe('login.title.done');
   });
 
   it('Change returns to the number step and clears the PIN', async () => {
@@ -341,6 +400,10 @@ describe('LoginComponent cancelling a sign-in that is waiting for the server', (
 
   const requests = () => http.match((r) => r.url.endsWith('/auth/session'));
   const change = () => host.querySelector<HTMLButtonElement>('.login-sub button')!;
+  const changeWhileLoading = () =>
+    [...host.querySelectorAll('button')].find(
+      (b) => b.textContent!.trim() === 'login.changeNumber',
+    )!;
   const settle = async () => {
     for (let i = 0; i < 20; i++) await Promise.resolve();
     fixture.detectChanges();
@@ -385,7 +448,7 @@ describe('LoginComponent cancelling a sign-in that is waiting for the server', (
     await passTheWholeWait();
     expect(requests().length).toBe(0);
     expect(host.querySelector('[role="alert"]')).toBeNull();
-    expect(host.querySelector('[data-testid="wake-note"]')).toBeNull();
+    expect(host.querySelector('[data-testid="wake-note"]')!.textContent!.trim()).toBe('');
     expect(login).not.toHaveBeenCalled();
   });
 
@@ -406,6 +469,23 @@ describe('LoginComponent cancelling a sign-in that is waiting for the server', (
     await settle();
     jasmine.clock().tick(1_600);
     expect(login).toHaveBeenCalledTimes(1);
+  });
+
+  it('Change number on the loading screen cancels the sign-in for good', async () => {
+    await signIn();
+    const [req] = requests();
+    jasmine.clock().tick(WAKE_STAGE_MS[0]);
+    await settle();
+
+    changeWhileLoading().click();
+    await settle();
+
+    expect(req.cancelled).toBeTrue();
+    expect(host.querySelector('h2')!.textContent!.trim()).toBe('login.title.phone');
+    await passTheWholeWait();
+    expect(requests().length).toBe(0);
+    expect(host.querySelector('[role="alert"]')).toBeNull();
+    expect(login).not.toHaveBeenCalled();
   });
 
   it('leaving the screen cancels the request in flight', async () => {

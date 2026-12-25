@@ -4,7 +4,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
-import { SessionAuthService, WAKE_BUDGET_MS } from './session-auth.service';
+import { SessionAuthService, WAKE_ATTEMPT_MS } from './session-auth.service';
 
 describe('SessionAuthService registration language', () => {
   let service: SessionAuthService;
@@ -162,35 +162,36 @@ describe('SessionAuthService sign-in while the server wakes', () => {
     expect(pending().length).toBe(0);
   });
 
-  it('gives up as unreachable once about a minute has passed', async () => {
+  it('keeps trying through a long run of failures, then signs in', async () => {
     const done = service.createSession('9822012345', '1234');
-    let tries = 0;
-    let result: string | undefined;
-    void done.then((o) => (result = o.status));
-    for (let second = 0; result === undefined && second < 120; second++) {
-      const reqs = pending();
-      if (reqs.length) {
-        tries++;
-        reqs[0].error(new ProgressEvent('error'));
-      }
-      await settle();
-      await wait(1_000);
+    for (let i = 0; i < 40; i++) {
+      await failWith(0);
+      await wait(8_000);
     }
+    pending()[0].flush(ok);
 
-    expect(result).toBe('unreachable');
-    expect(tries).toBeGreaterThan(3);
-    expect(Date.now() - new Date('2026-12-24T06:00:00Z').getTime()).toBeLessThanOrEqual(
-      WAKE_BUDGET_MS,
-    );
+    expect((await done).status).toBe('ok');
   });
 
-  it('stops a request that hangs past the minute', async () => {
+  it('drops a try that hangs and tries again', async () => {
     const done = service.createSession('9822012345', '1234');
-    let result: string | undefined;
-    void done.then((o) => (result = o.status));
-    await wait(WAKE_BUDGET_MS);
+    const [hung] = pending();
+    await wait(WAKE_ATTEMPT_MS);
+    expect(hung.cancelled).toBeTrue();
+    await wait(2_000);
+    pending()[0].flush(ok);
 
-    expect(result).toBe('unreachable');
-    expect(pending()[0]?.cancelled ?? true).toBeTrue();
+    expect((await done).status).toBe('ok');
+  });
+
+  it('stops the loop when the caller aborts', async () => {
+    const abort = new AbortController();
+    const done = service.createSession('9822012345', '1234', abort.signal);
+    await failWith(0);
+    abort.abort();
+
+    expect((await done).status).toBe('cancelled');
+    await wait(60_000);
+    expect(pending().length).toBe(0);
   });
 });

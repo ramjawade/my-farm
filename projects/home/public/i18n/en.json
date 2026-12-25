@@ -805,9 +805,12 @@
     "errPinMismatch": "The PINs don’t match. Choose again.",
     "errTaken": "That number is already registered. Enter your PIN to sign in.",
     "errUnreachable": "Cannot reach the server. Check your connection and try again.",
-    "waking1": "Waking up the server. The first sign-in can take up to a minute.",
+    "waking1": "Waking up the server. The first sign-in can take a minute or two.",
     "waking2": "Still waking up. Please keep this screen open.",
-    "waking3": "Almost there…"
+    "waking3": "Still trying. Check your internet connection, or change the number.",
+    "waitTitle": "Signing you in…",
+    "changeNumber": "Change number",
+    "tryAgain": "Try again"
   },
   "privacy": {
     "title": "Privacy and terms",
