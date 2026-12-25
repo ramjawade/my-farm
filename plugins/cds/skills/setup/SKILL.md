@@ -7,8 +7,10 @@ description: Set up the Canvas Design System for this project. Runs Impeccable's
 
 Do this yourself; the user does not run anything else.
 
-1. Run Impeccable's `init` flow (`/impeccable init`). If `PRODUCT.md` exists, keep it and change
-   only what is stale. Otherwise fill it from `ROADMAP.md`, `README.md` and `openspec/`. Ask only
+**One time only.** If `PRODUCT.md` exists, setup is done: do not run `init` again or ask anything,
+just do step 2. Run `init` again only when the user asks to redo the setup.
+
+1. Run Impeccable's `init` flow (`/impeccable init`). Only when `PRODUCT.md` is missing, fill it from `ROADMAP.md`, `README.md` and `openspec/`. Ask only
    about a gap that blocks the work, and mark anything unknown as an open decision.
 2. Emil's skills have no setup step of their own. Read `PRODUCT.md` and
    `design/prototype/myfarm-design-system.html`, and hold every Impeccable and Emil skill to them.

@@ -13,7 +13,7 @@ Designs are HTML, never PNG. Start from `design/prototype/` and use the UI desig
 
 | # | Step | Tool | Output | Gate |
 |---|---|---|---|---|
-| 0 | Setup, automatic | `cds:setup` | `PRODUCT.md` | None, runs in the background |
+| 0 | Setup, one time only | `cds:setup` | `PRODUCT.md` | None, runs in the background |
 | 1 | Requirement discussion | `/impeccable shape` | Short design brief | User confirms the brief |
 | 2 | Versions | User types `/prototype <brief>` | Three HTML demos with a picker | Loop until the user approves one |
 | 3 | Refine, in HTML | `layout`, `typeset`, `colorize`, `clarify`, `animate`, `onboard` | Detailed design | - |
@@ -25,7 +25,7 @@ Designs are HTML, never PNG. Start from `design/prototype/` and use the UI desig
 
 ## Setup (step 0)
 
-Run the `cds:setup` skill first, quietly.
+Setup is a one-time effort. Run `cds:setup` quietly; once `PRODUCT.md` exists it only loads the context.
 
 ## Step 2 loop
 
