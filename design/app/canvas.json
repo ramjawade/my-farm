@@ -1,0 +1,233 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T19:53:13Z"
+ },
+ "title": "MyFarm app",
+ "launch": {
+  "view": "canvas",
+  "page": "shell"
+ },
+ "pages": [
+  {
+   "id": "shell",
+   "name": "App shell"
+  },
+  {
+   "id": "shell-states",
+   "name": "App shell: all states"
+  }
+ ],
+ "boards": {
+  "shell/Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Desktop, 992 px and wider",
+   "page": "shell",
+   "is_interactive": true
+  },
+  "shell/final/Phone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone",
+   "page": "shell",
+   "is_interactive": true
+  },
+  "shell/states/01-default-desktop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "1 Default, desktop",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/01-default-phone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 Default, phone",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/02-section-phone.dc.html": {
+   "x": 1830,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 Section screen: Lands",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/03-more-phone.dc.html": {
+   "x": 2300,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 More list",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/03-more-weather-phone.dc.html": {
+   "x": 2770,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 Under More: Weather",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/04-profile-desktop.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 1280,
+   "h": 800,
+   "title": "4 Profile open, desktop",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/04-profile-phone.dc.html": {
+   "x": 1360,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "4 Profile open, phone",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/05-add-menu-phone.dc.html": {
+   "x": 1830,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "5 Add menu open",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/06-one-action-phone.dc.html": {
+   "x": 2300,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "6 One action: Reports",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/07-action-done-phone.dc.html": {
+   "x": 2770,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "7 After an action",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/08-offline-desktop.dc.html": {
+   "x": 0,
+   "y": 1928,
+   "w": 1280,
+   "h": 800,
+   "title": "8 Offline, desktop",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/08-offline-phone.dc.html": {
+   "x": 1360,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "8 Offline, phone, menu open",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/09-long-name-desktop.dc.html": {
+   "x": 1830,
+   "y": 1928,
+   "w": 1280,
+   "h": 800,
+   "title": "9 Long name",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/10-dark-desktop.dc.html": {
+   "x": 0,
+   "y": 2892,
+   "w": 1280,
+   "h": 800,
+   "title": "10 Dark theme, desktop",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/10-dark-phone.dc.html": {
+   "x": 1360,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "10 Dark theme, phone",
+   "page": "shell-states",
+   "is_interactive": true
+  },
+  "shell/states/11-focus-desktop.dc.html": {
+   "x": 1830,
+   "y": 2892,
+   "w": 1280,
+   "h": 800,
+   "title": "11 Keyboard focus",
+   "page": "shell-states",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "shell/Main.dc.html",
+  "shell/final/Phone.dc.html",
+  "shell/states/01-default-desktop.dc.html",
+  "shell/states/01-default-phone.dc.html",
+  "shell/states/02-section-phone.dc.html",
+  "shell/states/03-more-phone.dc.html",
+  "shell/states/03-more-weather-phone.dc.html",
+  "shell/states/04-profile-desktop.dc.html",
+  "shell/states/04-profile-phone.dc.html",
+  "shell/states/05-add-menu-phone.dc.html",
+  "shell/states/06-one-action-phone.dc.html",
+  "shell/states/07-action-done-phone.dc.html",
+  "shell/states/08-offline-desktop.dc.html",
+  "shell/states/08-offline-phone.dc.html",
+  "shell/states/09-long-name-desktop.dc.html",
+  "shell/states/10-dark-desktop.dc.html",
+  "shell/states/10-dark-phone.dc.html",
+  "shell/states/11-focus-desktop.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "MyFarm app: approved features",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "shell"
+  },
+  "n1": {
+   "x": 1830,
+   "y": 0,
+   "w": 360,
+   "text": "Main app canvas. Each approved feature adds its pages here after its own canvas is approved. First feature: the app shell, approved 25 Dec 2026. Its working canvas is MyFarm app shell.",
+   "page": "shell",
+   "fill": "green"
+  },
+  "t2": {
+   "x": 0,
+   "y": -260,
+   "text": "App shell: all states",
+   "kind": "title1",
+   "maxW": 4200,
+   "page": "shell-states"
+  }
+ },
+ "designSystems": []
+}

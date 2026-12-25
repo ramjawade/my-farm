@@ -523,6 +523,73 @@ button.prw{cursor:pointer}button.prw:hover{background:var(--surface2)}
 .ds-logo img{border-radius:50%;display:block}
 .ds-warli{border-radius:var(--r-lg);padding:var(--s-4);background:#9a4426;color:#fbf3e4;display:flex;align-items:center;gap:var(--s-3)}
 .ds-warli span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:var(--shadow-1)}
+/* App shell, approved 25 Dec 2026 (canvas: design/app-shell). One dark green frame in both themes. */
+:root{--frame:var(--leaf-ink);--on-frame:var(--surface);--act-bg:var(--surface);--act-fg:var(--leaf-ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--frame:var(--leaf-soft);--on-frame:var(--fg);--act-bg:var(--leaf-ink);--act-fg:var(--bg)}}
+:root[data-theme="dark"]{--frame:var(--leaf-soft);--on-frame:var(--fg);--act-bg:var(--leaf-ink);--act-fg:var(--bg)}
+:root{--on-frame-2:color-mix(in srgb,var(--on-frame) 82%,var(--frame));--frame-hover:color-mix(in srgb,var(--on-frame) 12%,var(--frame));--frame-line:color-mix(in srgb,var(--on-frame) 24%,var(--frame))}
+.sx-dk{display:flex;height:620px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;min-width:720px;font-variant-numeric:tabular-nums}
+.sx-side{width:224px;flex:none;display:flex;flex-direction:column;background:var(--frame);color:var(--on-frame);padding:18px 12px 12px}
+.sx-brand{font-family:var(--display);font-weight:700;font-size:21px;display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.sx-brand img{background:#fff;padding:2px}
+.sx-nav{display:flex;flex-direction:column;gap:4px}
+.sx-ni{display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;width:100%;min-height:44px;padding:0 12px;border-radius:var(--r-md);font-size:15px;font-weight:500;color:var(--on-frame-2)}
+.sx-ni:hover{background:var(--frame-hover);color:var(--on-frame)}
+.sx-ni[aria-current="page"]{background:var(--act-bg);color:var(--act-fg);font-weight:700}
+.sx-side :focus-visible,.sx-top :focus-visible{outline-color:var(--on-frame)}
+.sx-who{display:flex;gap:10px;align-items:center;border:0;border-top:1px solid var(--frame-line);background:none;text-align:left;width:100%;margin-top:auto;padding:12px 8px 4px;color:var(--on-frame);border-radius:0}
+.sx-who>span:last-child{min-width:0}
+.sx-who b,.sx-who small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-who b{font-weight:600;font-size:14px}
+.sx-who small{color:var(--on-frame-2);font-size:12px}
+.sx-av{width:34px;height:34px;border-radius:50%;background:var(--sun-soft);color:var(--fg);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;border:2px solid var(--on-frame)}
+.sx-main{flex:1;min-width:0;padding:24px 28px}
+.sx-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.sx-pt{font-family:var(--display);font-size:26px;margin:0;line-height:1.15}
+.sx-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.sx-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:var(--r-md);padding:0 16px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.sx-btn.p{background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf)}
+.sx-btn[aria-disabled="true"]{background:var(--surface2);border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.sx-ph-wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.sx-ph-wrap figure{margin:0}
+.sx-ph-wrap figcaption{font-size:12px;color:var(--muted);font-weight:600;margin:0 0 6px}
+.sx-ph{width:340px;height:720px;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:28px;overflow:hidden;position:relative;font-variant-numeric:tabular-nums}
+.sx-st{display:flex;justify-content:space-between;padding:10px 16px 4px;font-size:12px;font-weight:600;flex:none;background:var(--frame);color:var(--on-frame)}
+.sx-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 16px 10px;background:var(--frame);color:var(--on-frame);flex:none}
+.sx-top>div{min-width:0}
+.sx-top h4{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--display);font-size:19px;margin:0;line-height:1.2}
+.sx-top small{display:block;color:var(--on-frame-2);font-size:13px}
+.sx-avb{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;margin-right:-5px;flex:none}
+.sx-avb[aria-current="page"] .sx-av{border-color:var(--sun)}
+.sx-back{width:44px;height:44px;margin-left:-12px;border:0;background:none;color:var(--on-frame);display:grid;place-items:center;flex:none}
+.sx-back svg{transform:scaleX(-1)}
+.sx-mm{flex:1;min-height:0;overflow:hidden;padding:14px 16px 100px}
+.sx-ph-card{border:1px dashed var(--line);background:var(--surface);border-radius:var(--r-lg);min-height:120px;display:grid;place-items:center;color:var(--muted);text-align:center;padding:14px}
+.sx-tabs{display:flex;background:var(--surface);border-top:1px solid var(--line);flex:none;position:relative;z-index:6;padding:0 2px 14px}
+.sx-ti{flex:1;min-width:0;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border:0;background:none;padding:8px 0 4px;font-size:13px;color:var(--muted);position:relative}
+.sx-ti span{line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.sx-ti[aria-current="page"]{color:var(--leaf-ink);font-weight:700}
+.sx-ti[aria-current="page"]::before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;border-radius:0 0 3px 3px;background:var(--leaf)}
+.sx-dial{position:absolute;right:16px;bottom:94px;z-index:8;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:12px}
+.sx-fab{height:52px;border-radius:var(--r-pill);padding:0 20px 0 16px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;border:0;background:var(--leaf);color:var(--on-leaf);box-shadow:0 6px 16px rgba(24,35,26,.24),0 2px 4px rgba(24,35,26,.12)}
+.sx-fab[aria-disabled="true"]{background:var(--surface2);color:var(--muted);box-shadow:none;cursor:not-allowed}
+.sx-dact{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;min-height:48px;color:var(--fg)}
+.sx-dlab{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 10px;font-size:14px;font-weight:600;white-space:nowrap;text-align:right}
+.sx-dlab small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.sx-mini{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--leaf);color:var(--on-leaf);box-shadow:0 6px 16px rgba(24,35,26,.24),0 2px 4px rgba(24,35,26,.12)}
+.sx-dact[aria-disabled="true"] .sx-mini{background:var(--surface2);color:var(--muted);box-shadow:none}
+.sx-scrim{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:7}
+.sx-more{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.sx-more li+li{border-top:1px solid var(--line)}
+.sx-more button{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 16px;border:0;background:none;text-align:left;font-size:16px;font-weight:600;color:var(--fg)}
+.sx-more button>svg:first-child{color:var(--leaf)}
+.sx-more button span{flex:1}
+.sx-more button>svg:last-child{color:var(--muted)}
+.sx-off{display:flex;gap:10px;align-items:flex-start;background:var(--sun-soft);color:var(--fg);border-bottom:1px solid var(--line);padding:10px 16px;font-size:13px;flex:none}
+.sx-off svg{flex:none;margin-top:2px}
+.sx-off b{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sx-side{border-right:1px solid var(--frame-line)}:root:not([data-theme="light"]) .sx-top{border-bottom:1px solid var(--frame-line)}}
+:root[data-theme="dark"] .sx-side{border-right:1px solid var(--frame-line)}:root[data-theme="dark"] .sx-top{border-bottom:1px solid var(--frame-line)}
 </style>
 <div class="page">
   <header class="dshead">
@@ -566,6 +633,7 @@ var IC={
  info:"<path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16\"/><path d=\"m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0\"/>",
  fruit:"<path d=\"M8 4.4c3.4 0 5.6 2.1 5.6 4.9S11.4 14.7 8 14.7 2.4 12.1 2.4 9.3 4.6 4.4 8 4.4\"/><path d=\"M7.5 1.6h1V4.6h-1z\"/><path d=\"M9 1.9c1.2-.4 2.4 0 3.1.9-1.3.5-2.4.3-3.1-.4z\"/>"
 };
+IC.chart='<rect x="2" y="9" width="3" height="5" rx=".6"/><rect x="6.5" y="5" width="3" height="9" rx=".6"/><rect x="11" y="2" width="3" height="12" rx=".6"/>';IC.person='<path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>';
 function ic(n,s){s=s||18;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">'+IC[n]+'</svg>'}
 var DTONE='danger';
 var TONES={
@@ -645,7 +713,7 @@ function secBreak(){
   '<div class="bp-now" aria-live="polite">This page is <b id="bpW">0</b> px wide, so it shows the <b id="bpL">desktop</b> layout.</div>'+
   '<div class="bp-frames"><div><b>372px</b>Phone frame, 348px screen</div><div><b>1120px</b>Desktop frame</div><div><b>204px</b>Sidebar width</div><div><b>768px</b>Switch point (proposed)</div></div>'+
   '<div class="ds-lab" style="margin-top:var(--s-4)">What changes at the switch</div>'+
-  tbl(['Part','Desktop, 768px and up','Phone, under 768px'],[['Navigation','Sidebar, 204px','Tab bar, five items'],['Create actions','Buttons in the page header','Floating button with a menu'],['Assistant','In the sidebar','In the floating button menu'],['Confirmation','Centred dialog, 14px radius','Bottom sheet with grab handle, 18px top radius'],['Key-number tiles','Four across','Two across'],['Forms','Two columns','One column'],['Page padding','24px, 32px at the bottom','16px, 90px at the bottom']])+
+  tbl(['Part','Desktop, 768px and up','Phone, under 768px'],[['Navigation','Sidebar, 224px, eight sections','Tab bar: four sections and More'],['Create actions','Buttons in the page header','Add button with a menu'],['Assistant','In the sidebar','In More, and in the Add menu'],['Confirmation','Centred dialog, 14px radius','Bottom sheet with grab handle, 18px top radius'],['Key-number tiles','Four across','Two across'],['Forms','Two columns','One column'],['Page padding','24px, 32px at the bottom','16px, 90px at the bottom']])+
   fix('Two values for the same thing',['This design system page switches its own menu at 860px. It now switches at 768px.','The prototype has no switch. Phone styles hang off a <code>.mb</code> class that the phone frame sets. A real app needs a media query at 768px.']))
 }
 function secMotion(){
@@ -712,24 +780,48 @@ function fabInner(){
  var o=FAB.open;
  return h+(o?'<button class="scrim" data-fabtoggle aria-label="Close quick actions"></button>':'')+'<div class="dial"><button class="fab" data-fabtoggle aria-expanded="'+o+'" aria-label="'+(o?'Close quick actions':'Open quick actions')+'">'+ic(o?'x':'plus',24)+'</button>'+(o?acts.map(function(k){return '<div class="dact"><span class="dlab">'+FABS[k][0]+'</span><button class="fab mini" data-fabtoggle aria-label="'+FABS[k][0]+'">'+fabIcon(k,20)+'</button></div>'}).join(''):'')+'</div>'
 }
+// App shell, approved 25 Dec 2026. Source of truth: design/prototypes/app-shell/bold.html and the canvas in design/app-shell.
+var SX={nav:[['home','Home','home'],['lands','Lands','map'],['crops','Crops','sprout'],['log','Activity','list'],['reports','Reports','chart'],['prices','Prices','rupee'],['weather','Weather','cloud'],['chat','Assistant','chat']],
+ tabs:[['home','Home','home'],['lands','Lands','map'],['crops','Crops','sprout'],['log','Activity','list'],['more','More','more']],
+ more:[['reports','Reports','chart'],['prices','Prices','rupee'],['weather','Weather','cloud'],['chat','Assistant','chat'],['profile','Profile','person']],
+ acts:{addact:['Log activity','list'],addexp:['Add expense','rupee'],addcrop:['Add crop','sprout'],draw:['Draw land','map'],ask:['Ask assistant','chat']},
+ mob:{home:['addact','addexp','addcrop','draw','ask'],lands:['draw','addcrop','ask'],crops:['addcrop','addact','ask'],log:['addact','addexp','ask'],reports:['ask'],prices:['ask'],weather:['ask']},
+ desk:{home:['addact','addexp'],lands:['draw','addcrop'],crops:['addcrop','addact'],log:['addact','addexp']}};
+var SXOFF='<div class="sx-off" role="status">'+ic('warn',16)+'<span><b>You are offline</b>Saved screens still open, but changes need a connection.</span></div>';
+function sxDesk(cur,off){
+ var side='<aside class="sx-side"><div class="sx-brand">'+logoImg(34)+'MyFarm</div><nav class="sx-nav" aria-label="Main navigation">'+SX.nav.map(function(n){return '<button type="button" class="sx-ni" tabindex="-1"'+(cur===n[0]?' aria-current="page"':'')+'>'+ic(n[2],20)+n[1]+'</button>'}).join('')+'</nav><button type="button" class="sx-who" tabindex="-1"><span class="sx-av" aria-hidden="true">R</span><span><b>Ram Jawade</b><small>Sinnar · 12.5 ac</small></span></button></aside>';
+ var t=SX.nav.filter(function(n){return n[0]===cur})[0][1];
+ var acts=(SX.desk[cur]||[]).map(function(a,i){return '<button type="button" class="sx-btn'+(i===0&&!off?' p':'')+'" tabindex="-1"'+(off?' aria-disabled="true"':'')+'>'+ic(off?'warn':SX.acts[a][1],16)+SX.acts[a][0]+'</button>'}).join('');
+ return '<div class="ds-scroll"><div class="sx-dk">'+side+'<div style="flex:1;min-width:0;display:flex;flex-direction:column">'+(off?SXOFF:'')+'<div class="sx-main"><div class="sx-head"><h4 class="sx-pt">'+t+'</h4><div class="sx-acts">'+acts+'</div></div><div class="sx-ph-card">'+t+' screen content (not part of the shell)</div></div></div></div></div>';
+}
+function sxPhone(cur,o){
+ o=o||{};var inMore=cur==='more'||SX.more.some(function(m){return m[0]===cur});
+ var av='<button type="button" class="sx-avb" tabindex="-1" aria-label="Open profile"'+(cur==='profile'?' aria-current="page"':'')+'><span class="sx-av">R</span></button>';
+ var title=cur==='more'?'More':(SX.more.concat(SX.tabs).filter(function(n){return n[0]===cur})[0]||[0,''])[1];
+ var top=cur==='home'?'<header class="sx-top"><div><h4>Good morning, Ram</h4><small>Sinnar · 12.5 ac</small></div>'+av+'</header>':
+  '<header class="sx-top">'+(inMore&&cur!=='more'?'<button type="button" class="sx-back" tabindex="-1" aria-label="More">'+ic('chev',18)+'</button>':'')+'<h4>'+title+'</h4>'+av+'</header>';
+ var body=cur==='more'?'<ul class="sx-more">'+SX.more.map(function(m){return '<li><button type="button" tabindex="-1">'+ic(m[2],22)+'<span>'+m[1]+'</span>'+ic('chev',16)+'</button></li>'}).join('')+'</ul>':'<div class="sx-ph-card">'+title+' screen content</div>';
+ var acts=SX.mob[cur]||[],dial='';
+ if(acts.length===1){var a=acts[0];dial='<div class="sx-dial"><button type="button" class="sx-fab" tabindex="-1"'+(o.off?' aria-disabled="true"':'')+'>'+ic(o.off?'warn':SX.acts[a][1],20)+SX.acts[a][0]+'</button></div>'}
+ else if(acts.length){dial=(o.open?'<div class="sx-scrim" aria-hidden="true"></div>':'')+'<div class="sx-dial"><button type="button" class="sx-fab" tabindex="-1" aria-expanded="'+!!o.open+'">'+ic(o.open?'x':'plus',20)+(o.open?'Close':'Add')+'</button>'+(o.open?acts.map(function(a){return '<button type="button" class="sx-dact" tabindex="-1"'+(o.off?' aria-disabled="true"':'')+'><span class="sx-dlab">'+SX.acts[a][0]+(o.off?'<small>Offline</small>':'')+'</span><span class="sx-mini">'+ic(o.off?'warn':SX.acts[a][1],20)+'</span></button>'}).join(''):'')+'</div>'}
+ var tabs='<nav class="sx-tabs" aria-label="Sections">'+SX.tabs.map(function(n){var c=n[0]==='more'?inMore:cur===n[0];return '<button type="button" class="sx-ti" tabindex="-1"'+(c?' aria-current="page"':'')+'>'+ic(n[2],24)+'<span>'+n[1]+'</span></button>'}).join('')+'</nav>';
+ return '<div class="sx-ph"><div class="sx-st"><span>9:41</span><span>4G</span></div>'+top+(o.off?SXOFF:'')+'<section class="sx-mm">'+body+'</section>'+dial+tabs+'</div>';
+}
+function sxFig(cap,html){return '<figure><figcaption>'+cap+'</figcaption>'+html+'</figure>'}
 function secFab(){
- var seg='<div class="fab-tabs" role="group" aria-label="Screen">'+FABSCR.map(function(s){return '<button type="button" class="chip" data-fabscreen="'+s[0]+'" aria-pressed="'+(FAB.screen===s[0])+'">'+s[1]+'</button>'}).join('')+'</div>';
- var desk='<div class="head" style="margin-bottom:0"><div><h2 class="pt">All activities</h2><p class="sub">Everything done in the field, with what it cost.</p></div><div style="display:flex;gap:8px"><button class="btn" tabindex="-1">+ Expense</button><button class="btn p" tabindex="-1">+ Log</button></div></div>';
- var rows=FABSCR.filter(function(x){return x[0]!=='none'}).map(function(s){return [s[1],FABORDER[s[0]].map(function(k){return FABS[k][0]}).join(', ')]}).concat([['Assistant, forms, activity detail, drawing a land','None']]);
- return sec('ds-fab','Floating buttons and quick-actions menu','On mobile, create actions live in a green round button above the tab bar. One action shows that action directly. Two or more open a menu. On desktop the same actions are buttons in the page header.',
-  '<div class="ds-lab">Pick a screen, then tap the button</div>'+seg+
-  '<div class="ds-var"><div class="ds-col"><div class="ds-lab">Desktop · header buttons, no floating button</div><div class="ds-dev">'+desk+'</div></div><div class="ds-col m"><div class="ds-lab">Mobile · '+(FAB.open?'open':'closed')+'</div><div class="ds-dev flush"><div class="app mb ds-h440" id="fabDemo" style="flex-direction:column;position:relative">'+fabInner()+'</div></div></div></div>'+
-  '<div class="ds-lab">Which screen shows which actions</div>'+tbl(['Screen','Menu actions, top of the menu first'],rows)+
-  tbl(['Part','Spec'],[['Floating button','48px circle, <code>--leaf</code>, 24px icon, 16px from the right and 84px from the bottom so it clears the tab bar. Plus when closed, close icon when open. When a screen has a single action, the button shows that action directly: the Log activity button uses the plus icon at 22px, any other single action uses its own icon at 20px. The list icon stays on the Activity tab and in the menu on other screens'],['Mini action','42px circle with a 20px icon and a label to its left. Labels use <code>--shadow-1</code>'],['Dim behind the menu','<code>--dim</code>, tapping it closes the menu. Menu sits at <code>--z-float</code>, dim at <code>--z-float-dim</code>'],['Order','Most likely action first. It is nearest the thumb, at the bottom'],['Opening','Actions pop in over 0.15s, none with reduced motion']])
+ var rows=[['Home','Log activity, Add expense, Add crop, Draw land, Ask assistant'],['Lands','Draw land, Add crop, Ask assistant'],['Crops','Add crop, Log activity, Ask assistant'],['Activity','Log activity, Add expense, Ask assistant'],['Reports, Prices, Weather','Ask assistant, shown on the button itself'],['More, Profile','None']];
+ return sec('ds-fab','Add button and menu','On the phone, create actions sit behind a green Add button above the tab bar. With one action, the button shows that action and its name. With two or more, Add opens a menu and becomes Close. On desktop the same actions are buttons in the page header.',
+  '<div class="sx-ph-wrap">'+sxFig('Closed',sxPhone('home'))+sxFig('Open',sxPhone('home',{open:true}))+sxFig('One action',sxPhone('reports'))+sxFig('Offline, open',sxPhone('home',{open:true,off:true}))+'</div>'+
+  '<div class="ds-lab">Which screen shows which actions, nearest the thumb first</div>'+tbl(['Screen','Menu actions'],rows)+
+  tbl(['Part','Spec'],[['Add button','52px pill, <code>--leaf</code>, 20px icon and a 15px bold label, 16px from the right and 94px from the bottom so it clears the tab bar. "Add" with a plus when closed, "Close" with a cross when open. The label is the button\'s name for screen readers'],['Menu row','The whole row is one 48px button: a label chip (<code>--surface</code>, 1px <code>--line</code>, <code>--r-sm</code>, 6px 10px, 14px semibold) and a 44px green circle with a 20px icon'],['Dim behind the menu','Black at 42%. Tapping it, or Escape, closes the menu and puts focus back on Add. The rest of the screen is inert while the menu is open'],['Offline','Every action needs a connection. Rows turn grey with a warning icon and "Offline" under the label. Tapping one says why and does nothing else'],['Desktop','No floating button. The first action is the primary header button, the second a default one, both 44px high'],['Opening','Rows pop in over 0.16s, none with reduced motion']])
  )
 }
-var NAVITEMS=[['home','Home','home'],['lands','Lands','map'],['crops','Crops','sprout'],['log','Activity','list'],['weather','Weather','cloud'],['chat','Assistant','chat']];
 function secNav(){
- var side='<aside class="side"><div class="brand">'+logoImg(32)+'MyFarm</div>'+NAVITEMS.map(function(n,i){return '<button class="nav" data-navgo="'+n[0]+'"'+(i===0?' aria-current="page"':'')+'>'+ic(n[2])+n[1]+'</button>'}).join('')+'<div class="who"><span class="avatar">R</span><span><b style="display:block">Ram Jawade</b><small class="hint">Nashik · 9.60 ac</small></span></div></aside><main class="main"><div class="head"><div><h2 class="pt">Good morning, Ram</h2><p class="sub">Thursday 01 Oct · 29°C, clear</p></div><button class="btn p" tabindex="-1">+ Log activity</button></div><div class="sk"><i style="width:60%"></i><i style="width:85%"></i><i style="width:45%"></i></div></main>';
- var mob='<main class="main" style="flex:1;min-height:0"><div class="head"><div><h2 class="pt">Good morning, Ram</h2><p class="sub">Thursday 01 Oct · 29°C, clear</p></div></div><div class="sk"><i style="width:80%"></i><i style="width:55%"></i></div></main><nav class="tabs">'+NAVITEMS.slice(0,5).map(function(n,i){return '<button class="nav" data-navgo="'+n[0]+'"'+(i===0?' aria-current="page"':'')+'>'+ic(n[2],20)+n[1]+'</button>'}).join('')+'</nav>';
- return sec('ds-nav-sec','Navigation','Six destinations. Desktop shows all six in a sidebar. Phone shows five in a tab bar and moves the sixth, Assistant, into the floating button menu. Tap an item to move the highlight.',
-  '<div class="ds-var"><div class="ds-col"><div class="ds-lab">Desktop · sidebar and top toolbar</div><div class="ds-scroll"><div class="ds-dev flush"><div class="app ds-h360" id="navDesk">'+side+'</div></div></div></div><div class="ds-col m"><div class="ds-lab">Mobile · tab bar</div><div class="ds-dev flush"><div class="app mb ds-h440" id="navMob" style="flex-direction:column">'+mob+'</div></div></div></div>'+
-  '<div class="ds-lab">How navigation changes</div>'+tbl(['','Desktop','Mobile'],[['Main menu','Sidebar, 204px, icon and label side by side','Tab bar, icon above a 11px label'],['Top toolbar','Page title, one line of text, and the main action buttons on the right (<code>.head</code>). Every screen uses it, except the Assistant, which has a chat header (<code>.ch</code>: avatar, name, online dot)','Page title and text only. Main actions move to the floating button'],['Assistant','Sidebar item','Floating button menu action'],['Current item','Green tint, green text, <code>aria-current="page"</code>','Same'],['Forms and detail pages','The parent item stays current. Add crop and Crop detail keep Crops lit. Activity detail keeps Activity lit','Same'],['Account','Name and area at the bottom of the sidebar. Tapping it opens Profile','Round avatar to the left of the greeting on Home. Tapping it opens Profile']])
+ return sec('ds-nav-sec','App shell and navigation','Eight sections. Desktop shows all eight in a dark green sidebar. Phone shows four as tabs plus More, which lists the rest and Profile. The frame is the same dark green in light and dark themes.',
+  '<div class="ds-lab">Desktop</div>'+sxDesk('home')+
+  '<div class="ds-lab">Phone</div><div class="sx-ph-wrap">'+sxFig('Home',sxPhone('home'))+sxFig('More',sxPhone('more'))+sxFig('Under More: Weather',sxPhone('weather'))+sxFig('Profile',sxPhone('profile'))+'</div>'+
+  '<div class="ds-lab">Offline, desktop</div>'+sxDesk('home',true)+
+  '<div class="ds-lab">How the shell changes</div>'+tbl(['','Desktop','Phone'],[['Frame','Sidebar in <code>--frame</code>, text in <code>--on-frame</code>','Status bar and header in <code>--frame</code>'],['Sections','Sidebar, 224px: logo, then Home, Lands, Crops, Activity, Reports, Prices, Weather, Assistant. 44px rows, 20px icons, 15px labels','Tab bar: Home, Lands, Crops, Activity, More. 58px tabs, 24px icons, 13px labels that may wrap'],['Current item','Pill in <code>--act-bg</code> with <code>--act-fg</code> text, bold','Green text, bold, a 3px green bar on top'],['Header','Page title, 26px display font, and the action buttons on the right','56px: title, 19px display font, and the profile button. Home shows the greeting and the farm\'s place and area instead'],['Screens under More','Their own sidebar items','More stays lit; the header gets a back arrow to More'],['Account','Name, village and area at the bottom of the sidebar. Opens Profile','44px profile button with a 34px initial at the right of the header. Opens Profile'],['Offline','Amber banner at the top of the page, sticky','Amber banner under the header'],['Keyboard','A Skip to content link comes first. Focus rings use <code>--on-frame</code> on the frame','Same'],['Tokens','<code>--frame</code>, <code>--on-frame</code>, <code>--on-frame-2</code>, <code>--frame-hover</code>, <code>--frame-line</code>, <code>--act-bg</code>, <code>--act-fg</code>. In dark, the sidebar and header get a 1px <code>--frame-line</code> edge','Same']])
  )
 }
 function secAlerts(){
@@ -895,8 +987,8 @@ function secSettings(){
   tbl(['Part','Spec'],[['Group heading','<code>.pgh</code>: 11px caps, muted'],['Group','<code>.pgrp</code>: one card, rows divided by hairlines'],['Row','<code>button.prw</code>: label on the left (38%), value on the right in bold, chevron. On a phone the label sits above the value. An empty value shows "Add" in green'],['Read-only row','Plain <code>div.prw</code>, no chevron (phone number, the sign-in)'],['Edit dialog','<code>.modal</code>: title "Edit &lt;field&gt;" or "Add &lt;field&gt;", one line on why we ask, the field with its error message, then Cancel and Save. Esc and the dimmed background cancel'],['Nudge','When details are missing, a warning banner at the top: "Add your email address · One detail left", with an Add link that opens the same dialog']]))
 }
 function buildSystem(){
-  var T=[['--bg','Page background'],['--surface','Cards, dialogs'],['--surface2','Quiet fills'],['--line','Borders'],['--fg','Text'],['--muted','Secondary text'],['--leaf','Primary action'],['--leaf-soft','Primary tint'],['--leaf-ink','Primary text'],['--sun','Warning'],['--sun-soft','Warning tint'],['--sky','Info, water'],['--rose','Danger'],['--rose-soft','Danger tint'],['--sky-soft','Info tint'],['--on-leaf','Text on green, red'],['--on-sun','Text on amber'],['--clay','Land colour'],['--ember','Land colour'],['--grape','Land colour, spend'],['--dim','Dim behind a menu'],['--dim-strong','Dim behind a dialog']];
-  var NAV=[['Foundations',null],['Colour','ds-colour'],['Type','ds-type'],['Spacing scale','ds-space'],['Corner radius','ds-radius'],['Shadow levels','ds-shadow'],['Layers','ds-layers'],['Breakpoints','ds-bp'],['Motion','ds-motion'],['Icons','ds-icons'],['Brand','ds-brand'],['Formats','ds-formats'],['Components',null],['Buttons and badges','ds-btn'],['Cards and tiles','ds-cards'],['Row actions menu','ds-menu'],['Detail page','ds-detail'],['Activity row','ds-actrow'],['Activity detail','ds-actdetail'],['Activity types and statuses','ds-astatus'],['Progress and stepper','ds-progress'],['Floating buttons','ds-fab'],['Navigation','ds-nav-sec'],['Alerts and prompts','ds-alerts'],['Banners','ds-banner'],['System states','ds-states'],['Form fields','ds-form'],['Filter bar','ds-filter'],['Settings rows','ds-settings'],['Toasts','ds-toast'],['List rows','ds-rows'],['Confirmation popups','ds-dlg']];
+  var T=[['--bg','Page background'],['--surface','Cards, dialogs'],['--surface2','Quiet fills'],['--line','Borders'],['--fg','Text'],['--muted','Secondary text'],['--leaf','Primary action'],['--leaf-soft','Primary tint'],['--leaf-ink','Primary text'],['--sun','Warning'],['--sun-soft','Warning tint'],['--sky','Info, water'],['--rose','Danger'],['--rose-soft','Danger tint'],['--sky-soft','Info tint'],['--on-leaf','Text on green, red'],['--on-sun','Text on amber'],['--clay','Land colour'],['--ember','Land colour'],['--grape','Land colour, spend'],['--frame','App frame: sidebar, phone header'],['--on-frame','Text on the frame'],['--act-bg','Current sidebar item'],['--act-fg','Text on the current item'],['--dim','Dim behind a menu'],['--dim-strong','Dim behind a dialog']];
+  var NAV=[['Foundations',null],['Colour','ds-colour'],['Type','ds-type'],['Spacing scale','ds-space'],['Corner radius','ds-radius'],['Shadow levels','ds-shadow'],['Layers','ds-layers'],['Breakpoints','ds-bp'],['Motion','ds-motion'],['Icons','ds-icons'],['Brand','ds-brand'],['Formats','ds-formats'],['Components',null],['Buttons and badges','ds-btn'],['Cards and tiles','ds-cards'],['Row actions menu','ds-menu'],['Detail page','ds-detail'],['Activity row','ds-actrow'],['Activity detail','ds-actdetail'],['Activity types and statuses','ds-astatus'],['Progress and stepper','ds-progress'],['Add button and menu','ds-fab'],['App shell and navigation','ds-nav-sec'],['Alerts and prompts','ds-alerts'],['Banners','ds-banner'],['System states','ds-states'],['Form fields','ds-form'],['Filter bar','ds-filter'],['Settings rows','ds-settings'],['Toasts','ds-toast'],['List rows','ds-rows'],['Confirmation popups','ds-dlg']];
   var h='<div class="ds"><nav class="ds-nav" aria-label="Design system sections">'+NAV.map(function(n){return n[1]?'<button type="button" data-goto="'+n[1]+'">'+n[0]+'</button>':'<small>'+n[0]+'</small>'}).join('')+'</nav><div class="ds-main">';
   h+='<section class="ds-sec" id="ds-colour"><h2>Colour</h2><p>Every colour is a token, defined for light and dark. Components use tokens only, so both themes stay consistent.</p><div class="ds-grid">'+T.map(function(t){return '<div class="sw"><i style="background:var('+t[0]+')"></i><div><b>'+t[0]+'</b><span>'+t[1]+'</span></div></div>'}).join('')+'</div></section>';
   h+='<section class="ds-sec" id="ds-type"><h2>Type</h2><p>Bricolage Grotesque for titles and key numbers, Figtree for everything else.</p><div class="ds-demo col ds-type"><div><small>Page title · 24</small><span style="font-family:var(--display);font-size:24px;font-weight:700">Good morning, Ram</span></div><div><small>Section title · 18</small><span style="font-family:var(--display);font-size:18px;font-weight:700">Season expenses</span></div><div><small>Card title · 16</small><span style="font-family:var(--display);font-size:16px;font-weight:700">Crop progress</span></div><div><small>Body · 14</small><span>Spray Tank Side before rain arrives on Saturday.</span></div><div><small>Caption · 12</small><span style="font-size:12px;color:var(--muted)">Tank Side · 1.6 ac · 6 days to harvest</span></div><div><small>Figures · tabular</small><span style="font-variant-numeric:tabular-nums;font-family:var(--display);font-size:20px;font-weight:700">₹1,24,500</span></div></div></section>';
