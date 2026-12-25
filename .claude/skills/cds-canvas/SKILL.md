@@ -10,6 +10,10 @@ description: Turn an approved HTML prototype into its own design canvas, with th
 The approved HTML prototype (one version, not the whole picker). If it is unclear which version
 was approved, ask. Do not redesign it: keep its layout, copy, colours and type.
 
+## Context
+
+Read `PRODUCT.md` first; it holds the users, languages and constraints.
+
 ## Steps
 
 1. Create a new canvas from the Design type, one per feature, titled with the feature name.
