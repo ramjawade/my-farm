@@ -41,8 +41,9 @@ the token check for the feature.
 - Steps 1 to 7 happen before the feature is built, with no PR. An issue can be logged early, but a
   feature with a design change is built only after its design is approved.
 - Prototypes and canvases are in English only. Languages are checked when the code is built.
-- Every design works on all platforms: mobile (390px), tablet (768px), laptop (1280px) and desktop (1920px). Take the widths from the design
-  system's breakpoints once they are set. Prototype, review and canvas cover all four.
+- Every design works on all platforms. Breakpoints: phone up to 767px, tablet 768 to 1023px, laptop 1024 to 1279px, desktop 1280px and up.
+  The sidebar starts at 1024px. Prototype, review and canvas cover all four, checked at 390, 768,
+  1024 and 1440px.
 - Changes asked at step 5 or 6b go back to step 3.
 - Claude can run `/prototype` itself with the confirmed brief; the user can also start it.
 - Impeccable commands run as `/impeccable <command>`; use only the ones the feature needs.
@@ -73,5 +74,4 @@ the token check for the feature.
 ## Open points
 
 - `DESIGN.md` (`document`) is not written yet; the design system page is the source of truth.
-- Desktop breakpoint: the design system says 768px, the app shell prototype says 992px.
 - Who the PM or tech designer is, and how they approve.

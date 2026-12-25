@@ -23,8 +23,8 @@ Read `PRODUCT.md` first; it holds the users, languages and constraints.
    default, empty, loading, error, success, disabled, long text, offline, and the four widths:
    mobile, tablet, laptop and desktop. Add the feature's own steps; drop what cannot happen.
 3. In `project/canvas.json` add two pages: `final` ("Final") and `states` ("All states").
-4. Page `final`: the approved design, one artboard per width: mobile (390px), tablet (768px), laptop (1280px) and desktop (1920px),
-   or the design system's breakpoints once set.
+4. Page `final`: the approved design, one artboard per width: 390, 768, 1024 and 1440px
+   (phone up to 767px, tablet 768 to 1023px, laptop 1024 to 1279px, desktop 1280px and up).
 5. Page `states`: one artboard per confirmed state, each with a title naming the state. Put
    states in the order the user meets them.
 6. Build every artboard from the prototype's own CSS: copy its tokens, sizes and spacing, and
