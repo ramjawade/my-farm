@@ -19,7 +19,12 @@ assistant answers questions about the farmer's data and records sales.
 
 ## Positioning
 
-Open decision: not stated in the existing product documents.
+One record of the farmer's own farm, in their language: lands drawn on a map, with each crop,
+activity, expense and sale tied to them, so the farmer can see what a crop earned and whether it
+made a profit. Crop prices at the mandis they follow sit alongside, and an assistant answers from
+their own data and records sales.
+
+(Drafted from the product's specs; awaiting the owner's confirmation.)
 
 ## Operating Context
 
