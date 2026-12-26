@@ -1,7 +1,6 @@
 ---
 name: prototype
 description: Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.
-disable-model-invocation: true
 ---
 
 # Prototyping Variants
@@ -84,6 +83,10 @@ Close with where the picker is running (URL or file path) and the keys to flip.
 When the user picks: integrate that variant where it belongs, following the project's existing conventions (file layout, naming, token usage), then delete the prototype surface per Hard Rule 5. If the user instead wants another round, keep the harness and run Phase 3 again, diverging *around* the direction they gravitated to.
 
 **Completion criterion:** the winner renders and responds in its production location on the project's tokens, the project's checks pass, and the prototype surface is deleted (or kept on request) with nothing importing from it.
+
+## In the My Farm CDS workflow
+
+Inside CDS (step 2 of `cds:design`), use `cds:prototype` from the CDS plugin instead of this skill.
 
 ## Invocation Variants
 

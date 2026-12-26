@@ -1,0 +1,67 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T19:56:37Z"
+ },
+ "title": "MyFarm (App)",
+ "launch": {
+  "view": "canvas",
+  "page": "app"
+ },
+ "pages": [
+  {
+   "id": "app",
+   "name": "App"
+  },
+  {
+   "id": "index",
+   "name": "Index"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Desktop, 992 px and wider",
+   "page": "app",
+   "is_interactive": true
+  },
+  "Phone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone",
+   "page": "app",
+   "is_interactive": true
+  },
+  "Index.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 640,
+   "title": "Index",
+   "page": "index",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Phone.dc.html",
+  "Index.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "MyFarm (App)",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "app"
+  }
+ },
+ "designSystems": []
+}

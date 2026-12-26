@@ -1,0 +1,225 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T14:39:32Z"
+ },
+ "title": "MyFarm app shell",
+ "launch": {
+  "view": "canvas",
+  "page": "final"
+ },
+ "pages": [
+  {
+   "id": "final",
+   "name": "Final"
+  },
+  {
+   "id": "states",
+   "name": "All states"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Laptop and desktop, 1024 px and wider",
+   "page": "final",
+   "is_interactive": true
+  },
+  "final/Phone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone",
+   "page": "final",
+   "is_interactive": true
+  },
+  "states/01-default-desktop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "1 Default, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/01-default-phone.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 Default, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/02-section-phone.dc.html": {
+   "x": 1830,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 Section screen: Lands",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/03-more-phone.dc.html": {
+   "x": 2300,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 More list",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/03-more-weather-phone.dc.html": {
+   "x": 2770,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 Under More: Weather",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/04-profile-desktop.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 1280,
+   "h": 800,
+   "title": "4 Profile open, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/04-profile-phone.dc.html": {
+   "x": 1360,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "4 Profile open, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/05-add-menu-phone.dc.html": {
+   "x": 1830,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "5 Add menu open",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/06-one-action-phone.dc.html": {
+   "x": 2300,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "6 One action: Reports",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/07-action-done-phone.dc.html": {
+   "x": 2770,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "7 After an action",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/08-offline-desktop.dc.html": {
+   "x": 0,
+   "y": 1928,
+   "w": 1280,
+   "h": 800,
+   "title": "8 Offline, desktop, Log activity tapped",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/08-offline-phone.dc.html": {
+   "x": 1360,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "8 Offline, phone, menu open",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/09-long-name-desktop.dc.html": {
+   "x": 1830,
+   "y": 1928,
+   "w": 1280,
+   "h": 800,
+   "title": "9 Long name",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/10-dark-desktop.dc.html": {
+   "x": 0,
+   "y": 2892,
+   "w": 1280,
+   "h": 800,
+   "title": "10 Dark theme, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/10-dark-phone.dc.html": {
+   "x": 1360,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "10 Dark theme, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/11-focus-desktop.dc.html": {
+   "x": 1830,
+   "y": 2892,
+   "w": 1280,
+   "h": 800,
+   "title": "11 Keyboard focus",
+   "page": "states",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "final/Phone.dc.html",
+  "states/01-default-desktop.dc.html",
+  "states/01-default-phone.dc.html",
+  "states/02-section-phone.dc.html",
+  "states/03-more-phone.dc.html",
+  "states/03-more-weather-phone.dc.html",
+  "states/04-profile-desktop.dc.html",
+  "states/04-profile-phone.dc.html",
+  "states/05-add-menu-phone.dc.html",
+  "states/06-one-action-phone.dc.html",
+  "states/07-action-done-phone.dc.html",
+  "states/08-offline-desktop.dc.html",
+  "states/08-offline-phone.dc.html",
+  "states/09-long-name-desktop.dc.html",
+  "states/10-dark-desktop.dc.html",
+  "states/10-dark-phone.dc.html",
+  "states/11-focus-desktop.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "MyFarm app shell: Bold, approved",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "final"
+  },
+  "t2": {
+   "x": 0,
+   "y": -260,
+   "text": "All states, in the order a farmer meets them",
+   "kind": "title1",
+   "maxW": 4200,
+   "page": "states"
+  }
+ },
+ "designSystems": []
+}
