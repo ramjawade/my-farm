@@ -26,7 +26,9 @@ never `ease-in`), UI motion under 300ms (sheets, drawers and toasts excepted), c
 
 ## Hard rules
 
-1. **HTML only, never PNG.** No app code, ever. Everything lives in `design/prototypes/<feature>/`.
+1. **HTML only, never PNG.** No app code, ever. Everything lives in `dist/prototypes/<feature>/`.
+   `dist/` is git-ignored: prototypes are never committed. In a cloud session, where the repo
+   clone doesn't last, keep the same path in the shared project folder (`dist/prototypes/<feature>/`).
 2. **English only.** Languages are checked when the code is built.
 3. **The brief's scope is locked.** Build only what the confirmed brief lists as in scope. Anything
    extra you think of goes in a short "Flagged, not added" list for the user; it is never built in.
@@ -62,7 +64,7 @@ copy, replace one.
 
 ### 4. Build the picker harness
 
-A single self-contained HTML file, `design/prototypes/<feature>/index.html` (inline CSS and JS),
+A single self-contained HTML file, `dist/prototypes/<feature>/index.html` (inline CSS and JS),
 that shows one version at a time, full size, in realistic context, plus the width switch. Switching
 is instant, with no animation.
 
@@ -89,7 +91,7 @@ which version, or what to combine, remove or add.
 - **Combine, remove or add** as asked, rebuild in the same picker, re-run step 5, show again.
 - `riff <version>`: a new round that diverges around that version's direction.
 - **On approval** (`keep <version>`): save that version alone as
-  `design/prototypes/<feature>/<version>.html`, keep the picker, and hand back to `cds:design`
+  `dist/prototypes/<feature>/<version>.html`, keep the picker, and hand back to `cds:design`
   step 3 (Refine). Never integrate it into app code.
 
 ## Tone

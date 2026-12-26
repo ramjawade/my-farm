@@ -7,7 +7,8 @@ description: Turn an approved HTML prototype into its own design canvas, with th
 
 ## Input
 
-The approved HTML prototype (one version, not the whole picker), from `design/prototypes/<feature>/`,
+The approved HTML prototype (one version, not the whole picker), from `dist/prototypes/<feature>/`
+(older ones: `design/prototypes/<feature>/`),
 after CDS step 4 review and step 5 technical approval. If it is unclear which version
 was approved, ask. Do not redesign it: keep its layout, copy, colours and type.
 

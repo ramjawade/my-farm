@@ -28,7 +28,8 @@ Designs are HTML, never PNG. Use the UI design system in `design/prototype/myfar
 
 - **New feature or redesign:** step 0, then step 1.
 - **Change to an approved feature** (it is already on "MyFarm (App)"): skip steps 1 and 2. Start
-  at step 3 from the approved prototype in `design/prototypes/<feature>/`, then step 4 review,
+  at step 3 from the approved prototype in `dist/prototypes/<feature>/` (or, for one approved
+  before Dec 26, `design/prototypes/<feature>/`), then step 4 review,
   step 5 approval, step 6 updating the feature's existing canvas (never a new one), step 6b and
   step 7, where the App page and the Index row's approved date are updated. Confirm the change in
   one line before step 3, and lock its scope the same way as a brief.
@@ -104,8 +105,11 @@ later steps is flagged to the user in one line, never added. A scope change goes
 - Claude can run `cds:prototype` itself with the confirmed brief; the user can also start it.
 - Impeccable commands run as `/impeccable <command>`; use only the ones the feature needs, and say
   which were skipped.
-- Repo folders: `design/prototypes/<feature>/` for the prototype, `design/<feature>/` for a feature
+- Repo folders: `dist/prototypes/<feature>/` for the prototype, `design/<feature>/` for a feature
   canvas copy, `design/app/` for the app canvas.
+- Prototypes (the HTML demos) are never committed: they live in `dist/prototypes/<feature>/`, and
+  `dist/` is git-ignored. In a cloud session keep them at the same path in the shared project
+  folder. Prototypes already committed before Dec 26 stay where they are (Yash, Dec 26).
 - No app code before step 8.
 - Every improvement to this flow goes into the CDS document, then into these skill files, never
   onto a canvas.
