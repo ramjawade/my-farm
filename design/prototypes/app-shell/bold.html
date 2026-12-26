@@ -107,7 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .who{display:flex;gap:10px;align-items:center;border:0;border-top:1px solid var(--frame-line);background:none;text-align:left;width:100%;margin-top:auto;padding:12px 8px 4px;color:var(--on-frame);border-radius:0}
 .who:hover b{text-decoration:underline;text-underline-offset:3px}
 .who>span:last-child{min-width:0}
-.who b,.who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who b,.who small{overflow-wrap:anywhere}
 .who b{display:block;font-weight:600;font-size:0.875rem}
 .who small{display:block;color:var(--on-frame-2);font-size:0.75rem}
 .who[aria-current="page"]{background:var(--act-bg);color:var(--act-fg);border-radius:10px;border-top-color:transparent}
@@ -153,7 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fabx{height:52px;border-radius:var(--r-pill);padding:0 20px 0 16px;gap:6px;font-weight:700;font-size:0.9375rem}
 .fab.mini{width:44px;height:44px;border-radius:50%}
 .scrim{position:absolute;inset:0;background:var(--dim);z-index:7;cursor:default}
-.dial{position:absolute;right:16px;bottom:94px;z-index:8;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:12px}
+.dial{position:absolute;right:10px;bottom:88px;z-index:8;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:12px;padding:6px;max-height:calc(100% - 150px);overflow-y:auto;overscroll-behavior:contain}
 .dact{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;min-height:48px;color:inherit;animation:dpop .16s cubic-bezier(.23,1,.32,1) both;transform-origin:right center}
 .dact .fab.mini{display:grid;place-items:center}
 .dact:focus-visible{outline:none}
@@ -184,15 +184,37 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Messages shown next to what was tapped */
 .haspop{position:relative}
 .pop{position:absolute;top:calc(100% + 6px);z-index:var(--z-toast);background:var(--fg);color:var(--bg);font-size:.8125rem;font-weight:600;padding:var(--s-2) 10px;border-radius:var(--r-sm);white-space:nowrap;box-shadow:var(--shadow-1)}
+/* Four widths (Dec 26): phone up to 767 px, tablet 768 to 1023 px, laptop 1024 to 1279 px, desktop 1280 px and up */
+.mmain{container-type:inline-size;container-name:mshell}
+@media (min-width:768px){#stage.bare .mgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+@container mshell (min-width:700px){#stage:not(.bare) .mgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.mpad{max-width:1320px;margin:0 auto}
+/* Harness: one device at a time, not part of the design */
+.devc{display:flex;flex-direction:column;align-items:center}
+.fwrap{position:relative;margin:0 auto}
+.fwrap>.desk,.fwrap>.phone{position:absolute;top:0;left:0;transform-origin:top left}
+.ph-ctl .grp{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);padding:2px}
+.ph-ctl .grp button{border:0;background:none}
+#stage.bare{max-width:none;padding:0}
+#stage.bare .cap{padding:0 12px}
+#stage.bare .devc{align-items:stretch}
+#stage.bare .fwrap{margin:0}
+#stage.bare .phone{padding:0;border-radius:0;box-shadow:none;background:none}
+#stage.bare .scr{border-radius:0}
+#stage.bare .status{display:none}
+#stage.bare .desk{border-radius:0;box-shadow:none}
+#stage.bare .desk .chrome{display:none}
+.mtop h1.greet{white-space:normal}
 </style>
 </head>
 <body>
 <header class="ph-top">
   <div>
     <h1>MyFarm app shell: Bold, refined</h1>
-    <p>The chosen Bold frame after refine, critique, audit, harden and adapt. Screen content is a stand-in. Try the sections, the profile and the Add button, then try offline and the theme.</p>
+    <p>The chosen Bold frame at the four agreed widths. It follows this window's width, or pick Mobile, Tablet, Laptop or Desktop. Screen content is a stand-in. Try the sections, the profile and the Add button, then try offline and the theme.</p>
   </div>
   <div class="ph-ctl">
+    <span class="grp" role="group" aria-label="Device"><button type="button" data-dev="auto" aria-pressed="true">This window</button><button type="button" data-dev="phone" aria-pressed="false">Mobile</button><button type="button" data-dev="tablet" aria-pressed="false">Tablet</button><button type="button" data-dev="laptop" aria-pressed="false">Laptop</button><button type="button" data-dev="desktop" aria-pressed="false">Desktop</button></span>
     <button type="button" id="off" aria-pressed="false">Offline</button>
     <button type="button" id="theme">Theme: system</button>
   </div>
@@ -294,7 +316,7 @@ function desk(){
 function mtop(inert){
  const av='<button class="avatar" type="button" data-m="profile" aria-label="'+t('openProfile')+'"'+(S.m==='profile'?' aria-current="page"':'')+'><span>'+ME.name.charAt(0)+'</span></button>';
  if(S.m==='home')return '<header class="mtop"'+inert+'><div><h1 class="greet">'+t('greet')+'</h1><small>'+ME.village+' · '+ME.area+'</small></div>'+av+'</header>';
- const back=(inMore(S.m)&&S.m!=='more')?'<button class="back" type="button" data-m="more" aria-label="'+t('more')+'">'+ic('chev',18)+'</button>':'';
+ const bk=(S.m==='profile'&&S.mFrom)?S.mFrom:'more';const back=(inMore(S.m)&&S.m!=='more')?'<button class="back" type="button" data-m="'+bk+'" aria-label="'+t(bk)+'">'+ic('chev',18)+'</button>':'';
  return '<header class="mtop"'+inert+'>'+back+'<h1>'+t(S.m)+'</h1>'+av+'</header>';
 }
 function row(a,i){
@@ -309,16 +331,17 @@ function quick(){
  const o=S.open;
  const main='<button class="fab fabx" id="m-fab" type="button" data-toggle aria-expanded="'+o+'" aria-controls="m-dial">'+ic(o?'x':'plus',20)+(o?t('close'):t('add'))+'</button>';
  return (o?'<div class="scrim" data-close aria-hidden="true"></div>':'')+'<div class="dial" id="m-dial"'+(o?' role="group" aria-label="'+t('add')+'"':'')+'>'+main+
-  (o?acts.map(row).join('')+(S.off?'<p class="dnote" id="m-dnote">'+ic('warn',16)+'<span>'+(S.dmsg||'You are offline. Adding needs a connection.')+'</span></p>':''):'')+'</div>';
+  (o&&S.off?'<p class="dnote" id="m-dnote">'+ic('warn',16)+'<span>'+(S.dmsg||'You are offline. Adding needs a connection.')+'</span></p>':'')+(o?acts.map(row).join(''):'')+'</div>';
 }
 function phone(){
  const inert=S.open?' inert':'';
  return '<div class="phone"><div class="scr"><a class="skip" href="#m-main">'+t('skip')+'</a><div class="status"'+inert+'><span>9:41</span><span>4G</span></div>'+mtop(inert)+(S.off?'<div'+inert+'>'+offline()+'</div>':'')+
   '<main class="mmain" id="m-main" tabindex="-1" aria-label="'+t(S.m)+'"'+inert+'>'+content(S.m,true)+'</main>'+
-  quick()+'<nav class="tabs" aria-label="'+t('tabs')+'"'+inert+'>'+PHONE.map(n=>'<button class="nav" type="button" data-m="'+n[0]+'"'+((n[0]==='more'?inMore(S.m):S.m===n[0])?' aria-current="page"':'')+'>'+ic(n[1],24)+'<span>'+t(n[0])+'</span></button>').join('')+'</nav>'+
+  quick()+'<nav class="tabs" aria-label="'+t('tabs')+'"'+inert+'>'+PHONE.map(n=>'<button class="nav" type="button" data-m="'+n[0]+'"'+((n[0]==='more'?(inMore(S.m)&&!(S.m==='profile'&&S.mFrom)):S.m===n[0])?' aria-current="page"':'')+'>'+ic(n[1],24)+'<span>'+t(n[0])+'</span></button>').join('')+'</nav>'+
   (S.mtoast?'<div class="toast mtoast" aria-hidden="true">'+S.mtoast+'</div>':'')+'</div></div>';
 }
 const stage=document.getElementById('stage');
+document.addEventListener('click',e=>{const x=e.target.closest('[data-dev]');if(!x)return;S.dev=x.dataset.dev;document.querySelectorAll('[data-dev]').forEach(y=>y.setAttribute('aria-pressed',y===x));render()});
 // Keep focus on the same control across re-renders
 function keyOf(el){
  if(!el||!stage.contains(el))return null;
@@ -329,15 +352,20 @@ function keyOf(el){
 }
 function render(){
  const keep=S.focus||keyOf(document.activeElement);S.focus=null;
- const view=S.d+'|'+S.m,oldSc=[...stage.querySelectorAll('.mmain,.main')].map(e=>e.scrollTop),sameView=stage.dataset.view===view,wy=window.scrollY;stage.dataset.view=view;
- stage.innerHTML='<div class="pair" lang="'+S.lang+'"><div class="dcol"><p class="cap">Laptop and desktop, 1024 px and wider (sidebar)</p><div class="dwrap">'+desk()+'</div></div><div class="mcol"><p class="cap">Phone, up to 767 px</p>'+phone()+'</div><span id="why-off" class="vh">You are offline. This needs a connection.</span></div>';
+ const view=S.dev+'|'+S.d+'|'+S.m,oldSc=[...stage.querySelectorAll('.mmain,.main')].map(e=>e.scrollTop),sameView=stage.dataset.view===view,wy=window.scrollY;stage.dataset.view=view;
+ stage.classList.toggle('bare',S.dev==='auto');const DV=S.dev==='auto'?autoDev():DEV[S.dev];S.band=bandOf();
+ stage.innerHTML='<div class="devc" lang="'+S.lang+'"><p class="cap">'+DV.lab+'</p><div class="fwrap" data-w="'+DV.w+'" data-h="'+DV.h+'">'+(DV.desk?desk():phone())+'</div><span id="why-off" class="vh">You are offline. This needs a connection.</span></div>';
  fit();
  if(sameView)stage.querySelectorAll('.mmain,.main').forEach((e,i)=>{if(oldSc[i]!=null)e.scrollTop=oldSc[i]});if(window.scrollY!==wy)window.scrollTo(0,wy);
  if(keep){const el=stage.querySelector(keep);if(el)el.focus({preventScroll:true})}
- if(S.pop){const el=stage.querySelector(S.pop.sel);if(el){el.parentElement.classList.add('haspop');el.insertAdjacentHTML('afterend','<span class="pop">'+S.pop.text+'</span>');el.nextElementSibling.style.left=el.offsetLeft+'px'}}
+ if(S.pop){const el=stage.querySelector(S.pop.sel);if(el){el.parentElement.classList.add('haspop');el.insertAdjacentHTML('afterend','<span class="pop">'+S.pop.text+'</span>');const pe=el.nextElementSibling;pe.style.left=el.offsetLeft+'px';if(el.offsetLeft+pe.offsetWidth>el.parentElement.clientWidth)pe.style.left=Math.max(0,el.offsetLeft+el.offsetWidth-pe.offsetWidth)+'px'}}
 }
 let pt;function pop(sel,text){S.pop={sel:sel,text:text};clearTimeout(pt);pt=setTimeout(()=>{S.pop=null;render()},2600)}
-function fit(){const w=stage.querySelector('.dwrap');if(!w)return;const s=Math.min(1,w.clientWidth/1040);w.style.height=(680*s)+'px';w.querySelector('.desk').style.transform='scale('+s+')'}
+function bandOf(){const iw=window.innerWidth;return iw<768?'phone':iw<1024?'tablet':iw<1280?'laptop':'desktop'}
+function autoDev(){const iw=window.innerWidth,w=document.documentElement.clientWidth||iw,b=bandOf();return {lab:'This window, '+iw+' px: '+b+' layout'+(iw>=1024?' with the sidebar.':' with header and bottom tabs.'),w:w,h:Math.max(560,window.innerHeight-(stage.getBoundingClientRect().top+window.scrollY)-30),desk:iw>=1024}}
+const DEV={phone:{lab:'Mobile, 390 px (phone: up to 767 px). Header and bottom tabs, one column.',w:414,h:844},tablet:{lab:'Tablet, 768 px (768 to 1023 px). Header and bottom tabs, wider grid.',w:792,h:1060},laptop:{lab:'Laptop, 1024 px (1024 to 1279 px). Sidebar starts here.',w:1024,h:720,desk:1},desktop:{lab:'Desktop, 1440 px (1280 px and up). Sidebar, content capped at 1320 px.',w:1440,h:900,desk:1}};S.dev='auto';
+let rt;window.addEventListener('resize',()=>{if(S.dev!=='auto')return;clearTimeout(rt);rt=setTimeout(()=>{if(bandOf()!==S.band){const nd=window.innerWidth>=1024,od=S.band==='laptop'||S.band==='desktop';if(nd&&!od)S.d=(NAV.some(n=>n[0]===S.m)||S.m==='profile')?S.m:'home';if(!nd&&od){S.m=S.d;S.mFrom=null;S.open=false}render()}else{const c=stage.querySelector('.cap');if(c)c.textContent=autoDev().lab}},120)});
+function fit(){const w=stage.querySelector('.fwrap');if(!w)return;const bare=stage.classList.contains('bare');let W=+w.dataset.w,H=+w.dataset.h;if(bare){const a=autoDev();W=a.w;H=a.h}const s=bare?1:Math.min(1,(stage.clientWidth-40)/W);w.style.width=(W*s)+'px';w.style.height=(H*s)+'px';const f=w.firstElementChild;f.style.width=W+'px';f.style.height=H+'px';f.style.transform='scale('+s+')'}
 let tt,mt;
 function toast(where,msg){
  say(msg);
@@ -347,12 +375,12 @@ function toast(where,msg){
 stage.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-close]');if(!b)return;
  if(b.dataset.d){S.d=b.dataset.d;S.focus='[data-d="'+b.dataset.d+'"]'}
- else if(b.dataset.m){S.m=b.dataset.m;S.open=false;S.focus='[data-m="'+b.dataset.m+'"]'}
- else if(b.hasAttribute('data-toggle')){S.open=!S.open;S.focus=S.open?'#m-dial .dact':'#m-fab';S.dmsg=null;S.pop=null;S.mtoast=null;say(S.open?(S.off?'You are offline. Adding needs a connection.':''):t('add'))}
+ else if(b.dataset.m){S.mFrom=(b.classList.contains('avatar')&&b.dataset.m!==S.m)?S.m:(b.classList.contains('back')?null:(b.dataset.m==='profile'?S.mFrom:null));S.m=b.dataset.m;S.open=false;S.focus='[data-m="'+b.dataset.m+'"]'}
+ else if(b.hasAttribute('data-toggle')){S.open=!S.open;S.focus=S.open?'#m-dial .dact':'#m-fab';S.dmsg=null;S.pop=null;S.mtoast=null}
  else if(b.hasAttribute('data-close')){S.open=false;S.focus='#m-fab'}
  else if(b.dataset.act){
   const a=b.dataset.act,w=b.dataset.where;
-  if(blocked(a)){const m=t(a)+' isn\u2019t available offline';say(m);if(w==='d')pop('[data-act="'+a+'"][data-where="d"]',m);else S.dmsg=m;render();return}
+  if(blocked(a)){const m=t(a)+' isn\u2019t available offline';if(w==='m'&&!S.open){toast('m',m);render();return}say(m);if(w==='d')pop('[data-act="'+a+'"][data-where="d"]',m);else S.dmsg=m;render();return}
   S.open=false;if(w==='m')S.focus='#m-fab';toast(w,t(a)+(T[S.lang].opens||T.en.opens));
  }
  render();
@@ -361,7 +389,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.open){S.open=fals
 document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!S.open)return;const d=document.getElementById('m-dial');if(!d)return;const f=[...d.querySelectorAll('button')];if(!f.length)return;const i=f.indexOf(document.activeElement);e.preventDefault();const n=e.shiftKey?(i<=0?f.length-1:i-1):(i<0||i===f.length-1?0:i+1);f[n].focus()});
 window.addEventListener('resize',fit);
 const offB=document.getElementById('off'),thB=document.getElementById('theme');
-offB.addEventListener('click',()=>{S.off=!S.off;offB.setAttribute('aria-pressed',S.off);say(S.off?t('offT'):'');render()});
+offB.addEventListener('click',()=>{S.off=!S.off;S.pop=null;S.dmsg=null;S.mtoast=null;S.toast=null;offB.setAttribute('aria-pressed',S.off);say(S.off?t('offT'):'');render()});
 const themes=['system','light','dark'];let ti=0;
 thB.addEventListener('click',()=>{ti=(ti+1)%3;const v=themes[ti];if(v==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);thB.textContent='Theme: '+v});
 render();

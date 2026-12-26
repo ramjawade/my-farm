@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-25T19:45:02Z"
+  "at": "2026-12-26T14:39:32Z"
  },
  "title": "MyFarm app shell",
  "launch": {
@@ -25,7 +25,7 @@
    "y": 0,
    "w": 1280,
    "h": 800,
-   "title": "Desktop, 992 px and wider",
+   "title": "Laptop and desktop, 1024 px and wider",
    "page": "final",
    "is_interactive": true
   },
@@ -133,7 +133,7 @@
    "y": 1928,
    "w": 1280,
    "h": 800,
-   "title": "8 Offline, desktop",
+   "title": "8 Offline, desktop, Log activity tapped",
    "page": "states",
    "is_interactive": true
   },
