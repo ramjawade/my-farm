@@ -47,14 +47,14 @@
     ]
   },
   "extraKnownMarketplaces": {
-    "my-farm": {
+    "cds": {
       "source": {
-        "source": "directory",
-        "path": "."
+        "source": "github",
+        "repo": "ramjawade/cds"
       }
     }
   },
   "enabledPlugins": {
-    "cds@my-farm": true
+    "cds@cds": true
   }
 }
