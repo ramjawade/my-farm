@@ -86,15 +86,7 @@ When the user picks: integrate that variant where it belongs, following the proj
 
 ## In the My Farm CDS workflow
 
-When this skill runs as step 2 of `cds:design`:
-
-- Build in English only.
-- Every version works on phone, tablet, laptop and desktop (phone up to 767px, tablet 768 to 1023px, laptop 1024 to 1279px, desktop 1280px and up).
-  The harness switches between 390, 768, 1024 and 1440px, one width at a time at full size.
-- On the pick, do not integrate into app code and do not delete the prototype: refine, review and
-  the canvas build on it. Keep the chosen version as its own HTML file next to the picker.
-- Verify in a real browser at each width (see `cds:setup`). If none runs, say so instead of skipping
-  the check.
+Inside CDS (step 2 of `cds:design`), use `cds:prototype` from the CDS plugin instead of this skill.
 
 ## Invocation Variants
 
