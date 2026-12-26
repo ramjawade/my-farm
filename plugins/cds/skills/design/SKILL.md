@@ -19,7 +19,7 @@ Designs are HTML, never PNG. Use the UI design system in `design/prototype/myfar
 | 3 | Refine, in HTML | `layout`, `typeset`, `colorize`, `clarify`, `animate`, `onboard` | Detailed design with every state built | User confirms the state list |
 | 4 | Review, in a browser | `detect`, `measure`, `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states, findings fixed in the same step, scores | Browser check passes and no state is missing |
 | 5 | Technical approval | PM or tech designer | Approved design and technical design | Their approval |
-| 6 | Move to canvas | `cds:canvas` | Feature canvas. Page 1: final, one artboard per width. Page 2: all states | - |
+| 6 | Move to canvas | `cds:canvas` | Feature canvas. Page 1: final, the four sizes in one row. Page 2: all states, one row per state | - |
 | 6b | Check the canvas | Browser, side by side with the prototype | Canvas matches the prototype | User approves the canvas |
 | 7 | Main app canvas | `extract`, `document` | Feature added to "MyFarm (App)"; design system updated | - |
 | 8 | Build | Repo pipeline in `CLAUDE.md` | Issue, plan, code, PR | User approves plan, then merges |
