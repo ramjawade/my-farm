@@ -13,20 +13,22 @@ the user asks.
 
 ## 1. Design system
 
-First ask: **do you have a design system?** Look in the repo too (a design system page, CSS
+First ask: **do you have a design system?** Look in the repo too (design system pages, CSS
 variables, a theme file, Tailwind config) and say what you found. Then follow one path:
 
-- **None:** copy [template/design-system.html](template/design-system.html) into the repo (suggest
-  `design/design-system.html`). Ask for the app name, the main colour (`--brand`) and the font
-  (`--font`), one at a time, and set them, plus the name in the title, heading and sidebar. The
-  template sizes everything in `rem` on the 16px browser default; keep it that way. Check
-  text contrast is at least 4.5:1 in light and dark. Check it in a browser at every width, then
-  show it and wait for approval. `source`: `template`.
-- **An HTML page:** use it as it is and record its path. `source`: `page`.
-- **Only in code:** build the page from the CSS or theme values, using the template's layout.
+- **None:** copy the three files in [template/](template/) into the repo (suggest
+  `design/design-system/`): [foundations.html](template/foundations.html),
+  [components.html](template/components.html) and the shared [system.css](template/system.css).
+  Ask for the app name, the main colour (`--brand`) and the font (`--font`), one at a time. Set the
+  colour and font in `system.css` and the name in both pages' title and sidebar. The template sizes
+  everything in `rem` on the 16px browser default; keep it that way. Check text contrast is at least
+  4.5:1 in light and dark. Check both pages in a browser at every width, then show them and wait for
+  approval. `source`: `template`.
+- **HTML pages:** use them as they are and record their paths. `source`: `page`.
+- **Only in code:** build the pages from the CSS or theme values, using the template's layout.
   Invent nothing; list what is missing and ask. Show it and wait for approval. The code stays the
   source. `source`: `code`.
-- **Somewhere else** (Figma, a website): build the page from what the user shares or exports, list
+- **Somewhere else** (Figma, a website): build the pages from what the user shares or exports, list
   the gaps, show it and wait for approval. `source`: `external`.
 
 ## 2. Config file
@@ -37,7 +39,10 @@ about what is missing. Mark nothing as decided that the user did not say.
 ```json
 {
   "appName": "Acme",
-  "designSystem": { "page": "design/design-system.html", "source": "template" },
+  "designSystem": {
+    "pages": ["design/design-system/foundations.html", "design/design-system/components.html"],
+    "source": "template"
+  },
   "productNotes": "PRODUCT.md",
   "productSources": ["README.md"],
   "folders": {
@@ -63,7 +68,7 @@ about what is missing. Mark nothing as decided that the user did not say.
 ```
 
 - `breakpoints`: the values above are the CDS default. Use the project's own if it has them, and
-  update the template page to match. A breakpoint runs up to the next one's `min`.
+  update the template pages to match. A breakpoint runs up to the next one's `min`.
 - `approver`: who does technical approval (CDS step 5) and how. `null` skips the step.
 - `notes`: project rules that every CDS skill must follow.
 
@@ -76,7 +81,7 @@ Add the prototype folder to `.gitignore` if git does not ignore it yet.
 Run Impeccable's `init` flow (`/impeccable init`) only when the product notes file is missing. Fill
 it from `productSources`. Ask only about a gap that blocks the work, and mark anything unknown as
 an open decision. Emil's skills have no setup step; hold every Impeccable and Emil skill to the
-product notes and the design system page.
+product notes and the design system pages.
 
 ## 5. Browser
 
@@ -88,7 +93,7 @@ for the Impeccable CLI. Say plainly if no browser works.
 ## 6. Token check, before any demo
 
 Compare the breakpoints, colours, spacing, radii and type that the feature's prototype or existing
-design uses with the design system page. With `source` `code`, also compare the page with the code.
+design uses with the design system pages. With `source` `code`, also compare the pages with the code.
 List every difference (for example a sidebar that starts at 992px where the config says 1024px)
 and ask which is right. Start no demo while a difference is open.
 

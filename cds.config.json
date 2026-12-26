@@ -1,6 +1,6 @@
 {
   "appName": "MyFarm",
-  "designSystem": { "page": "design/prototype/myfarm-design-system.html", "source": "page" },
+  "designSystem": { "pages": ["design/prototype/myfarm-design-system.html"], "source": "page" },
   "productNotes": "PRODUCT.md",
   "productSources": ["ROADMAP.md", "README.md", "openspec/"],
   "folders": {

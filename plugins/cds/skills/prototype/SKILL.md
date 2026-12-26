@@ -38,7 +38,7 @@ never `ease-in`), UI motion under 300ms (sheets, drawers and toasts excepted), c
 4. **Every breakpoint.** Every version works at each breakpoint in the config, with the sidebar from
    `sidebarFrom`. The harness switches between the `check` widths, one at a time at full size.
 5. **Versions diverge on a named axis** (layout, density, personality, motion, interaction model).
-   Sharing the design system's tokens is not convergence: every version uses the design system page.
+   Sharing the design system's tokens is not convergence: every version uses the design system pages.
 6. **Every version fully works.** Real interactions, realistic content as `sampleContent`
    describes. No lorem ipsum, no dead buttons.
 7. **The picker is chrome.** Copy [PICKER.md](PICKER.md) verbatim; it never takes the app's look.
@@ -53,7 +53,7 @@ request spans more than the brief, narrow it, say why, and offer the rest as a f
 
 ### 2. Recon
 
-Read the product notes, the design system page and any earlier prototype of the feature. Note tokens,
+Read the product notes, the design system pages and any earlier prototype of the feature. Note tokens,
 breakpoints and where the piece sits (background, neighbours, navigation around it). If `cds:setup`
 listed an open token difference, stop and ask about it first.
 

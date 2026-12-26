@@ -11,7 +11,7 @@ Read `cds.config.json` at the repo root first; if it is missing, run `cds:setup`
 paths, breakpoints, themes, design language, approver and project rules (`notes`) all come from it.
 
 Run one step at a time. Ask one question at a time. Stop at every gate and wait for the user.
-Designs are HTML, never PNG. Use the design system page named in the config.
+Designs are HTML, never PNG. Use the design system pages named in the config.
 
 | # | Step | Tool | Output | Gate |
 |---|---|---|---|---|
@@ -102,8 +102,8 @@ later steps is flagged to the user in one line, never added. A scope change goes
   canvas and its folder in the repo.
 - A feature is added only after its canvas is approved and checked against its prototype (6b).
 - Then `extract`: add the feature's reusable parts and tokens to
-  the design system page, replacing any section the feature changes. With `source` `page`, ask
-  before writing into the page. With `source` `code`, list the new values; step 8 adds them to the
+  the design system pages, replacing any section the feature changes. With `source` `page`, ask
+  before writing into the pages. With `source` `code`, list the new values; step 8 adds them to the
   code.
 
 ## Rules

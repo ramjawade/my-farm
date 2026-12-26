@@ -46,7 +46,7 @@ they hold the users, languages and constraints.
 8. Make it playable: give every artboard `"is_interactive": true`, and link each button, tab and
    menu row that has a target artboard with `<a href="/path.dc.html">`. Say which controls have no
    target.
-9. Use the config's `language` only, and the tokens on the design system page.
+9. Use the config's `language` only, and the tokens on the design system pages.
 10. Check it against the prototype in a browser (CDS step 6b): render each artboard and the same
    state of the prototype, compare text, sizes, colours and positions side by side at every drawn width, and fix every
    difference on the canvas. List what was fixed.
