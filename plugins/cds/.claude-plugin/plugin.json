@@ -1,9 +1,5 @@
 {
   "name": "cds",
-  "version": "0.3.0",
-  "description": "Canvas Design System: set up a design system and take a feature from requirement to an approved design canvas, one step at a time. Skills: setup, design, prototype, canvas.",
-  "author": {
-    "name": "CDS"
-  },
-  "keywords": ["design", "canvas", "prototype", "impeccable"]
+  "version": "0.1.0",
+  "description": "Canvas Design System: take a My Farm feature from requirement to an approved design canvas."
 }

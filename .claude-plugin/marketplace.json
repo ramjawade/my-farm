@@ -1,8 +1,7 @@
 {
-  "name": "cds",
-  "description": "Canvas Design System plugin marketplace",
+  "name": "my-farm",
   "owner": {
-    "name": "CDS"
+    "name": "My Farm"
   },
   "plugins": [
     {

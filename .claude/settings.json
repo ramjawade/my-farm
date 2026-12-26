@@ -12,7 +12,7 @@
     ]
   },
   "extraKnownMarketplaces": {
-    "cds": {
+    "my-farm": {
       "source": {
         "source": "directory",
         "path": "."
@@ -20,6 +20,6 @@
     }
   },
   "enabledPlugins": {
-    "cds@cds": true
+    "cds@my-farm": true
   }
 }
