@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your app design system</title>
+<style>
+/* CDS template. Setup changes three things: the name, --brand and --font.
+   Breakpoints: phone up to 767px, tablet 768, laptop 1024, desktop 1280. Sidebar from 1024. */
+:root{
+  color-scheme:light;
+  --brand:#3154c4;
+  --font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2; --line:#d9dde4;
+  --fg:#191d24; --muted:#575f6d;
+  --primary:var(--brand); --on-primary:#ffffff;
+  --primary-soft:color-mix(in srgb,var(--brand) 12%,#ffffff);
+  --primary-ink:color-mix(in srgb,var(--brand) 80%,#000000);
+  --success:#1f7a43; --warning:#8a5a00; --danger:#b3302f; --info:#1d65a6; --on-danger:#ffffff;
+
+  --text-xs:12px; --text-s:13px; --text-m:15px; --text-l:18px; --text-xl:22px; --text-2xl:28px;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-pill:999px;
+  --shadow-1:0 1px 3px rgba(0,0,0,.14); --shadow-2:0 8px 24px rgba(0,0,0,.18);
+  --tap:44px; --dur:.18s; --ease-out:cubic-bezier(.23,1,.32,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#111318; --surface:#191c23; --surface2:#222630; --line:#313643;
+  --fg:#e9ebf0; --muted:#a3aab8;
+  --primary:color-mix(in srgb,var(--brand) 50%,#ffffff); --on-primary:#10131a;
+  --primary-soft:color-mix(in srgb,var(--brand) 28%,#111318);
+  --primary-ink:color-mix(in srgb,var(--brand) 30%,#ffffff);
+  --success:#6cc58c; --warning:#dfae4e; --danger:#ef8a88; --info:#7fb8ea; --on-danger:#10131a;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111318; --surface:#191c23; --surface2:#222630; --line:#313643;
+  --fg:#e9ebf0; --muted:#a3aab8;
+  --primary:color-mix(in srgb,var(--brand) 50%,#ffffff); --on-primary:#10131a;
+  --primary-soft:color-mix(in srgb,var(--brand) 28%,#111318);
+  --primary-ink:color-mix(in srgb,var(--brand) 30%,#ffffff);
+  --success:#6cc58c; --warning:#dfae4e; --danger:#ef8a88; --info:#7fb8ea; --on-danger:#10131a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--text-m)/1.5 var(--font)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* Shell: bottom tabs below 1024px, sidebar from 1024px */
+.shell{min-height:100vh;display:flex;flex-direction:column}
+.nav{position:fixed;inset:auto 0 0 0;z-index:2;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:var(--s-1)}
+.nav a{flex:1;min-width:0;min-height:var(--tap);display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm);color:var(--muted);text-decoration:none;font-size:var(--text-xs);font-weight:600}
+.nav a[aria-current="true"]{background:var(--primary-soft);color:var(--primary-ink)}
+.brand{display:none}
+main{width:100%;max-width:1120px;margin:0 auto;padding:var(--s-4) var(--s-4) 84px;min-width:0}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-3)}
+h1{font-size:var(--text-xl);line-height:1.2;margin:0}
+h2{font-size:var(--text-l);margin:var(--s-6) 0 var(--s-3);scroll-margin-top:var(--s-4)}
+.lead{color:var(--muted);margin:var(--s-2) 0 0;max-width:65ch}
+.grid{display:grid;gap:var(--s-3);grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols{display:grid;gap:var(--s-3);grid-template-columns:minmax(0,1fr)}
+@media (min-width:768px){
+  main{padding-inline:var(--s-5)}
+  h1{font-size:var(--text-2xl)}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  .shell{flex-direction:row}
+  .nav{position:sticky;top:0;inset:auto;align-self:flex-start;flex:0 0 220px;height:100vh;flex-direction:column;gap:var(--s-1);padding:var(--s-4) var(--s-3);border-top:0;border-right:1px solid var(--line)}
+  .nav a{flex:none;justify-content:flex-start;padding:0 var(--s-3);font-size:var(--text-m)}
+  .brand{display:block;font-weight:700;font-size:var(--text-l);padding:0 var(--s-3) var(--s-3)}
+  main{padding-bottom:var(--s-6)}
+}
+@media (min-width:1280px){main{padding-inline:var(--s-6)}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-4);min-width:0}
+.card h3{font-size:var(--text-m);margin:0 0 var(--s-3)}
+.swatch{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface);font-size:var(--text-xs)}
+.swatch i{display:block;height:56px}
+.swatch span{display:block;padding:var(--s-2)}
+code{font-size:var(--text-xs);color:var(--muted)}
+.scale{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:flex-end}
+.scale div{text-align:center;font-size:var(--text-xs);color:var(--muted)}
+.scale i{display:block;margin:0 auto var(--s-1);background:var(--primary-soft);border:1px solid var(--primary)}
+.line{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center}
+.btn{min-height:var(--tap);padding:0 var(--s-4);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font-weight:600}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:var(--on-danger)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.badge{display:inline-block;padding:2px var(--s-2);border-radius:var(--r-pill);font-size:var(--text-xs);font-weight:600;background:color-mix(in srgb,currentColor 12%,transparent)}
+.ok{color:var(--success)} .warn{color:var(--warning)} .bad{color:var(--danger)} .note{color:var(--info)}
+label{display:block;font-size:var(--text-s);font-weight:600;margin-bottom:var(--s-1)}
+input,select{width:100%;min-height:var(--tap);padding:0 var(--s-3);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font-size:16px}
+input[aria-invalid="true"]{border-color:var(--danger)}
+.field+.field{margin-top:var(--s-3)}
+.error{color:var(--danger);font-size:var(--text-s);margin:var(--s-1) 0 0}
+.row{display:flex;gap:var(--s-3);align-items:center;padding:var(--s-3) 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row div{flex:1;min-width:0;overflow-wrap:anywhere}
+.row b{display:block}
+.row small{color:var(--muted)}
+.state{text-align:center;color:var(--muted)}
+.state p{margin:0 0 var(--s-3)}
+.skeleton{height:14px;border-radius:var(--r-sm);background:var(--surface2);margin-bottom:var(--s-3)}
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:transform var(--dur) var(--ease-out)}
+  .btn:active:not(:disabled){transform:scale(.97)}
+  .skeleton{animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.5}}
+}
+dialog{width:min(420px,100%);max-width:100%;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);color:var(--fg);padding:var(--s-5);box-shadow:var(--shadow-2)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h3{margin:0 0 var(--s-2);font-size:var(--text-l)}
+dialog .line{justify-content:flex-end;margin-top:var(--s-4)}
+/* On phones a dialog is a bottom sheet */
+@media (max-width:767px){dialog{width:100%;margin:auto 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0}}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:3;width:max-content;max-width:calc(100% - 32px);background:var(--fg);color:var(--bg);border-radius:var(--r-md);padding:var(--s-3) var(--s-4);box-shadow:var(--shadow-2)}
+@media (min-width:1024px){.toast{bottom:var(--s-5)}}
+table{width:100%;border-collapse:collapse;font-size:var(--text-s)}
+th,td{text-align:left;padding:var(--s-2) var(--s-1);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav" aria-label="Sections">
+    <span class="brand">Your app</span>
+    <a href="#colour" aria-current="true">Colour</a>
+    <a href="#type">Type</a>
+    <a href="#controls">Controls</a>
+    <a href="#content">Content</a>
+    <a href="#layout">Layout</a>
+  </nav>
+  <main>
+    <header>
+      <div>
+        <h1>Your app design system</h1>
+        <p class="lead">The tokens and basic parts every design uses. Change them here first.</p>
+      </div>
+      <button class="btn" id="theme" type="button">Switch theme</button>
+    </header>
+
+    <h2 id="colour">Colour</h2>
+    <div class="grid">
+      <div class="swatch"><i style="background:var(--primary)"></i><span>Primary<br><code>--primary</code></span></div>
+      <div class="swatch"><i style="background:var(--primary-soft)"></i><span>Primary soft<br><code>--primary-soft</code></span></div>
+      <div class="swatch"><i style="background:var(--bg)"></i><span>Background<br><code>--bg</code></span></div>
+      <div class="swatch"><i style="background:var(--surface)"></i><span>Surface<br><code>--surface</code></span></div>
+      <div class="swatch"><i style="background:var(--success)"></i><span>Success<br><code>--success</code></span></div>
+      <div class="swatch"><i style="background:var(--warning)"></i><span>Warning<br><code>--warning</code></span></div>
+      <div class="swatch"><i style="background:var(--danger)"></i><span>Danger<br><code>--danger</code></span></div>
+      <div class="swatch"><i style="background:var(--info)"></i><span>Info<br><code>--info</code></span></div>
+    </div>
+
+    <h2 id="type">Type</h2>
+    <div class="card">
+      <div style="font-size:var(--text-2xl);font-weight:700">Page title <code>28px</code></div>
+      <div style="font-size:var(--text-xl);font-weight:700">Section title <code>22px</code></div>
+      <div style="font-size:var(--text-l);font-weight:600">Card title <code>18px</code></div>
+      <div>Body text <code>15px</code></div>
+      <div style="font-size:var(--text-s)">Label <code>13px</code></div>
+      <div style="font-size:var(--text-xs);color:var(--muted)">Caption <code>12px</code></div>
+    </div>
+
+    <h2 id="controls">Controls</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Buttons and badges</h3>
+        <div class="line">
+          <button class="btn primary" type="button" id="save">Save</button>
+          <button class="btn" type="button">Cancel</button>
+          <button class="btn danger" type="button" id="del">Delete</button>
+          <button class="btn primary" type="button" disabled>Disabled</button>
+        </div>
+        <div class="line" style="margin-top:var(--s-3)">
+          <span class="badge ok">Done</span><span class="badge warn">Waiting</span><span class="badge bad">Failed</span><span class="badge note">New</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Form fields</h3>
+        <div class="field"><label for="name">Name</label><input id="name" placeholder="Full name"></div>
+        <div class="field"><label for="mail">Email</label><input id="mail" value="name@" aria-invalid="true" aria-describedby="mail-error"><p class="error" id="mail-error">Enter a full email address.</p></div>
+        <div class="field"><label for="role">Role</label><select id="role"><option>Member</option><option>Admin</option></select></div>
+      </div>
+    </div>
+
+    <h2 id="content">Content</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>List rows</h3>
+        <div class="row"><div><b>First item</b><small>Updated today</small></div><span class="badge ok">Done</span></div>
+        <div class="row"><div><b>A much longer item name that has to wrap onto a second line on a phone</b><small>Updated yesterday</small></div><span class="badge warn">Waiting</span></div>
+      </div>
+      <div class="card state">
+        <h3>Empty</h3>
+        <p>Nothing here yet.</p>
+        <button class="btn primary" type="button">Add the first one</button>
+      </div>
+      <div class="card" aria-busy="true">
+        <h3>Loading</h3>
+        <div class="skeleton" style="width:80%"></div><div class="skeleton"></div><div class="skeleton" style="width:60%"></div>
+      </div>
+      <div class="card state" role="alert">
+        <h3 class="bad">Error</h3>
+        <p>The list did not load. Check your connection.</p>
+        <button class="btn" type="button">Try again</button>
+      </div>
+    </div>
+
+    <h2 id="layout">Layout</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Breakpoints</h3>
+        <table>
+          <tr><th>Size</th><th>Range</th><th>Checked at</th></tr>
+          <tr><td>Phone</td><td>to 767px</td><td>390</td></tr>
+          <tr><td>Tablet</td><td>768 to 1023px</td><td>768</td></tr>
+          <tr><td>Laptop</td><td>1024 to 1279px</td><td>1024</td></tr>
+          <tr><td>Desktop</td><td>1280px and up</td><td>1440</td></tr>
+        </table>
+        <p class="lead">Bottom tabs below 1024px, sidebar from 1024px.</p>
+      </div>
+      <div class="card">
+        <h3>Spacing and corners</h3>
+        <div class="scale">
+          <div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div>
+        </div>
+        <div class="scale" style="margin-top:var(--s-4)">
+          <div><i style="width:44px;height:32px;border-radius:var(--r-sm)"></i>6</div><div><i style="width:44px;height:32px;border-radius:var(--r-md)"></i>10</div><div><i style="width:44px;height:32px;border-radius:var(--r-lg)"></i>14</div><div><i style="width:44px;height:32px;border-radius:var(--r-pill)"></i>pill</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h3 id="confirm-title">Delete this item?</h3>
+  <p>You can't undo this.</p>
+  <form method="dialog" class="line"><button class="btn" value="no">Cancel</button><button class="btn danger" value="yes">Delete</button></form>
+</dialog>
+<div class="toast" role="status" id="toast" hidden>Saved</div>
+
+<script>
+const root = document.documentElement;
+document.getElementById('theme').addEventListener('click', () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+document.getElementById('del').addEventListener('click', () => document.getElementById('confirm').showModal());
+let timer;
+document.getElementById('save').addEventListener('click', () => {
+  const toast = document.getElementById('toast');
+  toast.hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(() => { toast.hidden = true; }, 2500);
+});
+const links = [...document.querySelectorAll('.nav a')];
+links.forEach(a => a.addEventListener('click', () => links.forEach(b => b.setAttribute('aria-current', String(a === b)))));
+</script>
+</body>
+</html>

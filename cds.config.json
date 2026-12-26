@@ -1,0 +1,27 @@
+{
+  "appName": "MyFarm",
+  "designSystem": { "page": "design/prototype/myfarm-design-system.html", "source": "page" },
+  "productNotes": "PRODUCT.md",
+  "productSources": ["ROADMAP.md", "README.md", "openspec/"],
+  "folders": {
+    "prototypes": "dist/prototypes",
+    "olderPrototypes": "design/prototypes",
+    "canvas": "design",
+    "appCanvas": "design/app"
+  },
+  "breakpoints": [
+    { "name": "phone", "min": 0, "check": 390 },
+    { "name": "tablet", "min": 768, "check": 768 },
+    { "name": "laptop", "min": 1024, "check": 1024 },
+    { "name": "desktop", "min": 1280, "check": 1440 }
+  ],
+  "sidebarFrom": 1024,
+  "themes": ["light", "dark"],
+  "language": "English",
+  "sampleContent": "farm content: crops, lands, rupees, dates",
+  "approver": null,
+  "build": "the pipeline in CLAUDE.md",
+  "notes": [
+    "Older 'MyFarm Design System' pages on claude.ai use other colours and fonts; do not use them."
+  ]
+}
