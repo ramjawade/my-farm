@@ -239,7 +239,7 @@ th,td{text-align:left;padding:var(--s-2) var(--s-1);border-top:1px solid var(--l
 <dialog id="confirm" aria-labelledby="confirm-title">
   <h3 id="confirm-title">Delete this item?</h3>
   <p>You can't undo this.</p>
-  <form method="dialog" class="line"><button class="btn" value="no">Cancel</button><button class="btn danger" value="yes">Delete</button></form>
+  <div class="line"><button class="btn" type="button" data-close>Cancel</button><button class="btn danger" type="button" data-close>Delete</button></div>
 </dialog>
 <div class="toast" role="status" id="toast" hidden>Saved</div>
 
@@ -250,6 +250,7 @@ document.getElementById('theme').addEventListener('click', () => {
   root.dataset.theme = dark ? 'light' : 'dark';
 });
 document.getElementById('del').addEventListener('click', () => document.getElementById('confirm').showModal());
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => document.getElementById('confirm').close()));
 let timer;
 document.getElementById('save').addEventListener('click', () => {
   const toast = document.getElementById('toast');
