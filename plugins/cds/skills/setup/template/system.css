@@ -171,3 +171,5 @@ a.link:hover{text-decoration-thickness:2px}
 .weights b{display:block;font-size:var(--text-l)}
 .weights small{color:var(--muted)}
 .amounts{width:max-content;max-width:100%;text-align:right}
+.cols small{color:var(--muted)}
+@media (min-width:1280px){.cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
