@@ -83,9 +83,17 @@ h2{font-size:var(--text-l);margin:var(--s-6) 0 var(--s-3);scroll-margin-top:var(
 .swatch i{display:block;height:56px}
 .swatch span{display:block;padding:var(--s-2)}
 code{font-size:var(--text-xs);color:var(--muted)}
-.scale{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:flex-end}
-.scale div{text-align:center;font-size:var(--text-xs);color:var(--muted)}
-.scale i{display:block;margin:0 auto var(--s-1);background:var(--primary-soft);border:1px solid var(--primary)}
+/* Spacing: one bar per token, width = the value times 6 so small steps can be told apart */
+.spacing{list-style:none;margin:0;padding:0}
+.spacing li{display:grid;grid-template-columns:44px 40px minmax(0,1fr);gap:var(--s-2);align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.spacing li:first-child{border-top:0}
+.spacing b{font-size:var(--text-s);font-variant-numeric:tabular-nums}
+.spacing i{height:16px;border-radius:3px;background:var(--primary);width:calc(var(--v) * 6);max-width:100%}
+.spacing+h3{margin-top:var(--s-5)}
+.radii{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-3);text-align:center}
+.radii i{display:block;height:56px;margin-bottom:var(--s-2);background:var(--primary-soft);border:2px solid var(--primary)}
+.radii code{display:block}
+.radii b{font-size:var(--text-s)}
 .line{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center}
 .btn{min-height:var(--tap);padding:0 var(--s-4);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font-weight:600}
 .btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
@@ -224,12 +232,21 @@ th,td{text-align:left;padding:var(--s-2) var(--s-1);border-top:1px solid var(--l
         <p class="lead">Bottom tabs below 1024px, sidebar from 1024px.</p>
       </div>
       <div class="card">
-        <h3>Spacing and corners</h3>
-        <div class="scale">
-          <div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div>
-        </div>
-        <div class="scale" style="margin-top:var(--s-4)">
-          <div><i style="width:44px;height:32px;border-radius:var(--r-sm)"></i>6</div><div><i style="width:44px;height:32px;border-radius:var(--r-md)"></i>10</div><div><i style="width:44px;height:32px;border-radius:var(--r-lg)"></i>14</div><div><i style="width:44px;height:32px;border-radius:var(--r-pill)"></i>pill</div>
+        <h3>Spacing <code>bars drawn 6x</code></h3>
+        <ul class="spacing">
+          <li><code>--s-1</code><b>4px</b><i style="--v:4px" aria-hidden="true"></i></li>
+          <li><code>--s-2</code><b>8px</b><i style="--v:8px" aria-hidden="true"></i></li>
+          <li><code>--s-3</code><b>12px</b><i style="--v:12px" aria-hidden="true"></i></li>
+          <li><code>--s-4</code><b>16px</b><i style="--v:16px" aria-hidden="true"></i></li>
+          <li><code>--s-5</code><b>24px</b><i style="--v:24px" aria-hidden="true"></i></li>
+          <li><code>--s-6</code><b>32px</b><i style="--v:32px" aria-hidden="true"></i></li>
+        </ul>
+        <h3>Corners</h3>
+        <div class="radii">
+          <div><i style="border-radius:var(--r-sm)" aria-hidden="true"></i><b>6px</b><code>--r-sm</code></div>
+          <div><i style="border-radius:var(--r-md)" aria-hidden="true"></i><b>10px</b><code>--r-md</code></div>
+          <div><i style="border-radius:var(--r-lg)" aria-hidden="true"></i><b>14px</b><code>--r-lg</code></div>
+          <div><i style="border-radius:var(--r-pill)" aria-hidden="true"></i><b>Pill</b><code>--r-pill</code></div>
         </div>
       </div>
     </div>
