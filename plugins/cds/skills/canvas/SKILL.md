@@ -22,9 +22,11 @@ Read `PRODUCT.md` first; it holds the users, languages and constraints.
    Follow the instructions that the create call returns. Never add to another feature's canvas.
    For a change to an approved feature, update that feature's existing canvas instead of creating
    one, and redraw only the artboards the change touches.
-2. List the feature's states before drawing, and confirm the list with the user. Check each of:
-   default, empty, loading, error, success, disabled, long text, offline, and the four widths:
-   mobile, tablet, laptop and desktop. Add the feature's own steps; drop what cannot happen.
+2. Take the state list confirmed at CDS step 3 and check that the prototype has every state. If
+   one is missing, stop: it goes back to step 3, and the canvas never draws a state the prototype
+   doesn't have. With no confirmed list (an older prototype), list the states first (default,
+   empty, loading, error, success, disabled, long text, offline, plus the feature's own steps),
+   confirm them with the user, and send any missing ones back to step 3.
 3. In `project/canvas.json` add two pages: `final` ("Final") and `states` ("All states").
 4. Page `final`: the approved design, one artboard per width: 390, 768, 1024 and 1440px
    (phone up to 767px, tablet 768 to 1023px, laptop 1024 to 1279px, desktop 1280px and up).

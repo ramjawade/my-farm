@@ -16,8 +16,8 @@ Designs are HTML, never PNG. Use the UI design system in `design/prototype/myfar
 | 0 | Setup | `cds:setup` | `PRODUCT.md`, a working browser, token check | Open token differences settled |
 | 1 | Requirement discussion | `/impeccable shape` | Short brief with the scope locked | User confirms the brief |
 | 2 | Versions | `cds:prototype` (Claude or the user starts it) | Three HTML demos with a picker, navigation checked | Loop until the user approves one |
-| 3 | Refine, in HTML | `layout`, `typeset`, `colorize`, `clarify`, `animate`, `onboard` | Detailed design | - |
-| 4 | Review, in a browser | `detect`, `measure`, `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states, findings fixed in the same step, scores | Browser check passes |
+| 3 | Refine, in HTML | `layout`, `typeset`, `colorize`, `clarify`, `animate`, `onboard` | Detailed design with every state built | User confirms the state list |
+| 4 | Review, in a browser | `detect`, `measure`, `critique`, `audit`, `harden`, `adapt`, then `polish` | Final design and states, findings fixed in the same step, scores | Browser check passes and no state is missing |
 | 5 | Technical approval | PM or tech designer | Approved design and technical design | Their approval |
 | 6 | Move to canvas | `cds:canvas` | Feature canvas. Page 1: final, one artboard per width. Page 2: all states | - |
 | 6b | Check the canvas | Browser, side by side with the prototype | Canvas matches the prototype | User approves the canvas |
@@ -52,7 +52,20 @@ later steps is flagged to the user in one line, never added. A scope change goes
 3. Combine, remove or add as asked, rebuild in the same picker, and go back to 2.
 4. Leave the loop only when the user approves one version; then go to step 3 (Refine).
 
+## Refine (step 3)
+
+- First list the feature's states and confirm the list with the user in one question. Check each
+  of: default, empty, loading, error, success, disabled, long text and offline, plus the
+  feature's own steps. Drop only a state that cannot happen, and say why.
+- Build every confirmed state into the prototype HTML, at all four widths, light and dark, with a
+  state switch in the harness so each one can be opened directly.
+- Then refine with the Impeccable commands the feature needs.
+
 ## Review (step 4)
+
+- **State check first:** open every confirmed state at every width. If any state is missing or
+  broken, the review fails: go back to step 3 and build it. The canvas never finds a state that
+  the prototype lacks.
 
 - Open the design in a real browser (see `cds:setup`) at all four widths (390, 768, 1024, 1440px),
   light and dark. A screenshot alone is not a review: without a browser check that passes, there
