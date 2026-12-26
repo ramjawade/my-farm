@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your app design system</title>
 <style>
-/* CDS template. Setup changes three things: the name, --brand and --font.
-   Breakpoints: phone up to 767px, tablet 768, laptop 1024, desktop 1280. Sidebar from 1024. */
+/* CDS template. Sizes are in rem on the 16px browser default, so they follow the reader's text size.
+   Borders, shadows and breakpoints stay in px. Setup changes three things: the name, --brand and --font.
+   Breakpoints: phone up to 47.9375rem, tablet 768, laptop 1024, desktop 1280. Sidebar from 1024. */
 :root{
   color-scheme:light;
   --brand:#3154c4;
@@ -19,11 +20,11 @@
   --primary-ink:color-mix(in srgb,var(--brand) 80%,#000000);
   --success:#1f7a43; --warning:#8a5a00; --danger:#b3302f; --info:#1d65a6; --on-danger:#ffffff;
 
-  --text-xs:12px; --text-s:13px; --text-m:15px; --text-l:18px; --text-xl:22px; --text-2xl:28px;
-  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
-  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-pill:999px;
+  --text-xs:0.75rem; --text-s:0.875rem; --text-m:1rem; --text-l:1.125rem; --text-xl:1.375rem; --text-2xl:1.75rem;
+  --s-1:0.25rem; --s-2:0.5rem; --s-3:0.75rem; --s-4:1rem; --s-5:1.5rem; --s-6:2rem;
+  --r-sm:0.375rem; --r-md:0.625rem; --r-lg:0.875rem; --r-pill:62.4375rem;
   --shadow-1:0 1px 3px rgba(0,0,0,.14); --shadow-2:0 8px 24px rgba(0,0,0,.18);
-  --tap:44px; --dur:.18s; --ease-out:cubic-bezier(.23,1,.32,1);
+  --tap:2.75rem; --dur:.18s; --ease-out:cubic-bezier(.23,1,.32,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
@@ -51,11 +52,11 @@ button{cursor:pointer}
 
 /* Shell: bottom tabs below 1024px, sidebar from 1024px */
 .shell{min-height:100vh;display:flex;flex-direction:column}
-.nav{position:fixed;inset:auto 0 0 0;z-index:2;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:var(--s-1)}
-.nav a{flex:1;min-width:0;min-height:var(--tap);display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm);color:var(--muted);text-decoration:none;font-size:var(--text-xs);font-weight:600}
+.nav{position:fixed;inset:auto 0 0 0;z-index:2;display:flex;flex-wrap:wrap;background:var(--surface);border-top:1px solid var(--line);padding:var(--s-1)}
+.nav a{flex:1 1 auto;min-width:0;min-height:var(--tap);display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm);color:var(--muted);text-decoration:none;font-size:var(--text-xs);font-weight:600}
 .nav a[aria-current="true"]{background:var(--primary-soft);color:var(--primary-ink)}
 .brand{display:none}
-main{width:100%;max-width:1120px;margin:0 auto;padding:var(--s-4) var(--s-4) 84px;min-width:0}
+main{width:100%;max-width:70rem;margin:0 auto;padding:var(--s-4) var(--s-4) 5.25rem;min-width:0}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s-3)}
 h1{font-size:var(--text-xl);line-height:1.2;margin:0}
 h2{font-size:var(--text-l);margin:var(--s-6) 0 var(--s-3);scroll-margin-top:var(--s-4)}
@@ -70,7 +71,7 @@ h2{font-size:var(--text-l);margin:var(--s-6) 0 var(--s-3);scroll-margin-top:var(
 }
 @media (min-width:1024px){
   .shell{flex-direction:row}
-  .nav{position:sticky;top:0;inset:auto;align-self:flex-start;flex:0 0 220px;height:100vh;flex-direction:column;gap:var(--s-1);padding:var(--s-4) var(--s-3);border-top:0;border-right:1px solid var(--line)}
+  .nav{position:sticky;top:0;inset:auto;flex-wrap:nowrap;overflow-y:auto;align-self:flex-start;flex:0 0 13.75rem;height:100vh;flex-direction:column;gap:var(--s-1);padding:var(--s-4) var(--s-3);border-top:0;border-right:1px solid var(--line)}
   .nav a{flex:none;justify-content:flex-start;padding:0 var(--s-3);font-size:var(--text-m)}
   .brand{display:block;font-weight:700;font-size:var(--text-l);padding:0 var(--s-3) var(--s-3)}
   main{padding-bottom:var(--s-6)}
@@ -80,18 +81,18 @@ h2{font-size:var(--text-l);margin:var(--s-6) 0 var(--s-3);scroll-margin-top:var(
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-4);min-width:0}
 .card h3{font-size:var(--text-m);margin:0 0 var(--s-3)}
 .swatch{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface);font-size:var(--text-xs)}
-.swatch i{display:block;height:56px}
-.swatch span{display:block;padding:var(--s-2)}
+.swatch i{display:block;height:3.5rem}
+.swatch span{display:block;padding:var(--s-2);overflow-wrap:anywhere}
 code{font-size:var(--text-xs);color:var(--muted)}
 /* Spacing: one bar per token, width = the value times 6 so small steps can be told apart */
 .spacing{list-style:none;margin:0;padding:0}
-.spacing li{display:grid;grid-template-columns:44px 40px minmax(0,1fr);gap:var(--s-2);align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.spacing li{display:grid;grid-template-columns:2.75rem 4rem minmax(0,1fr);gap:var(--s-2);align-items:center;padding:0.375rem 0;border-top:1px solid var(--line)}
 .spacing li:first-child{border-top:0}
 .spacing b{font-size:var(--text-s);font-variant-numeric:tabular-nums}
-.spacing i{height:16px;border-radius:3px;background:var(--primary);width:calc(var(--v) * 6);max-width:100%}
+.spacing i{height:1rem;border-radius:0.1875rem;background:var(--primary);width:calc(var(--v) * 6);max-width:100%}
 .spacing+h3{margin-top:var(--s-5)}
-.radii{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-3);text-align:center}
-.radii i{display:block;height:56px;margin-bottom:var(--s-2);background:var(--primary-soft);border:2px solid var(--primary)}
+.radii{display:grid;grid-template-columns:repeat(auto-fit,minmax(4rem,1fr));gap:var(--s-3);text-align:center}
+.radii i{display:block;height:3.5rem;margin-bottom:var(--s-2);background:var(--primary-soft);border:2px solid var(--primary)}
 .radii code{display:block}
 .radii b{font-size:var(--text-s)}
 .line{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center}
@@ -102,7 +103,7 @@ code{font-size:var(--text-xs);color:var(--muted)}
 .badge{display:inline-block;padding:2px var(--s-2);border-radius:var(--r-pill);font-size:var(--text-xs);font-weight:600;background:color-mix(in srgb,currentColor 12%,transparent)}
 .ok{color:var(--success)} .warn{color:var(--warning)} .bad{color:var(--danger)} .note{color:var(--info)}
 label{display:block;font-size:var(--text-s);font-weight:600;margin-bottom:var(--s-1)}
-input,select{width:100%;min-height:var(--tap);padding:0 var(--s-3);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font-size:16px}
+input,select{width:100%;min-height:var(--tap);padding:0 var(--s-3);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font-size:var(--text-m)}
 input[aria-invalid="true"]{border-color:var(--danger)}
 .field+.field{margin-top:var(--s-3)}
 .error{color:var(--danger);font-size:var(--text-s);margin:var(--s-1) 0 0}
@@ -113,22 +114,22 @@ input[aria-invalid="true"]{border-color:var(--danger)}
 .row small{color:var(--muted)}
 .state{text-align:center;color:var(--muted)}
 .state p{margin:0 0 var(--s-3)}
-.skeleton{height:14px;border-radius:var(--r-sm);background:var(--surface2);margin-bottom:var(--s-3)}
+.skeleton{height:0.875rem;border-radius:var(--r-sm);background:var(--surface2);margin-bottom:var(--s-3)}
 @media (prefers-reduced-motion:no-preference){
   .btn{transition:transform var(--dur) var(--ease-out)}
   .btn:active:not(:disabled){transform:scale(.97)}
   .skeleton{animation:pulse 1.4s ease-in-out infinite}
   @keyframes pulse{50%{opacity:.5}}
 }
-dialog{width:min(420px,100%);max-width:100%;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);color:var(--fg);padding:var(--s-5);box-shadow:var(--shadow-2)}
+dialog{width:min(26.25rem,100%);max-width:100%;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);color:var(--fg);padding:var(--s-5);box-shadow:var(--shadow-2)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog h3{margin:0 0 var(--s-2);font-size:var(--text-l)}
 dialog .line{justify-content:flex-end;margin-top:var(--s-4)}
 /* On phones a dialog is a bottom sheet */
 @media (max-width:767px){dialog{width:100%;margin:auto 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0}}
-.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:3;width:max-content;max-width:calc(100% - 32px);background:var(--fg);color:var(--bg);border-radius:var(--r-md);padding:var(--s-3) var(--s-4);box-shadow:var(--shadow-2)}
+.toast{position:fixed;left:50%;bottom:4.75rem;transform:translateX(-50%);z-index:3;width:max-content;max-width:calc(100% - 2rem);background:var(--fg);color:var(--bg);border-radius:var(--r-md);padding:var(--s-3) var(--s-4);box-shadow:var(--shadow-2)}
 @media (min-width:1024px){.toast{bottom:var(--s-5)}}
-table{width:100%;border-collapse:collapse;font-size:var(--text-s)}
+table{width:100%;border-collapse:collapse;font-size:var(--text-s);overflow-wrap:anywhere}
 th,td{text-align:left;padding:var(--s-2) var(--s-1);border-top:1px solid var(--line)}
 </style>
 </head>
@@ -165,12 +166,13 @@ th,td{text-align:left;padding:var(--s-2) var(--s-1);border-top:1px solid var(--l
 
     <h2 id="type">Type</h2>
     <div class="card">
-      <div style="font-size:var(--text-2xl);font-weight:700">Page title <code>28px</code></div>
-      <div style="font-size:var(--text-xl);font-weight:700">Section title <code>22px</code></div>
-      <div style="font-size:var(--text-l);font-weight:600">Card title <code>18px</code></div>
-      <div>Body text <code>15px</code></div>
-      <div style="font-size:var(--text-s)">Label <code>13px</code></div>
-      <div style="font-size:var(--text-xs);color:var(--muted)">Caption <code>12px</code></div>
+      <p class="lead" style="margin:0 0 var(--s-3)">1rem is 16px, the browser default.</p>
+      <div style="font-size:var(--text-2xl);font-weight:700">Page title <code>1.75rem / 28px</code></div>
+      <div style="font-size:var(--text-xl);font-weight:700">Section title <code>1.375rem / 22px</code></div>
+      <div style="font-size:var(--text-l);font-weight:600">Card title <code>1.125rem / 18px</code></div>
+      <div>Body text <code>1rem / 16px</code></div>
+      <div style="font-size:var(--text-s)">Label <code>0.875rem / 14px</code></div>
+      <div style="font-size:var(--text-xs);color:var(--muted)">Caption <code>0.75rem / 12px</code></div>
     </div>
 
     <h2 id="controls">Controls</h2>
@@ -234,18 +236,18 @@ th,td{text-align:left;padding:var(--s-2) var(--s-1);border-top:1px solid var(--l
       <div class="card">
         <h3>Spacing <code>bars drawn 6x</code></h3>
         <ul class="spacing">
-          <li><code>--s-1</code><b>4px</b><i style="--v:4px" aria-hidden="true"></i></li>
-          <li><code>--s-2</code><b>8px</b><i style="--v:8px" aria-hidden="true"></i></li>
-          <li><code>--s-3</code><b>12px</b><i style="--v:12px" aria-hidden="true"></i></li>
-          <li><code>--s-4</code><b>16px</b><i style="--v:16px" aria-hidden="true"></i></li>
-          <li><code>--s-5</code><b>24px</b><i style="--v:24px" aria-hidden="true"></i></li>
-          <li><code>--s-6</code><b>32px</b><i style="--v:32px" aria-hidden="true"></i></li>
+          <li><code>--s-1</code><b>0.25rem</b><i style="--v:0.25rem" aria-hidden="true"></i></li>
+          <li><code>--s-2</code><b>0.5rem</b><i style="--v:0.5rem" aria-hidden="true"></i></li>
+          <li><code>--s-3</code><b>0.75rem</b><i style="--v:0.75rem" aria-hidden="true"></i></li>
+          <li><code>--s-4</code><b>1rem</b><i style="--v:1rem" aria-hidden="true"></i></li>
+          <li><code>--s-5</code><b>1.5rem</b><i style="--v:1.5rem" aria-hidden="true"></i></li>
+          <li><code>--s-6</code><b>2rem</b><i style="--v:2rem" aria-hidden="true"></i></li>
         </ul>
         <h3>Corners</h3>
         <div class="radii">
-          <div><i style="border-radius:var(--r-sm)" aria-hidden="true"></i><b>6px</b><code>--r-sm</code></div>
-          <div><i style="border-radius:var(--r-md)" aria-hidden="true"></i><b>10px</b><code>--r-md</code></div>
-          <div><i style="border-radius:var(--r-lg)" aria-hidden="true"></i><b>14px</b><code>--r-lg</code></div>
+          <div><i style="border-radius:var(--r-sm)" aria-hidden="true"></i><b>0.375rem</b><code>--r-sm</code></div>
+          <div><i style="border-radius:var(--r-md)" aria-hidden="true"></i><b>0.625rem</b><code>--r-md</code></div>
+          <div><i style="border-radius:var(--r-lg)" aria-hidden="true"></i><b>0.875rem</b><code>--r-lg</code></div>
           <div><i style="border-radius:var(--r-pill)" aria-hidden="true"></i><b>Pill</b><code>--r-pill</code></div>
         </div>
       </div>

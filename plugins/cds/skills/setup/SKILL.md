@@ -18,7 +18,8 @@ variables, a theme file, Tailwind config) and say what you found. Then follow on
 
 - **None:** copy [template/design-system.html](template/design-system.html) into the repo (suggest
   `design/design-system.html`). Ask for the app name, the main colour (`--brand`) and the font
-  (`--font`), one at a time, and set them, plus the name in the title, heading and sidebar. Check
+  (`--font`), one at a time, and set them, plus the name in the title, heading and sidebar. The
+  template sizes everything in `rem` on the 16px browser default; keep it that way. Check
   text contrast is at least 4.5:1 in light and dark. Check it in a browser at every width, then
   show it and wait for approval. `source`: `template`.
 - **An HTML page:** use it as it is and record its path. `source`: `page`.
