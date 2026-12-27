@@ -46,11 +46,51 @@
    "title": "Index",
    "page": "index",
    "is_interactive": true
+  },
+  "home/Phone.dc.html": {
+   "x": 0,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Home, phone, 390 px",
+   "page": "app",
+   "is_interactive": true
+  },
+  "home/Tablet.dc.html": {
+   "x": 470,
+   "y": 1224,
+   "w": 768,
+   "h": 1024,
+   "title": "Home, tablet, 768 px",
+   "page": "app",
+   "is_interactive": true
+  },
+  "home/Laptop.dc.html": {
+   "x": 1318,
+   "y": 1224,
+   "w": 1024,
+   "h": 768,
+   "title": "Home, laptop, 1024 px",
+   "page": "app",
+   "is_interactive": true
+  },
+  "home/Desktop.dc.html": {
+   "x": 2422,
+   "y": 1224,
+   "w": 1440,
+   "h": 900,
+   "title": "Home, desktop, 1440 px",
+   "page": "app",
+   "is_interactive": true
   }
  },
  "order": [
   "Main.dc.html",
   "Phone.dc.html",
+  "home/Phone.dc.html",
+  "home/Tablet.dc.html",
+  "home/Laptop.dc.html",
+  "home/Desktop.dc.html",
   "Index.dc.html"
  ],
  "notes": {
@@ -60,6 +100,14 @@
    "text": "MyFarm (App)",
    "kind": "title1",
    "maxW": 1750,
+   "page": "app"
+  },
+  "t2": {
+   "x": 0,
+   "y": 964,
+   "text": "Home",
+   "kind": "title1",
+   "maxW": 3862,
    "page": "app"
   }
  },

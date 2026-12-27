@@ -1,0 +1,689 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T14:57:57Z"
+ },
+ "title": "MyFarm Home",
+ "launch": {
+  "view": "canvas",
+  "page": "final"
+ },
+ "pages": [
+  {
+   "id": "final",
+   "name": "Final"
+  },
+  {
+   "id": "states",
+   "name": "All states"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone, 390 px",
+   "page": "final",
+   "is_interactive": true
+  },
+  "final/Tablet.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 768,
+   "h": 1024,
+   "title": "Tablet, 768 px",
+   "page": "final",
+   "is_interactive": true
+  },
+  "final/Laptop.dc.html": {
+   "x": 1318,
+   "y": 0,
+   "w": 1024,
+   "h": 768,
+   "title": "Laptop, 1024 px",
+   "page": "final",
+   "is_interactive": true
+  },
+  "final/Desktop.dc.html": {
+   "x": 2422,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Desktop, 1440 px",
+   "page": "final",
+   "is_interactive": true
+  },
+  "states/01-default-phone.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 Default, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/01-default-tablet.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 768,
+   "h": 1024,
+   "title": "1 Default, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/01-default-laptop.dc.html": {
+   "x": 1318,
+   "y": 0,
+   "w": 1024,
+   "h": 768,
+   "title": "1 Default, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/01-default-desktop.dc.html": {
+   "x": 2422,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "1 Default, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/02-ticked-phone.dc.html": {
+   "x": 0,
+   "y": 1424,
+   "w": 390,
+   "h": 844,
+   "title": "2 Job ticked, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/02-ticked-tablet.dc.html": {
+   "x": 470,
+   "y": 1424,
+   "w": 768,
+   "h": 1024,
+   "title": "2 Job ticked, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/02-ticked-laptop.dc.html": {
+   "x": 1318,
+   "y": 1424,
+   "w": 1024,
+   "h": 768,
+   "title": "2 Job ticked, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/02-ticked-desktop.dc.html": {
+   "x": 2422,
+   "y": 1424,
+   "w": 1440,
+   "h": 900,
+   "title": "2 Job ticked, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/03-land-phone.dc.html": {
+   "x": 0,
+   "y": 2848,
+   "w": 390,
+   "h": 844,
+   "title": "3 Land selected, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/03-land-tablet.dc.html": {
+   "x": 470,
+   "y": 2848,
+   "w": 768,
+   "h": 1024,
+   "title": "3 Land selected, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/03-land-laptop.dc.html": {
+   "x": 1318,
+   "y": 2848,
+   "w": 1024,
+   "h": 768,
+   "title": "3 Land selected, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/03-land-desktop.dc.html": {
+   "x": 2422,
+   "y": 2848,
+   "w": 1440,
+   "h": 900,
+   "title": "3 Land selected, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/04-add-menu-phone.dc.html": {
+   "x": 0,
+   "y": 4272,
+   "w": 390,
+   "h": 844,
+   "title": "4 Add menu open, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/04-add-menu-tablet.dc.html": {
+   "x": 470,
+   "y": 4272,
+   "w": 768,
+   "h": 1024,
+   "title": "4 Add menu open, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/05-quiet-phone.dc.html": {
+   "x": 0,
+   "y": 5696,
+   "w": 390,
+   "h": 844,
+   "title": "5 Quiet day, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/05-quiet-tablet.dc.html": {
+   "x": 470,
+   "y": 5696,
+   "w": 768,
+   "h": 1024,
+   "title": "5 Quiet day, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/05-quiet-laptop.dc.html": {
+   "x": 1318,
+   "y": 5696,
+   "w": 1024,
+   "h": 768,
+   "title": "5 Quiet day, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/05-quiet-desktop.dc.html": {
+   "x": 2422,
+   "y": 5696,
+   "w": 1440,
+   "h": 900,
+   "title": "5 Quiet day, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/06-new-farmer-phone.dc.html": {
+   "x": 0,
+   "y": 7120,
+   "w": 390,
+   "h": 844,
+   "title": "6 New farmer, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/06-new-farmer-tablet.dc.html": {
+   "x": 470,
+   "y": 7120,
+   "w": 768,
+   "h": 1024,
+   "title": "6 New farmer, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/06-new-farmer-laptop.dc.html": {
+   "x": 1318,
+   "y": 7120,
+   "w": 1024,
+   "h": 768,
+   "title": "6 New farmer, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/06-new-farmer-desktop.dc.html": {
+   "x": 2422,
+   "y": 7120,
+   "w": 1440,
+   "h": 900,
+   "title": "6 New farmer, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/07-long-names-phone.dc.html": {
+   "x": 0,
+   "y": 8544,
+   "w": 390,
+   "h": 844,
+   "title": "7 Long names, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/07-long-names-tablet.dc.html": {
+   "x": 470,
+   "y": 8544,
+   "w": 768,
+   "h": 1024,
+   "title": "7 Long names, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/07-long-names-laptop.dc.html": {
+   "x": 1318,
+   "y": 8544,
+   "w": 1024,
+   "h": 768,
+   "title": "7 Long names, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/07-long-names-desktop.dc.html": {
+   "x": 2422,
+   "y": 8544,
+   "w": 1440,
+   "h": 900,
+   "title": "7 Long names, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/08-sample-weather-phone.dc.html": {
+   "x": 0,
+   "y": 9968,
+   "w": 390,
+   "h": 844,
+   "title": "8 Sample weather, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/08-sample-weather-tablet.dc.html": {
+   "x": 470,
+   "y": 9968,
+   "w": 768,
+   "h": 1024,
+   "title": "8 Sample weather, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/08-sample-weather-laptop.dc.html": {
+   "x": 1318,
+   "y": 9968,
+   "w": 1024,
+   "h": 768,
+   "title": "8 Sample weather, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/08-sample-weather-desktop.dc.html": {
+   "x": 2422,
+   "y": 9968,
+   "w": 1440,
+   "h": 900,
+   "title": "8 Sample weather, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/09-offline-tick-phone.dc.html": {
+   "x": 0,
+   "y": 11392,
+   "w": 390,
+   "h": 844,
+   "title": "9 Offline, tick not saved, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/09-offline-tick-tablet.dc.html": {
+   "x": 470,
+   "y": 11392,
+   "w": 768,
+   "h": 1024,
+   "title": "9 Offline, tick not saved, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/09-offline-tick-laptop.dc.html": {
+   "x": 1318,
+   "y": 11392,
+   "w": 1024,
+   "h": 768,
+   "title": "9 Offline, tick not saved, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/09-offline-tick-desktop.dc.html": {
+   "x": 2422,
+   "y": 11392,
+   "w": 1440,
+   "h": 900,
+   "title": "9 Offline, tick not saved, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/10-offline-add-phone.dc.html": {
+   "x": 0,
+   "y": 12816,
+   "w": 390,
+   "h": 844,
+   "title": "10 Offline, Add tapped, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/10-offline-add-tablet.dc.html": {
+   "x": 470,
+   "y": 12816,
+   "w": 768,
+   "h": 1024,
+   "title": "10 Offline, Add tapped, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/10-offline-add-laptop.dc.html": {
+   "x": 1318,
+   "y": 12816,
+   "w": 1024,
+   "h": 768,
+   "title": "10 Offline, Add tapped, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/10-offline-add-desktop.dc.html": {
+   "x": 2422,
+   "y": 12816,
+   "w": 1440,
+   "h": 900,
+   "title": "10 Offline, Add tapped, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/11-dark-phone.dc.html": {
+   "x": 0,
+   "y": 14240,
+   "w": 390,
+   "h": 844,
+   "title": "11 Dark, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/11-dark-tablet.dc.html": {
+   "x": 470,
+   "y": 14240,
+   "w": 768,
+   "h": 1024,
+   "title": "11 Dark, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/11-dark-laptop.dc.html": {
+   "x": 1318,
+   "y": 14240,
+   "w": 1024,
+   "h": 768,
+   "title": "11 Dark, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/11-dark-desktop.dc.html": {
+   "x": 2422,
+   "y": 14240,
+   "w": 1440,
+   "h": 900,
+   "title": "11 Dark, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/12-loading-phone.dc.html": {
+   "x": 0,
+   "y": 15664,
+   "w": 390,
+   "h": 844,
+   "title": "12 Loading, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/12-loading-tablet.dc.html": {
+   "x": 470,
+   "y": 15664,
+   "w": 768,
+   "h": 1024,
+   "title": "12 Loading, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/12-loading-laptop.dc.html": {
+   "x": 1318,
+   "y": 15664,
+   "w": 1024,
+   "h": 768,
+   "title": "12 Loading, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/12-loading-desktop.dc.html": {
+   "x": 2422,
+   "y": 15664,
+   "w": 1440,
+   "h": 900,
+   "title": "12 Loading, desktop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/13-couldnt-load-phone.dc.html": {
+   "x": 0,
+   "y": 17088,
+   "w": 390,
+   "h": 844,
+   "title": "13 Couldn’t load, phone",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/13-couldnt-load-tablet.dc.html": {
+   "x": 470,
+   "y": 17088,
+   "w": 768,
+   "h": 1024,
+   "title": "13 Couldn’t load, tablet",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/13-couldnt-load-laptop.dc.html": {
+   "x": 1318,
+   "y": 17088,
+   "w": 1024,
+   "h": 768,
+   "title": "13 Couldn’t load, laptop",
+   "page": "states",
+   "is_interactive": true
+  },
+  "states/13-couldnt-load-desktop.dc.html": {
+   "x": 2422,
+   "y": 17088,
+   "w": 1440,
+   "h": 900,
+   "title": "13 Couldn’t load, desktop",
+   "page": "states",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "final/Tablet.dc.html",
+  "final/Laptop.dc.html",
+  "final/Desktop.dc.html",
+  "states/01-default-phone.dc.html",
+  "states/01-default-tablet.dc.html",
+  "states/01-default-laptop.dc.html",
+  "states/01-default-desktop.dc.html",
+  "states/02-ticked-phone.dc.html",
+  "states/02-ticked-tablet.dc.html",
+  "states/02-ticked-laptop.dc.html",
+  "states/02-ticked-desktop.dc.html",
+  "states/03-land-phone.dc.html",
+  "states/03-land-tablet.dc.html",
+  "states/03-land-laptop.dc.html",
+  "states/03-land-desktop.dc.html",
+  "states/04-add-menu-phone.dc.html",
+  "states/04-add-menu-tablet.dc.html",
+  "states/05-quiet-phone.dc.html",
+  "states/05-quiet-tablet.dc.html",
+  "states/05-quiet-laptop.dc.html",
+  "states/05-quiet-desktop.dc.html",
+  "states/06-new-farmer-phone.dc.html",
+  "states/06-new-farmer-tablet.dc.html",
+  "states/06-new-farmer-laptop.dc.html",
+  "states/06-new-farmer-desktop.dc.html",
+  "states/07-long-names-phone.dc.html",
+  "states/07-long-names-tablet.dc.html",
+  "states/07-long-names-laptop.dc.html",
+  "states/07-long-names-desktop.dc.html",
+  "states/08-sample-weather-phone.dc.html",
+  "states/08-sample-weather-tablet.dc.html",
+  "states/08-sample-weather-laptop.dc.html",
+  "states/08-sample-weather-desktop.dc.html",
+  "states/09-offline-tick-phone.dc.html",
+  "states/09-offline-tick-tablet.dc.html",
+  "states/09-offline-tick-laptop.dc.html",
+  "states/09-offline-tick-desktop.dc.html",
+  "states/10-offline-add-phone.dc.html",
+  "states/10-offline-add-tablet.dc.html",
+  "states/10-offline-add-laptop.dc.html",
+  "states/10-offline-add-desktop.dc.html",
+  "states/11-dark-phone.dc.html",
+  "states/11-dark-tablet.dc.html",
+  "states/11-dark-laptop.dc.html",
+  "states/11-dark-desktop.dc.html",
+  "states/12-loading-phone.dc.html",
+  "states/12-loading-tablet.dc.html",
+  "states/12-loading-laptop.dc.html",
+  "states/12-loading-desktop.dc.html",
+  "states/13-couldnt-load-phone.dc.html",
+  "states/13-couldnt-load-tablet.dc.html",
+  "states/13-couldnt-load-laptop.dc.html",
+  "states/13-couldnt-load-desktop.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "MyFarm Home: Cards, approved",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "final"
+  },
+  "t2": {
+   "x": 0,
+   "y": -560,
+   "text": "Home: all states",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r01": {
+   "x": 0,
+   "y": -260,
+   "text": "1 Default",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r02": {
+   "x": 0,
+   "y": 1164,
+   "text": "2 Job ticked",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r03": {
+   "x": 0,
+   "y": 2588,
+   "text": "3 Land selected",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r04": {
+   "x": 0,
+   "y": 4012,
+   "text": "4 Add menu open (phone and tablet)",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r05": {
+   "x": 0,
+   "y": 5436,
+   "text": "5 Quiet day",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r06": {
+   "x": 0,
+   "y": 6860,
+   "text": "6 New farmer",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r07": {
+   "x": 0,
+   "y": 8284,
+   "text": "7 Long names",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r08": {
+   "x": 0,
+   "y": 9708,
+   "text": "8 Sample weather",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r09": {
+   "x": 0,
+   "y": 11132,
+   "text": "9 Offline, tick not saved",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r10": {
+   "x": 0,
+   "y": 12556,
+   "text": "10 Offline, Add tapped",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r11": {
+   "x": 0,
+   "y": 13980,
+   "text": "11 Dark",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r12": {
+   "x": 0,
+   "y": 15404,
+   "text": "12 Loading",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  },
+  "r13": {
+   "x": 0,
+   "y": 16828,
+   "text": "13 Couldn’t load",
+   "kind": "title1",
+   "maxW": 3862,
+   "page": "states"
+  }
+ },
+ "designSystems": []
+}
