@@ -4,7 +4,8 @@ name: Post-deploy check
 # Checks the live app, then moves issues in Deploy to Testing.
 #   - backend: https://myfarm-api.onrender.com/health answers (free plan may take ~60 s to wake;
 #     Render builds after the CI deploy hook, so this waits and retries)
-#   - frontend: the live page carries this commit's build stamp (YYYYMMDD.<sha7>)
+#   - frontend: the live page carries this commit's build stamp (YYYYMMDD.<sha7>),
+#     in one of the scripts it loads
 # Note: /health does not report a version, so a backend that has not finished
 # redeploying still passes; the frontend stamp is the real "new code is live" check.
 
@@ -53,13 +54,29 @@ jobs:
           SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           short="${SHA::7}"
-          for i in $(seq 1 40); do
-            index=$(curl -fsS --max-time 30 "$APP_URL" || true)
-            for f in $(printf '%s' "$index" | grep -oE '(src|href)="[^"]+\.js"' | cut -d'"' -f2); do
-              if curl -fsS --max-time 30 "${APP_URL}${f#/my-farm/}" | grep -q "\.${short}"; then
-                echo "Live frontend carries build ${short}."; exit 0
-              fi
+          # The stamp can sit in a chunk the page does not link itself, so follow the
+          # script names from the page into the scripts it loads, three levels deep.
+          carries_build() {
+            local names seen="" next f body
+            names=$(curl -fsS --max-time 30 "$APP_URL" | grep -oE '[A-Za-z0-9_-]+\.js' | sort -u)
+            for _ in 1 2 3; do
+              next=""
+              for f in $names; do
+                case " $seen " in *" $f "*) continue ;; esac
+                seen="$seen $f"
+                body=$(curl -fsS --max-time 30 "${APP_URL}${f}" 2>/dev/null) || continue
+                if grep -qF ".${short}" <<<"$body"; then echo "Build stamp found in ${f}."; return 0; fi
+                next="$next $(grep -oE '(chunk|main)-[A-Za-z0-9_-]+\.js' <<<"$body" | sort -u | tr '\n' ' ')"
+              done
+              names="$next"
             done
+            return 1
+          }
+          end=$((SECONDS + 600))
+          while [ "$SECONDS" -lt "$end" ]; do
+            if carries_build; then
+              echo "Live frontend carries build ${short}."; exit 0
+            fi
             sleep 15
           done
           echo "::error::The live frontend does not carry build ${short} after 10 minutes"; exit 1
