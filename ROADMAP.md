@@ -39,8 +39,7 @@ Client writes are **online-only** — each mutation is a single API call. Full
 architecture, every table, every decision and its reasoning:
 **[`BACKEND_PLAN.md`](./BACKEND_PLAN.md)** (canonical, kept current — update
 it, not this section, when the backend changes). Visual counterpart: the
-[MyFarm Data Architecture canvas](https://claude.ai/code/artifact/261b1e80-742d-4e4a-9bc3-90bcbe29da40)
-(source in `design/database-schema/`).
+[MyFarm Data Architecture canvas](https://claude.ai/code/artifact/261b1e80-742d-4e4a-9bc3-90bcbe29da40).
 
 ## 3. Completed
 
@@ -113,10 +112,10 @@ git log for `claude/mvp1-*` branches)
 | Concern | Doc |
 |---|---|
 | Backend architecture, data model, API, sync protocol, delivery stages | [`BACKEND_PLAN.md`](./BACKEND_PLAN.md) |
-| Visual schema / architecture / flow diagrams | [`design/database-schema/`](./design/database-schema/) → [published canvas](https://claude.ai/code/artifact/261b1e80-742d-4e4a-9bc3-90bcbe29da40) |
+| Visual schema / architecture / flow diagrams | [MyFarm Data Architecture canvas](https://claude.ai/code/artifact/261b1e80-742d-4e4a-9bc3-90bcbe29da40) (its sign-in diagrams are out of date: see `BACKEND_PLAN.md` §5.1) |
 | Manual demo walkthrough | [`DEMO_SCRIPT.md`](./DEMO_SCRIPT.md) |
 | Backend service README (local dev, endpoints) | [`projects/backend/README.md`](./projects/backend/README.md) |
-| Land-drawing UX exploration | [`design/land-section-ux/`](./design/land-section-ux/) |
+| Land-drawing UX exploration | [Land Section UX Mockup canvas](https://claude.ai/artifact/SgFnPkEcics2igWm1d4Sr8) |
 | Day-to-day workflow rules (branching, CI gates, model stages) | [`CLAUDE.md`](./CLAUDE.md) |
 
 ## 6. Superseded / removed
