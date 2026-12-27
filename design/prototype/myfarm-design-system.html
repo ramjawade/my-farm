@@ -523,7 +523,7 @@ button.prw{cursor:pointer}button.prw:hover{background:var(--surface2)}
 .ds-logo img{border-radius:50%;display:block}
 .ds-warli{border-radius:var(--r-lg);padding:var(--s-4);background:#9a4426;color:#fbf3e4;display:flex;align-items:center;gap:var(--s-3)}
 .ds-warli span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:var(--shadow-1)}
-/* App shell, approved 25 Dec 2026 (canvas: design/app-shell). One dark green frame in both themes. */
+/* App shell, approved 25 Dec 2026 (canvas: MyFarm app shell on claude.ai). One dark green frame in both themes. */
 :root{--frame:var(--leaf-ink);--on-frame:var(--surface);--act-bg:var(--surface);--act-fg:var(--leaf-ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--frame:var(--leaf-soft);--on-frame:var(--fg);--act-bg:var(--leaf-ink);--act-fg:var(--bg)}}
 :root[data-theme="dark"]{--frame:var(--leaf-soft);--on-frame:var(--fg);--act-bg:var(--leaf-ink);--act-fg:var(--bg)}
@@ -780,7 +780,7 @@ function fabInner(){
  var o=FAB.open;
  return h+(o?'<button class="scrim" data-fabtoggle aria-label="Close quick actions"></button>':'')+'<div class="dial"><button class="fab" data-fabtoggle aria-expanded="'+o+'" aria-label="'+(o?'Close quick actions':'Open quick actions')+'">'+ic(o?'x':'plus',24)+'</button>'+(o?acts.map(function(k){return '<div class="dact"><span class="dlab">'+FABS[k][0]+'</span><button class="fab mini" data-fabtoggle aria-label="'+FABS[k][0]+'">'+fabIcon(k,20)+'</button></div>'}).join(''):'')+'</div>'
 }
-// App shell, approved 25 Dec 2026. Source of truth: design/prototypes/app-shell/bold.html and the canvas in design/app-shell.
+// App shell, approved 25 Dec 2026. Source of truth: design/prototypes/app-shell/bold.html and the MyFarm app shell canvas on claude.ai.
 var SX={nav:[['home','Home','home'],['lands','Lands','map'],['crops','Crops','sprout'],['log','Activity','list'],['reports','Reports','chart'],['prices','Prices','rupee'],['weather','Weather','cloud'],['chat','Assistant','chat']],
  tabs:[['home','Home','home'],['lands','Lands','map'],['crops','Crops','sprout'],['log','Activity','list'],['more','More','more']],
  more:[['reports','Reports','chart'],['prices','Prices','rupee'],['weather','Weather','cloud'],['chat','Assistant','chat'],['profile','Profile','person']],
