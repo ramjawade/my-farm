@@ -25,7 +25,7 @@ made a profit. Crop prices at the mandis they follow sit alongside, and an assis
 their own data and records sales.
 ## Operating Context
 
-Installable web app (PWA). Sidebar on wide screens; header and bottom tabs under 992 px.
+Installable web app (PWA). Sidebar from 1024 px (laptop and desktop); header and bottom tabs below 1024 px (phone up to 767 px, tablet 768 to 1023 px).
 Writes are online-only, and sign-in needs a connection.
 
 ## Capabilities and Constraints

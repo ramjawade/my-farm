@@ -109,3 +109,8 @@ __pycache__/
 **/.impeccable/live/deferred-svelte-component-accepts.json
 **/.impeccable/live/*.png
 # impeccable-ignore-end
+
+
+# Design canvases live on claude.ai only (see the notes in cds.config.json)
+design/**/*.dc.html
+design/**/canvas.json

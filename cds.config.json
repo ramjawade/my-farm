@@ -22,6 +22,7 @@
   "approver": null,
   "build": "the pipeline in CLAUDE.md",
   "notes": [
-    "Older 'MyFarm Design System' pages on claude.ai use other colours and fonts; do not use them."
+    "Older 'MyFarm Design System' pages on claude.ai use other colours and fonts; do not use them.",
+    "Never copy canvas files into the repo, for features or the app canvas: skip that step in cds:canvas and cds:design. The canvases on claude.ai are the only copy; link to them from the pull request. Only progress.md and the approval requests go in design/<feature>/."
   ]
 }
